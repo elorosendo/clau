@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "dataset_version": "demo-2026.12.08",
+    "generated": "2026-12-08",
+    "fictional": true,
+    "disclaimer": "Todos los locales, direcciones, fuentes, estados y cifras son ficticios y sirven solo para demostrar la experiencia. No constituyen licencia, autorización municipal, parecer técnico ni oferta inmobiliaria."
+  },
+  "parcels": [
+    { "id": "parcel-demo-sm-001", "label": "Parcela demo SM", "district": "Sant Martí", "cadastral_ref": null, "zoning_code": "Z-DEMO-13", "heritage_protection": null, "fictional": true },
+    { "id": "parcel-demo-gr-002", "label": "Parcela demo GR", "district": "Gràcia", "cadastral_ref": null, "zoning_code": "Z-DEMO-12", "heritage_protection": null, "fictional": true },
+    { "id": "parcel-demo-pn-003", "label": "Parcela demo PN", "district": "Sant Martí", "cadastral_ref": null, "zoning_code": "Z-DEMO-22", "heritage_protection": null, "fictional": true }
+  ],
+  "commercial_units": [
+    {
+      "id": "unit-sm-01", "parcel_id": "parcel-demo-sm-001", "code": "SM-01", "name": "Local esquina luminoso",
+      "address_label": "Carrer Ficticio, 12 (dirección de demostración)", "district": "Sant Martí", "neighbourhood": "El Parc i la Llacuna (demo)",
+      "surface_m2": 95, "rent_month": 1450, "traspaso": null, "current_activity": null, "license_status": null, "extraction": null,
+      "estimated_investment": 71000, "fit_cafe": 85,
+      "risks": ["Salida de humos sin confirmar", "Actividad y licencia actuales desconocidas", "Plan de usos: densidad por comprobar"],
+      "missing": ["Licencia o comunicación anterior", "Recorrido posible de chimenea", "Permiso de la comunidad"],
+      "source": "Anuncio aportado por el usuario (simulado)", "fictional": true
+    },
+    {
+      "id": "unit-gr-02", "parcel_id": "parcel-demo-gr-002", "code": "GR-02", "name": "Antiguo bar con barra",
+      "address_label": "Carrer Imaginari, 7 (dirección de demostración)", "district": "Gràcia", "neighbourhood": "Vila de Gràcia (demo)",
+      "surface_m2": 70, "rent_month": 1800, "traspaso": 38000, "current_activity": "Bar (declarado)", "license_status": "Declarada por el cedente, no verificada", "extraction": "Declarada existente",
+      "estimated_investment": 78000, "fit_cafe": 80,
+      "risks": ["Licencia declarada sin verificar", "Traspaso sin facturación demostrada", "Quedan 3 años de contrato (declarado)"],
+      "missing": ["Copia de la licencia", "Cesión del contrato", "Inventario de equipos"],
+      "source": "Anuncio aportado por el usuario (simulado)", "fictional": true
+    },
+    {
+      "id": "unit-pn-03", "parcel_id": "parcel-demo-pn-003", "code": "PN-03", "name": "Planta baja industrial reformada",
+      "address_label": "Passatge Exemple, 3 (dirección de demostración)", "district": "Sant Martí", "neighbourhood": "Poblenou (demo)",
+      "surface_m2": 120, "rent_month": 2100, "traspaso": null, "current_activity": "Showroom (observado)", "license_status": null, "extraction": "Declarada existente",
+      "estimated_investment": 84000, "fit_cafe": 72,
+      "risks": ["Alquiler por encima del objetivo", "Superficie mayor de lo necesario", "Calle en transformación (obras declaradas)"],
+      "missing": ["Certificado de la salida de humos", "Aforo y evacuación"],
+      "source": "Anuncio aportado por el usuario (simulado)", "fictional": true
+    }
+  ],
+  "business_project": {
+    "id": "proj-mi-cafeteria", "name": "Mi cafetería", "activity_id": "act-specialty-coffee", "budget": 100000,
+    "saved_unit_ids": ["unit-sm-01", "unit-gr-02", "unit-pn-03"],
+    "finance": { "works": 45000, "guarantees": 8000, "working_capital": 18000, "ticket": 8, "clients_day": 75, "days": 26, "margin": 65, "rent": 1450, "other_fixed": 7200 }
+  },
+  "activities": [
+    { "id": "act-specialty-coffee", "name": "Specialty coffee con cocina ligera", "group": "Restauración", "needs_extraction": null },
+    { "id": "act-bakery", "name": "Panadería / obrador", "group": "Alimentación", "needs_extraction": true },
+    { "id": "act-healthy", "name": "Healthy food", "group": "Restauración", "needs_extraction": true },
+    { "id": "act-retail", "name": "Comercio no alimentario", "group": "Comercio", "needs_extraction": false },
+    { "id": "act-night", "name": "Restaurante nocturno", "group": "Restauración", "needs_extraction": true }
+  ],
+  "regulations": [
+    { "id": "reg-plan-usos-demo", "code": "PU-DEMO-SM", "title": "Plan de usos del distrito (ficticio)", "relevance": "muy alta", "summary": "Regula densidad de actividades de restauración, distancias entre establecimientos y anchura de calle.", "source": "Fuente ficticia de demostración", "updated": "2026-12-08", "fictional": true },
+    { "id": "reg-food-demo", "code": "COM-ALIM-DEMO", "title": "Condiciones para comercio alimentario (ficticio)", "relevance": "alta", "summary": "Requisitos de manipulación de alimentos, superficies mínimas y ventilación.", "source": "Fuente ficticia de demostración", "updated": "2026-12-08", "fictional": true },
+    { "id": "reg-works-demo", "code": "OBRAS-DEMO", "title": "Procedimiento de obras (ficticio)", "relevance": "alta", "summary": "Tipo de comunicación según el alcance de la reforma e instalaciones.", "source": "Fuente ficticia de demostración", "updated": "2026-12-08", "fictional": true },
+    { "id": "reg-delivery-demo", "code": "DELIV-DEMO", "title": "Actividades de reparto (ficticio)", "relevance": "condicional", "summary": "Solo aplica si el local funciona principalmente para delivery.", "source": "Fuente ficticia de demostración", "updated": "2026-12-08", "fictional": true },
+    { "id": "reg-gaming-demo", "code": "SUSP-JUEGO-DEMO", "title": "Suspensión de licencias de juegos de azar (ficticio)", "relevance": "baja", "summary": "Restricción temporal para salones de juego. No afecta a una cafetería.", "source": "Fuente ficticia de demostración", "updated": "2026-12-08", "fictional": true }
+  ],
+  "evidence": [
+    { "id": "ev-sm-lic-1", "unit_id": "unit-sm-01", "topic": "licencias", "claim": "La calificación urbanística admite uso comercial en planta baja.", "status": "verificado", "source": "Consulta urbanística simulada · Z-DEMO-13", "date": "2026-12-08", "method": "Lectura de la calificación de la parcela", "explanation": "Que el uso comercial esté admitido no significa que cualquier actividad de restauración lo esté. El plan de usos puede añadir condiciones.", "fictional": true },
+    { "id": "ev-sm-lic-2", "unit_id": "unit-sm-01", "topic": "licencias", "claim": "El plan de usos puede limitar nuevas actividades de restauración por densidad y distancias.", "status": "pendiente", "source": "PU-DEMO-SM (ficticio)", "date": "2026-12-08", "method": "Triaje de normas aplicables", "explanation": "Hay que contar establecimientos similares en el radio fijado y comprobar la anchura de la calle. Clau aún no tiene ese recuento para este local.", "fictional": true },
+    { "id": "ev-sm-lic-3", "unit_id": "unit-sm-01", "topic": "licencias", "claim": "Actividad y licencia actuales del local: desconocidas.", "status": "insuficiente", "source": "Sin fuente disponible", "date": "2026-12-08", "method": "Búsqueda en datos de demostración", "explanation": "El anuncio no indica licencia anterior. Sin ese dato no se puede saber si existe algo que transferir.", "fictional": true },
+    { "id": "ev-sm-lic-4", "unit_id": "unit-sm-01", "topic": "licencias", "claim": "Sin traspaso: lo previsible es tramitar una actividad nueva, no un cambio de titularidad.", "status": "declarado", "source": "Anuncio aportado por el usuario (simulado)", "date": "2026-12-08", "method": "Dato declarado por el anunciante", "explanation": "Un cambio de titularidad solo es posible si existe una licencia vigente para la misma actividad. Aquí no consta ninguna.", "fictional": true },
+    { "id": "ev-sm-lic-5", "unit_id": "unit-sm-01", "topic": "licencias", "claim": "Suspensión temporal de licencias de juegos de azar en el ámbito.", "status": "restriccion", "source": "SUSP-JUEGO-DEMO (ficticio)", "date": "2026-12-08", "method": "Triaje de normas aplicables", "explanation": "Es una restricción real dentro de la demo, pero no afecta a una cafetería. La mostramos para que veas que no todas las normas te aplican.", "fictional": true },
+    { "id": "ev-sm-lic-6", "unit_id": "unit-sm-01", "topic": "licencias", "claim": "Protección patrimonial del edificio: no consta en los datos.", "status": "pendiente", "source": "Sin fuente disponible", "date": "2026-12-08", "method": "Búsqueda en datos de demostración", "explanation": "Si el edificio estuviera protegido, podría condicionar fachada, rótulos y conductos.", "fictional": true },
+
+    { "id": "ev-sm-tec-1", "unit_id": "unit-sm-01", "topic": "tecnica", "claim": "Salida de humos", "status": "pendiente", "source": "Fotos del anuncio (simuladas)", "date": "2026-12-08", "method": "Revisión documental preliminar", "explanation": "No sabemos aún si existe una salida de humos autorizable. Un técnico debe comprobar el recorrido, las características del edificio y los permisos necesarios.", "paths": ["Conducto hasta cubierta por patio interior, si la comunidad lo autoriza", "Carta sin cocción con humos: hornos eléctricos y frío, con requisitos menores", "Sistemas de filtrado, solo si la normativa local los admite para tu actividad"], "fictional": true },
+    { "id": "ev-sm-tec-2", "unit_id": "unit-sm-01", "topic": "tecnica", "claim": "Ventilación", "status": "insuficiente", "source": "Sin fuente disponible", "date": "2026-12-08", "method": "Revisión documental preliminar", "explanation": "No hay plano de instalaciones. Hace falta conocer caudales y aberturas existentes.", "fictional": true },
+    { "id": "ev-sm-tec-3", "unit_id": "unit-sm-01", "topic": "tecnica", "claim": "Aseos", "status": "declarado", "source": "Anuncio aportado por el usuario (simulado)", "date": "2026-12-08", "method": "Dato declarado por el anunciante", "explanation": "Consta un aseo. No sabemos si cumple accesibilidad ni si el aforo exigirá un segundo.", "fictional": true },
+    { "id": "ev-sm-tec-4", "unit_id": "unit-sm-01", "topic": "tecnica", "claim": "Accesibilidad", "status": "pendiente", "source": "Fotos del anuncio (simuladas)", "date": "2026-12-08", "method": "Observación en fotos", "explanation": "Se aprecia un escalón en la entrada. Puede requerir rampa o ajuste del pavimento.", "paths": ["Rampa interior si hay fondo suficiente", "Rebaje del umbral con licencia de obras"], "fictional": true },
+    { "id": "ev-sm-tec-5", "unit_id": "unit-sm-01", "topic": "tecnica", "claim": "Protección contra incendios", "status": "pendiente", "source": "Sin fuente disponible", "date": "2026-12-08", "method": "Requisito general según aforo", "explanation": "Depende del aforo y la distribución final: recorridos de evacuación, extintores y señalización.", "fictional": true },
+    { "id": "ev-sm-tec-6", "unit_id": "unit-sm-01", "topic": "tecnica", "claim": "Acústica", "status": "insuficiente", "source": "Sin fuente disponible", "date": "2026-12-08", "method": "Revisión documental preliminar", "explanation": "Hay viviendas encima. Máquinas de café, extracción y horario pueden exigir aislamiento.", "fictional": true },
+    { "id": "ev-sm-tec-7", "unit_id": "unit-sm-01", "topic": "tecnica", "claim": "Obras y comunidad de propietarios", "status": "pendiente", "source": "Sin fuente disponible", "date": "2026-12-08", "method": "Requisito general", "explanation": "Un conducto por patio o fachada suele necesitar el acuerdo de la comunidad, además del permiso de obras.", "fictional": true }
+  ],
+  "history_observations": [
+    { "id": "ho-1", "unit_id": "unit-sm-01", "year": 2014, "category": "Tienda de ropa", "note": "Observada en una fuente de imágenes de calle (simulada).", "source": "Observación simulada", "status": "declarado", "fictional": true },
+    { "id": "ho-2", "unit_id": "unit-sm-01", "year": 2019, "category": "Tienda de ropa", "note": "Misma categoría observada, posible cambio de rótulo.", "source": "Observación simulada", "status": "declarado", "fictional": true },
+    { "id": "ho-3", "unit_id": "unit-sm-01", "year": 2022, "category": "Comercio alimentario", "note": "Observado como tienda de alimentación. Sin dato de licencia.", "source": "Observación simulada", "status": "declarado", "fictional": true },
+    { "id": "ho-4", "unit_id": "unit-sm-01", "year": 2024, "category": null, "note": "Sin actividad identificada. Persiana bajada en la observación.", "source": "Observación simulada", "status": "insuficiente", "fictional": true }
+  ],
+  "market_snapshots": [
+    {
+      "id": "ms-sm-01", "unit_id": "unit-sm-01", "radius_m": 300,
+      "competitors": [{ "label": "Cafeterías", "count": 6 }, { "label": "De ellas, specialty", "count": 2 }, { "label": "Panaderías con mesas", "count": 3 }],
+      "complementary": [{ "label": "Oficinas y coworkings", "count": 9 }, { "label": "Centros educativos", "count": 2 }, { "label": "Comercio de proximidad", "count": 31 }],
+      "demographics": [{ "label": "Residentes en 500 m", "value": "≈ 14.200" }, { "label": "Edad media", "value": "39 años" }, { "label": "Paso peatonal", "value": "Medio-alto" }],
+      "fit_scores": [
+        { "activity": "Cafetería", "score": 85, "note": "Muchas oficinas y poca oferta specialty en el radio." },
+        { "activity": "Panadería", "score": 76, "note": "Demanda de proximidad, pero ya hay 3 en el radio." },
+        { "activity": "Healthy food", "score": 70, "note": "Encaja con oficinas; requiere cocina y extracción." },
+        { "activity": "Restaurante nocturno", "score": 48, "note": "Calle residencial con poco movimiento nocturno." }
+      ],
+      "method": "Indicador demostrativo de adecuación comercial a partir de recuentos simulados. No es una probabilidad de éxito.", "date": "2026-12-08", "fictional": true
+    }
+  ],
+  "assessments": [
+    { "id": "as-sm-01-v1.0", "unit_id": "unit-sm-01", "activity_id": "act-specialty-coffee", "version": "1.0", "status": "viabilidad_por_determinar", "created": "2026-12-08T10:12:00", "method": "Triaje automático demo", "changes": "Primera lectura a partir del anuncio.", "fictional": true },
+    { "id": "as-sm-01-v1.1", "unit_id": "unit-sm-01", "activity_id": "act-specialty-coffee", "version": "1.1", "status": "viabilidad_por_determinar", "created": "2026-12-08T10:31:00", "method": "Triaje automático demo + respuestas del intake", "changes": "Cocina ligera y horario diurno: se descartan normas nocturnas.", "fictional": true }
+  ]
+}

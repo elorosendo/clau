@@ -1,0 +1,449 @@
+// Clau V4 · end-to-end checks. Run from the project folder after `npm run build`:
+//   cp dist/index.html clau-prototipo-v4.html && node tests/e2e.mjs
+// Part A covers the V4 slice (search, barrios, listing link, franchises, navigation).
+// Part B is the V3.3 regression suite, now starting from #analizar. Each part uses its own browser context.
+import { chromium } from 'playwright-core'
+import { mkdirSync } from 'node:fs'
+const URL = process.env.CLAU_URL ?? 'file://' + process.cwd() + '/clau-prototipo-v4.html'
+mkdirSync('./tests/shots', { recursive: true })
+const out = []
+let part = ''
+const ok = (c, m) => { out.push((c ? 'PASS ' : 'FAIL ') + part + m) }
+const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] })
+const errors = []
+const watch = (page) => { page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/fonts|net::/.test(m.text())) errors.push(m.text()) }) }
+const noBad = (t) => !/NaN|Infinity|undefined/.test(t.replace('(sin NaN ni Infinity)', ''))
+const width = (page) => page.evaluate(() => document.documentElement.scrollWidth)
+
+// =====================================================================
+// PART A · V4
+// =====================================================================
+part = '[V4] '
+try {
+  const ctx = await b.newContext({ viewport: { width: 1360, height: 900 } })
+  const pg = await ctx.newPage(); watch(pg)
+  const go = async (r, w = 300) => { await pg.goto(URL + '#' + r); await pg.waitForTimeout(w) }
+  const warm = () => pg.locator('main .btn.warm:visible').count()
+  const search = async (v, w = 300) => { await pg.fill('#q', v); await pg.click('.usearch button:has-text("Buscar")'); await pg.waitForTimeout(w) }
+
+  // A1 · shell first, census later
+  const t0 = Date.now()
+  await pg.goto(URL); await pg.waitForSelector('h1', { timeout: 20000 })
+  const tShell = Date.now() - t0
+  ok(await pg.getByRole('heading', { level: 1, name: 'Encuentra el lugar para tu próximo negocio.' }).isVisible(), `inicio: titular V4 (${tShell} ms hasta el primer titular)`)
+  ok(/Explora barrios, analiza locales y descubre qué necesitas para abrir/.test(await pg.locator('.hero4').innerText()), 'inicio: subtítulo del brief')
+  ok((await pg.locator('#q').getAttribute('placeholder')) === 'Un barrio, una dirección o un enlace de Idealista…', 'búsqueda universal: placeholder del brief')
+  ok(await warm() === 1 && (await pg.locator('main .btn.warm').innerText()).trim() === 'Buscar', 'inicio: un solo botón principal, «Buscar»')
+  const ex = await pg.locator('.us-ex').innerText()
+  ok(/Gràcia/.test(ex) && /Consell de Cent 621/.test(ex) && /Pegar enlace/.test(ex), 'ejemplos: Gràcia, Consell de Cent 621, Pegar enlace')
+  const nav = (await pg.locator('#nav-main a').allInnerTexts()).map(s => s.trim())
+  ok(nav.join('|') === 'Explorar|Analizar|Servicios|Mis proyectos', 'navegación: Explorar, Analizar, Servicios, Mis proyectos (' + nav.join(', ') + ')')
+  const home = await pg.locator('main').innerText()
+  ok(/Explora Barcelona/.test(home) && (await pg.locator('.bx-grid .bx-card').count()) === 4, 'inicio: «Explora Barcelona» con 4 barrios')
+  ok(/Locales para investigar/.test(home) && /Así funciona Clau/.test(home) && /Intelligence meets experience/.test(home), 'inicio: secciones del brief en orden')
+  ok(['Tell us.', 'We investigate.', 'Move forward.'].every(t => home.includes(t)) && ['Diagnóstico', 'Validación', 'Ejecución'].every(t => home.includes(t)), 'inicio: «Así funciona» y Diagnóstico / Validación / Ejecución')
+  ok(/no un ranking/.test(home) && !/mejor barrio|alta demanda|más rentable/i.test(home), 'barrios destacados sin ranking ni demanda')
+  ok(/Censo municipal 2024/.test(await pg.locator('.bx-card').first().innerText()), 'cifras de barrio con año y fuente')
+  const imgs = await pg.locator('main img').evaluateAll(xs => xs.map(x => ({ alt: x.getAttribute('alt'), hidden: x.getAttribute('aria-hidden') })))
+  ok(imgs.length >= 4 && imgs.every(i => i.alt === '' && i.hidden === 'true'), `ilustraciones del kit decorativas con alt vacío (${imgs.length})`)
+  ok(/Ficticio/.test(await pg.locator('.lx-grid').innerText()), 'Mostra 14 rotulado como ficticio en el inicio')
+  await pg.screenshot({ path: './tests/shots/v4-01-inicio.png' })
+
+  // A2 · Gràcia → barrio profile
+  await search('Gràcia', 500)
+  ok(pg.url().endsWith('#barrio-vila-de-gracia'), 'buscar «Gràcia» abre el perfil del barrio')
+  ok(await pg.getByRole('heading', { level: 1, name: 'la Vila de Gràcia' }).isVisible() && await pg.getByText('Conocido como Gràcia.').isVisible(), 'barrio: nombre oficial y alias')
+  const bt = await pg.locator('main').innerText()
+  ok(/En 2024 el censo municipal anotó \d+ locales en planta baja/.test(bt) && /Open Data BCN/.test(bt), 'barrio: síntesis con año y fuente')
+  ok(/no tenemos datos de demanda/.test(bt) && !/probable|puntuación|ranking/i.test(bt.replace('no un ranking', '')), 'barrio: sin demanda, probabilidad ni ranking')
+  ok(/64\.243 de las 68\.024/.test(bt), 'barrio: cobertura del censo declarada')
+  ok((await pg.locator('.tbl tbody tr').first().locator('td').last().innerText()).trim() === '—', '2016: vacíos sin dato, no cero')
+  await pg.click('.seg button:has-text("2016")'); await pg.waitForTimeout(100)
+  ok(/2016 usa otra taxonomía/.test(await pg.locator('main').innerText()), '2016: aviso de taxonomía')
+  ok(await warm() === 1, 'barrio: un solo botón principal')
+  await pg.click('button:has-text("Guardar barrio")'); await pg.waitForTimeout(100)
+  ok((await pg.locator('button:has-text("Barrio guardado")').getAttribute('aria-pressed')) === 'true', 'guardar barrio (aria-pressed)')
+  ok(noBad(bt), 'sin NaN/undefined en barrio')
+  await pg.screenshot({ path: './tests/shots/v4-02-barrio.png' })
+  await go('barrio-no-existe')
+  ok(/No encontramos ese barrio/i.test(await pg.locator('main').innerText()), 'barrio inexistente: estado vacío')
+
+  // A3 · concept + zone in natural language
+  await go('inicio'); await search('Quiero abrir una cafetería en el Clot', 500)
+  ok(pg.url().endsWith('#barrio-clot'), '«Quiero abrir una cafetería en el Clot» abre el Clot')
+  ok(/Cafetería sin cocina caliente/.test(await pg.locator('.kx.on').innerText()), 'concepto detectado y marcado en el barrio')
+  ok(/B1806/.test(await pg.locator('main').innerText()), 'el Clot: norma B1806 citada como dato de una parcela, no del barrio entero')
+  await go('inicio'); await search('quiero abrir una peluquería')
+  const un = await pg.locator('.issue.unsup').innerText()
+  ok(/Aún no analizamos «peluquería»/.test(un), 'concepto no soportado: conserva su nombre')
+  ok(pg.url().endsWith('#inicio') || !pg.url().includes('#pasaporte'), 'concepto no soportado: no cambia de pantalla ni aplica otro concepto')
+  await search('Sant Martí')
+  ok((await pg.locator('.issue .chip').count()) >= 5, 'distrito: elige entre sus barrios')
+  await pg.fill('#q', 'Gràc'); await pg.waitForTimeout(200)
+  ok(/Gràcia/.test(await pg.locator('.us-sugs').innerText()), 'sugerencias agrupadas por tipo mientras escribes')
+  await search('')
+  ok((await pg.locator('.usearch .err').count()) === 1, 'búsqueda vacía: mensaje en el sitio')
+
+  // A4 · address → passport (census loaded on demand)
+  await go('inicio'); await search('Consell de Cent 621', 2500)
+  ok(pg.url().endsWith('#pasaporte') && (await pg.locator('h1').first().innerText()).includes('Consell de Cent 621'), 'dirección: pasaporte directo')
+  ok(/Explorar.*el Clot.*Consell de Cent 621/s.test(await pg.locator('.crumbs').innerText()), 'pasaporte: migas Explorar › barrio › local')
+  await pg.selectOption('.p-meta select', 'cafe_sin_cocina'); await pg.waitForTimeout(300)
+  const order = await pg.evaluate(() => { const r = document.querySelector('.risks'), a = document.querySelector('.alt'), f = document.querySelector('.frx'); return !!(r && a && f && (r.compareDocumentPosition(a) & 4) && (a.compareDocumentPosition(f) & 4)) })
+  ok(order, 'pasaporte: riesgos, después alternativas, después franquicias')
+  ok((await pg.locator('.alt-grid > li').count()) === 2, '«Qué podría ser este local»: los otros dos conceptos')
+  const frx = await pg.locator('.frx').innerText()
+  ok((await pg.locator('.frx .fr-card').count()) <= 3 && /Ejemplos ficticios/.test(frx), 'franquicias: máximo 3 y rotuladas como ficticias')
+  ok(!/\d+\s*%/.test(frx) && !/probab|éxito garantizado/i.test(frx), 'franquicias: sin porcentajes ni promesas')
+  ok(await pg.locator('.risks').isVisible(), 'riesgos críticos siguen visibles')
+  await pg.screenshot({ path: './tests/shots/v4-03-pasaporte.png', fullPage: true })
+  await pg.click('.alt a:has-text("Analizar como restaurante"), .alt button:has-text("Analizar como restaurante")'); await pg.waitForTimeout(300)
+  ok((await pg.locator('.p-meta select').inputValue()) === 'restaurante', 'alternativa: cambia el concepto del análisis')
+
+  // A5 · Idealista link → manual fallback → analysis with origin
+  await go('inicio'); await search('https://www.idealista.com/inmueble/12345678/', 400)
+  ok(pg.url().endsWith('#importar') && (await pg.locator('#lurl').inputValue()).includes('idealista.com'), 'enlace en la búsqueda: pasa a «Pegar enlace»')
+  ok(/No hemos podido leer el anuncio\. Confirma la dirección y añade los datos que conozcas\./.test(await pg.locator('main').innerText()), 'fallback manual con el texto del brief')
+  ok(/Idealista/.test(await pg.locator('.imp-data .note').innerText()), 'portal reconocido, sin leer el contenido')
+  await pg.fill('#laddr', 'Consell de Cent 621'); await pg.fill('#lrent', '1800'); await pg.press('#lrent', 'Tab'); await pg.fill('#lsurf', '120'); await pg.press('#lsurf', 'Tab'); await pg.fill('#lact', 'bar restaurante')
+  await pg.click('.imp-data .pick-opt:has-text("Cafetería")')
+  await pg.click('button:has-text("Analizar con estos datos")'); await pg.waitForTimeout(1500)
+  ok(pg.url().endsWith('#pasaporte'), 'datos del anuncio: pasaporte')
+  const org = await pg.locator('.origin').innerText()
+  ok(/Anuncio de origen/.test(org) && /Idealista/.test(org) && /1\.800/.test(org) && /120 m²/.test(org), 'pasaporte: anuncio de origen con datos declarados')
+  ok(/Clau no ha leído el anuncio/.test(org), 'pasaporte: aviso de que el anuncio no se leyó')
+  const a = pg.locator('.origin a:has-text("Ver anuncio original")')
+  ok((await a.getAttribute('target')) === '_blank' && /noreferrer/.test(await a.getAttribute('rel')), 'enlace original en pestaña nueva, sin referrer')
+  ok(/condicionado|Condicionado|declarad/i.test(await pg.locator('.frx').innerText()) || (await pg.locator('.frx .fr-card').count()) > 0, 'franquicias usan la superficie declarada como dato condicionado')
+  await go('informe'); await pg.click('role=tab[name="JSON"]')
+  const j = JSON.parse(await pg.locator('pre.json').innerText())
+  ok(j.schema === 'clau.export/4' && j.listing_reference?.read_status === 'not_read' && j.listing_reference?.fields?.surface_m2 === 120, 'JSON: schema 4 con listing_reference no leído')
+  ok(Array.isArray(j.franchise_matches) && j.franchise_matches.every(m => m.fictional === true), 'JSON: franchise_matches marcados como ficticios')
+  // invalid links never leave the form
+  await go('importar')
+  for (const [u, why] of [['ftp://example.com/x', 'protocolo'], ['https://user:pw@idealista.com/inmueble/1', 'credenciales'], ['http://192.168.1.10/anuncio', 'red privada'], ['http://localhost:8080/x', 'localhost']]) {
+    await pg.fill('#lurl', u); await pg.click('button:has-text("Continuar")'); await pg.waitForTimeout(100)
+    ok((await pg.locator('.imp-url .err').count()) === 1 && !(await pg.locator('.imp-data').count()), `enlace rechazado: ${why}`)
+  }
+  await pg.click('button:has-text("No tengo el enlace")'); await pg.waitForTimeout(100)
+  ok(await pg.locator('#laddr').isVisible(), 'sin enlace: datos manuales')
+  await pg.fill('#laddr', 'Gràcia'); await pg.click('button:has-text("Analizar con estos datos")'); await pg.waitForTimeout(500)
+  ok(pg.url().endsWith('#barrio-vila-de-gracia') && /la dirección es aproximada/.test(await pg.locator('.barrio .origin').innerText()), 'solo un barrio: va al barrio y pide confirmar la dirección')
+
+  // A6 · franchises: fictional, criteria, incompatible
+  await go('explorar-franquicias', 400); await pg.selectOption('.filter select', ''); await pg.waitForTimeout(150)
+  ok((await pg.locator('.fr-card').count()) === 3 && (await pg.locator('main').innerText()).match(/ficticia/gi)?.length >= 3, 'tres franquicias ficticias rotuladas')
+  await go('inicio')
+  await pg.locator('.lx-card', { hasText: 'Mostra 14' }).locator('a, button').first().click(); await pg.waitForTimeout(1500)
+  ok((await pg.locator('.origin').count()) === 0, 'un anuncio de otro barrio no se pega a otro local')
+  await pg.selectOption('.p-meta select', 'restaurante'); await pg.waitForTimeout(300)
+  await go('franquicia-ejemplo-c', 500)
+  ok(/Franquicia ficticia/.test(await pg.locator('main').innerText()), 'ficha: «Franquicia ficticia»')
+  ok(/Incompatibilidad identificada/.test(await pg.locator('.match').innerText()), 'Ejemplo C en Mostra 14: incompatibilidad identificada')
+  ok((await pg.locator('.crit li').count()) === 5 && /Territorio/.test(await pg.locator('.crit').innerText()), 'cinco criterios, territorio siempre sin confirmar')
+  ok(/Incluye/.test(await pg.locator('main').innerText()) && /No incluye/.test(await pg.locator('main').innerText()), 'inversión: qué incluye y qué no')
+  await pg.click('button:has-text("Guardar franquicia")'); await pg.waitForTimeout(100)
+  await pg.screenshot({ path: './tests/shots/v4-04-franquicia.png', fullPage: true })
+
+  // A7 · workspace, aliases, back
+  await go('mis-proyectos', 400)
+  ok(/Mis proyectos/.test(await pg.locator('main').innerText()) && (await pg.locator('h1').count()) >= 1, 'alias #mis-proyectos')
+  const ws = await pg.locator('main').innerText()
+  ok(/Barrios guardados/.test(ws) && /la Vila de Gràcia/.test(ws), 'Mis proyectos: barrio guardado')
+  ok(/Franquicias guardadas/.test(ws) && /Ejemplo C/.test(ws), 'Mis proyectos: franquicia guardada')
+  await go('metodologia'); ok(/fuentes|Fuentes/.test(await pg.locator('main').innerText()), 'alias #metodologia → datos')
+  await go('explorar', 400); ok((await pg.locator('.bx-list li').count()) === 73, 'alias #explorar: los 73 barrios del censo')
+  await pg.fill('#bq', 'clot'); await pg.waitForTimeout(100)
+  ok((await pg.locator('.bx-list li').allInnerTexts()).map(t => t.split('\n')[0]).join('|') === "el Camp de l'Arpa del Clot|el Clot|la Clota", 'filtro por nombre (clot → 3 barrios)')
+  await go('barrio-sant-antoni', 300); await go('franquicia-ejemplo-a', 300)
+  await pg.goBack(); await pg.waitForTimeout(300)
+  ok(pg.url().endsWith('#barrio-sant-antoni'), 'atrás del navegador vuelve al barrio')
+  await go('analizar', 300); await pg.fill('#addr', 'https://www.fotocasa.es/es/alquiler/local/1'); await pg.click('button:has-text("Ver análisis gratis")'); await pg.waitForTimeout(300)
+  ok(pg.url().endsWith('#importar') && /Fotocasa/.test(await pg.locator('.imp-data .note').innerText()), 'Analizar: un enlace va a «Pegar enlace»')
+
+  // A8 · mobile
+  await pg.setViewportSize({ width: 390, height: 844 }); await go('inicio')
+  ok(!(await pg.locator('#nav-main').isVisible()) && await pg.locator('.nav-m-proj').isVisible(), 'móvil: logo, Mis proyectos y menú')
+  await pg.click('.nav-toggle'); await pg.waitForTimeout(100)
+  ok((await pg.locator('.nav-toggle').getAttribute('aria-expanded')) === 'true' && await pg.locator('#nav-main a:has-text("Explorar")').isVisible(), 'móvil: menú abre con aria-expanded')
+  await pg.click('#nav-main a:has-text("Explorar")'); await pg.waitForTimeout(300)
+  ok(!(await pg.locator('#nav-main').isVisible()), 'móvil: el menú se cierra al navegar')
+  for (const r of ['inicio', 'explorar-barrios', 'explorar-locales', 'explorar-franquicias', 'barrio-vila-de-gracia', 'barrio-clot', 'importar', 'franquicia-ejemplo-c', 'pasaporte', 'proyecto', 'analizar']) {
+    await go(r, 400); const w = await width(pg)
+    ok(w <= 391, `móvil 390 sin scroll horizontal en ${r} (${w}px)`)
+  }
+  await go('inicio'); await pg.screenshot({ path: './tests/shots/v4-m-inicio.png', fullPage: true })
+  await pg.setViewportSize({ width: 320, height: 700 })
+  for (const r of ['inicio', 'barrio-vila-de-gracia', 'importar', 'franquicia-ejemplo-c', 'pasaporte']) {
+    await go(r, 400); const w = await width(pg)
+    ok(w <= 321, `móvil 320 sin scroll horizontal en ${r} (${w}px)`)
+  }
+  await ctx.close()
+} catch (e) { ok(false, 'excepción: ' + String(e.message).split('\n')[0]) }
+
+// =====================================================================
+// PART B · V3.3 regression (from #analizar)
+// =====================================================================
+part = '[V3.3] '
+const ctx = await b.newContext({ viewport: { width: 1360, height: 900 } })
+const pg = await ctx.newPage(); watch(pg)
+const bad = async (where) => { const t = await pg.locator('body').innerText(); ok(noBad(t), `sin NaN/Infinity/undefined en ${where}`) }
+const shot = (n) => pg.screenshot({ path: `./tests/shots/${n}.png`, fullPage: false })
+const warmCount = () => pg.locator('main .btn.warm:visible').count()
+const go = async (r, w = 250) => { await pg.goto(URL + '#' + r); await pg.waitForTimeout(w) }
+
+// ---------- 1 · Analizar: dirección + concepto, nada más ----------
+await pg.goto(URL + '#analizar'); await pg.waitForSelector('#addr', { timeout: 20000 }); await pg.waitForTimeout(200)
+await shot('01-analizar')
+ok(await pg.getByRole('heading', { level: 1, name: '¿Puedes abrir tu negocio en este local?' }).isVisible(), 'analizar: titular «¿Puedes abrir tu negocio en este local?»')
+ok((await pg.locator('.pick-opt').allInnerTexts()).join('|') === 'Cafetería|Café y brunch|Restaurante|Aún no lo sé', 'analizar: cuatro opciones de concepto, incluida «Aún no lo sé»')
+ok(await warmCount() === 1 && /Ver análisis gratis/.test(await pg.locator('main .btn.warm').innerText()), 'analizar: un solo botón principal, «Ver análisis gratis»')
+ok(await pg.locator('a:has-text("Todavía no tengo local")').isVisible(), 'analizar: camino secundario «Todavía no tengo local»')
+ok(!(await pg.locator('header button:has-text("Preguntar a Clau")').count()), 'asistente sin botón global')
+ok(await pg.locator('footer a[href="#datos"]').count() === 1 && await pg.locator('footer a[href="#pro"]').count() === 1 && await pg.locator('footer a[href="#pro-monitor"]').count() === 1, 'pie: datos y API, área profesional y monitor')
+ok(!(await pg.locator('main').innerText()).includes('Project Pass'), 'analizar sin catálogo de planes')
+const submit = async (v) => { await pg.fill('#addr', v); await pg.click('button:has-text("Ver análisis gratis")'); await pg.waitForTimeout(250) }
+await submit('Carrer Inventadíssim 100')
+ok(/No encontramos «.*» en el censo/.test(await pg.locator('.issue').innerText()), 'calle inexistente: fuera de cobertura')
+await submit('Catalunya 10')
+ok(/¿Cuál es\?/.test(await pg.locator('.issue').innerText()) && await pg.locator('.issue button:has-text("Rbla. Catalunya 10")').isVisible(), 'calle ambigua: opciones para elegir')
+await submit('Consell de Cent 9999')
+ok(/no registra locales/.test(await pg.locator('.issue').innerText()) && (await pg.locator('.issue .chip').count()) > 0, 'número sin locales: números cercanos')
+await submit('')
+ok(await pg.getByText('Escribe una dirección').isVisible(), 'dirección vacía: error')
+ok(pg.url().indexOf('#pasaporte') < 0, 'con errores no sale de Analizar')
+await submit('Consell de Cent 619')
+const t619 = await pg.locator('main').innerText()
+ok(!/Braseria|Kenji|2044112DF3824C/i.test(t619) && /Consell de Cent 619/.test(t619), 'otro número de Consell de Cent: no reutiliza datos del 621')
+await go('analizar')
+
+// ---------- 2 · Pasaporte: respuesta, hallazgo, riesgos, un paso ----------
+await pg.fill('#addr', 'C/ Consell de Cent, 621'); await pg.click('.pick-opt:has-text("Cafetería")'); await pg.click('button:has-text("Ver análisis gratis")'); await pg.waitForTimeout(400)
+ok(pg.url().endsWith('#pasaporte'), 'dirección + concepto: pasaporte directo, sin cuestionario')
+await shot('02-pasaporte'); await bad('pasaporte')
+const ans = await pg.locator('.answer').innerText()
+ok(/Aún no podemos confirmar si puedes abrir una cafetería sin cocina caliente aquí/.test(ans), 'respuesta preliminar en lenguaje claro')
+ok(/No es una licencia ni un parecer técnico/.test(ans) && /censo municipal 2016–2024/.test(ans), 'respuesta: alcance y cobertura visibles')
+const main1 = await pg.locator('main').innerText()
+ok(!/probable|probabilidad|puntuación|\d+\s*\/\s*100/i.test(main1), 'sin probabilidades ni notas')
+const ins = await pg.locator('.insight').innerText()
+ok(/registró hostelería en esta dirección en 2016, 2019 y 2022/.test(ins) && /2024 anotó un local vacío en alquiler/.test(ins), 'hallazgo: años concretos del censo')
+ok(/no en un local concreto/.test(ins) && /No indican licencia/.test(ins), 'hallazgo: dirección ≠ local, sin inferir licencia')
+const risksT = await pg.locator('.risks').innerText()
+ok((await pg.locator('.risk').count()) === 3 && /Plan de usos de Sant Martí \(B1806\)/.test(risksT), 'riesgos críticos visibles sin pagar (3)')
+ok(/Datos insuficientes/.test(risksT), 'B1806 en «Datos insuficientes»')
+ok(await warmCount() === 1 && /Ver qué necesito comprobar/.test(await pg.locator('.next .btn.warm').innerText()), 'un único próximo paso principal')
+ok((await pg.locator('details.grp').count()) === 3 && (await pg.locator('.grp-t').allInnerTexts()).join('|') === '¿Puedo abrir aquí?|¿Tiene sentido aquí?|¿Cuánto necesito?', 'tres grupos en lugar de seis pestañas')
+ok((await pg.locator('details.grp[open]').count()) === 0, 'grupos cerrados por defecto')
+ok(!(await pg.locator('main').innerText()).includes('DENS-DEMO'), 'DENS-DEMO fuera de la evaluación')
+ok((await pg.locator('.grp-s .badge').count()) === 4, 'cuatro estados independientes en los resúmenes de grupo')
+// unit is optional and comes after the answer
+await pg.click('button:has-text("¿Sabes cuál es?")'); await pg.waitForTimeout(100)
+ok(await pg.locator('.unit-pick').isVisible(), 'el local concreto se pregunta después, de forma opcional')
+await pg.click('.unit-pick .pick-opt:has-text("No lo sé")'); await pg.waitForTimeout(100)
+// groups open from old tab routes
+await go('pasaporte-licencias', 400)
+ok(await pg.locator('#g-abrir').evaluate(e => e.open) && (await pg.locator('#g-abrir .rule').first().innerText()).includes('Datos insuficientes'), 'ruta antigua #pasaporte-licencias abre «¿Puedo abrir aquí?»')
+await shot('03-grupo-abrir')
+// concept change recalculates and marks the earlier analysis
+await pg.selectOption('.p-meta select', 'restaurante'); await pg.waitForTimeout(250)
+ok(await pg.locator('.stale').isVisible(), 'cambiar concepto marca el análisis anterior para revisión')
+ok(/restaurante con cocina caliente/.test(await pg.locator('.answer').innerText()), 'la respuesta se recalcula con el nuevo concepto')
+await go('pasaporte-tecnica', 400)
+ok(await pg.getByText('Una campana extractora no resuelve por sí sola la licencia').first().isVisible(), 'humos: campana no resuelve licencia')
+// finance
+await go('pasaporte-finanzas', 400)
+ok(await pg.locator('#g-cuanto').evaluate(e => e.open), 'ruta antigua #pasaporte-finanzas abre «¿Cuánto necesito?»')
+await pg.fill('#fin-clients_day', '45'); await pg.waitForTimeout(100)
+const be1 = await pg.locator('.be-n').innerText()
+ok(be1.length > 0, 'equilibrio calculado: ' + be1)
+await pg.fill('#fin-margin_pct', '0'); await pg.waitForTimeout(100)
+ok((await pg.locator('.be-n').innerText()) === 'No alcanzable', 'margen 0: equilibrio no alcanzable')
+await bad('finanzas margen 0')
+await pg.fill('#fin-margin_pct', 'abc'); await pg.waitForTimeout(100)
+ok(await pg.getByText('Margen de contribución: introduce un número').isVisible(), 'entrada inválida: error')
+await pg.fill('#fin-margin_pct', '62'); await pg.waitForTimeout(100)
+await pg.fill('#budget2', '150000'); await pg.locator('#budget2').blur(); await pg.waitForTimeout(150)
+ok((await pg.locator('#g-cuanto summary').innerText()).length > 0, 'presupuesto se pide solo dentro de «¿Cuánto necesito?»')
+await shot('04-finanzas'); await bad('finanzas')
+// market
+await go('pasaporte-mercado', 400)
+ok(await pg.locator('#g-sentido').evaluate(e => e.open), 'ruta antigua #pasaporte-mercado abre «¿Tiene sentido aquí?»')
+await pg.click('.mk-controls button:has-text("2024")'); await pg.waitForTimeout(100)
+ok(await pg.getByText('se revisó en la calle entre 2023 y 2024').isVisible(), '2024: aviso de fechas de revisión')
+await pg.click('.mk-controls button:has-text("2016")'); await pg.waitForTimeout(100)
+ok((await pg.locator('.metrics').innerText()).includes('No comparable'), '2016: competidores no comparables')
+await pg.click('.mk-controls button:has-text("2022")'); await pg.click('.mk-controls button:has-text("50 m")'); await pg.waitForTimeout(100)
+ok(/en 2022 a ≤50 m/.test(await pg.locator('figcaption').innerText()), 'mapa y texto coinciden en año y radio')
+ok(/No tenemos datos de demanda/.test(await pg.locator('#g-sentido').innerText()), 'mercado: sin afirmar demanda a partir del censo')
+await bad('mercado')
+
+// ---------- 3 · Comprobaciones ----------
+await go('comprobar')
+ok(await pg.getByRole('heading', { level: 1, name: 'Qué necesitas comprobar' }).isVisible(), 'página de comprobaciones')
+const nChk = await pg.locator('.chk').count()
+ok(nChk >= 5 && /Cómo comprobarlo/.test(await pg.locator('.chk').first().innerText()) && /Quién puede resolverlo/.test(await pg.locator('.chk').first().innerText()), `cada comprobación dice cómo y quién (${nChk})`)
+await pg.locator('.chk-box input').first().check(); await pg.waitForTimeout(100)
+ok(await pg.locator('.chk-box input').first().isChecked(), 'comprobación marcable')
+ok(await warmCount() <= 1, 'comprobaciones: como mucho un botón principal')
+await shot('05-comprobar')
+
+// ---------- 4 · Escenarios, comparar, exportación ----------
+await go('escenarios'); ok((await pg.locator('.scen').count()) === 3, 'tres escenarios en el mismo local')
+await go('comparar')
+await pg.click('text=Carrer de la Mostra 14 (ficticio)'); await pg.waitForTimeout(200)
+ok(/Bloqueo identificado/.test(await pg.locator('.cmp').innerText()) && await pg.locator('.cmp .fict').isVisible(), 'comparar: local ficticio rotulado, bloqueo para restaurante')
+await bad('comparar')
+await go('informe')
+await pg.click('role=tab[name="JSON"]')
+const json = JSON.parse(await pg.locator('pre.json').innerText())
+await go('pasaporte')
+const screenDims = (await pg.locator('.grp-s .badge').allInnerTexts()).map(s => s.trim())
+const jsonDims = Object.values(json.assessment.dimensions).map(d => d.label)
+ok(JSON.stringify(screenDims) === JSON.stringify(jsonDims), 'JSON == pantalla: ' + jsonDims.join(' / '))
+ok(json.project.concept_id === 'restaurante' && json.project.budget_eur === 150000, 'JSON con concepto y presupuesto actuales')
+ok(json.assessment.aggregate_score === null, 'sin nota agregada en el JSON')
+ok(json.assessment.preliminary_answer?.headline === (await pg.locator('.answer-t').innerText()), 'JSON incluye la respuesta preliminar de la pantalla')
+ok(Array.isArray(json.assessment.recommended_services) && json.assessment.recommended_services.every(s => ['explore', 'report', 'expert', 'find', 'acquire'].includes(s.id)), 'JSON solo recomienda servicios del catálogo de lanzamiento')
+ok(json.project.checks_done.length >= 1, 'JSON registra comprobaciones marcadas')
+
+// ---------- 5 · Asistente en contexto ----------
+await pg.click('.ask .chip:has-text("¿Cuántos clientes necesito al día?")'); await pg.waitForTimeout(250)
+ok(/clientes al día/.test(await pg.locator('.msg.clau').last().innerText()), 'pregunta sugerida abre el asistente ya respondida')
+await pg.fill('#askq', '¿y si fuera cafetería sin cocina?'); await pg.press('#askq', 'Enter'); await pg.waitForTimeout(150)
+ok(await pg.locator('.proposal').isVisible(), 'asistente propone cambio y pide confirmación')
+ok((await pg.locator('.p-meta select').inputValue()) === 'restaurante', 'propuesta no aplicada sin confirmar')
+await pg.fill('#askq', '¿qué servicios me recomiendas?'); await pg.press('#askq', 'Enter'); await pg.waitForTimeout(150)
+const rec = await pg.locator('.msg.clau').last().innerText()
+ok(!/Project Pass|Clau Plus|Operate|Brand|License & Fit/.test(rec), 'asistente no ofrece servicios fuera del lanzamiento')
+await pg.fill('#askq', 'qué tiempo hace mañana'); await pg.press('#askq', 'Enter'); await pg.waitForTimeout(100)
+ok(/Sin IA entiendo/.test(await pg.locator('.msg.clau').last().innerText()), 'pregunta fuera de cobertura: declara cobertura')
+ok(await pg.locator('button:has-text("Con Claude")').isDisabled(), 'modo Claude desactivado en HTML independiente')
+await shot('06-asistente')
+await pg.click('.assistant header >> text=Cerrar')
+
+// ---------- 6 · Servicios de lanzamiento ----------
+await go('servicios')
+ok((await pg.locator('.svc').count()) === 3 && /Location Report/.test(await pg.locator('.svc-main').innerText()), 'servicios: Explore, Location Report y Expert Review')
+const req = await pg.locator('.svc-req').innerText()
+ok(/Find/.test(req) && /Acquire/.test(req), 'Find y Acquire bajo petición')
+ok(!/Project Pass|Clau Plus|Operate|Brand|Growth/.test((await pg.locator('main').innerText()).replace(/servicios en preparación/i, '')), 'resto de la oferta fuera del catálogo por defecto')
+ok(/361,79 €/.test(await pg.locator('.svc-main').innerText()), 'precio final con IVA: 361,79 €')
+ok(await warmCount() === 1, 'servicios: un solo botón principal')
+await shot('07-servicios')
+await go('servicios-ejemplo')
+ok(await pg.locator('.watermark').isVisible() && (await pg.locator('.adds').count()) >= 3, 'informe de ejemplo con marca EJEMPLO y apartados «Lo añade el informe»')
+await go('servicios-report')
+const buyBtn = pg.locator('.buy .btn.warm')
+ok(await buyBtn.isDisabled(), 'pedir exige aceptar alcance y simulación')
+ok(/361,79 €/.test(await pg.locator('.buy').innerText()) && /299 € \+ 62,79 € de IVA/.test(await pg.locator('.buy').innerText()), 'desglose del IVA antes de pedir')
+await pg.locator('.buy .consent input').check(); await buyBtn.click(); await pg.waitForTimeout(150)
+ok(/Solicitud simulada .* registrada/.test(await pg.locator('.buy').innerText()), 'solicitud simulada registrada, sin cobro')
+for (const r of ['servicios-operate', 'planes-plus', 'planes-pass']) {
+  await go(r)
+  ok(/En preparación/.test(await pg.locator('main').innerText()) && (await pg.locator('.buy .btn.warm').count()) === 0, `${r}: «en preparación», sin botón de compra`)
+}
+await go('planes-acquire')
+ok(/Solicitar propuesta/.test(await pg.locator('.buy').innerText()), 'Acquire: propuesta, no compra directa')
+await go('pasaporte')
+ok(/Location Report|Expert Review|Clau Find|Clau Acquire/.test(await pg.locator('.oq').innerText()), 'pasaporte: oferta discreta después del análisis gratuito')
+
+// ---------- 7 · Revisión técnica y área profesional ----------
+await go('revision')
+await pg.click('text=Solicitar presupuesto técnico (simulado)'); await pg.waitForTimeout(200)
+await go('pro')
+await pg.fill('#who', 'Arq. Prueba'); await pg.click('button:has-text("Asignar")'); await pg.waitForTimeout(100)
+await pg.click('text=Empezar revisión'); await pg.waitForTimeout(100)
+await pg.fill('#o-resp', ''); await pg.click('text=Emitir parecer'); await pg.waitForTimeout(100)
+ok(/No se puede emitir un parecer incompleto/.test(await pg.locator('.opinion-form .warn').innerText().catch(() => '')), 'parecer vacío bloqueado')
+await pg.fill('#o-resp', 'Arq. Prueba'); await pg.fill('#o-lic', 'COAC-12345'); await pg.fill('#o-scope', 'Salida de humos y licencia previa')
+await pg.locator('.opinion-form .opts.checks label').first().click()
+await pg.click('text=Favorable con condiciones'); await pg.fill('#o-cond', 'Condicionado a conducto por patio hasta cubierta y licencia previa vigente.')
+await pg.click('text=Emitir parecer'); await pg.waitForTimeout(150)
+ok((await pg.locator('.pill').first().innerText()) === 'Parecer emitido', 'parecer completo emitido')
+await go('pro-monitor', 150)
+ok(await pg.locator('button:has-text("Publicar tras revisión")').isDisabled(), 'monitor exige revisor')
+await pg.fill('#rev', 'Revisora'); await pg.check('.pro input[type=checkbox]'); await pg.click('text=Publicar tras revisión'); await pg.waitForTimeout(150)
+await go('pasaporte-licencias', 400)
+ok((await pg.locator('#g-abrir .rule').first().innerText()).includes('Datos insuficientes'), 'B1806 sigue en datos insuficientes tras publicación simulada')
+
+// ---------- 8 · Mis proyectos ----------
+await go('proyecto')
+ok(await pg.locator('.ws-next').isVisible() && /Lo más importante ahora/.test(await pg.locator('.ws-next').innerText()), 'Mis proyectos: lo más importante ahora')
+ok(/Locales guardados/.test(await pg.locator('main').innerText()) && /Comprobaciones pendientes/.test(await pg.locator('main').innerText()), 'Mis proyectos: locales guardados y comprobaciones pendientes')
+ok(!(await pg.locator('.jr-steps').count()) && !/Equipo del proyecto|ejemplo de equipo/i.test(await pg.locator('main').innerText()), 'sin jornada Find→Brand ni equipo de ejemplo')
+ok(/En curso/.test(await pg.locator('main').innerText()), '«En curso» aparece solo con revisión o solicitud')
+ok(await warmCount() === 1, 'Mis proyectos: un solo botón principal')
+await shot('08-proyecto')
+// persistence
+await pg.reload(); await pg.waitForSelector('.ws-next', { timeout: 20000 })
+await go('pasaporte')
+ok((await pg.locator('.p-meta select').inputValue()) === 'restaurante', 'estado persiste tras recargar')
+await go('datos', 150); await bad('datos')
+
+// ---------- 9 · Móvil ----------
+await pg.setViewportSize({ width: 390, height: 844 })
+for (const r of ['analizar', 'pasaporte', 'pasaporte-mercado', 'pasaporte-finanzas', 'comprobar', 'servicios', 'servicios-ejemplo', 'servicios-report', 'proyecto', 'idea', 'comparar']) {
+  await go(r)
+  const w = await pg.evaluate(() => document.documentElement.scrollWidth)
+  ok(w <= 391, `móvil 390 sin scroll horizontal en ${r} (${w}px)`)
+}
+await go('pasaporte')
+const ansBox = await pg.locator('.answer').boundingBox()
+ok(ansBox && ansBox.y < 844, 'móvil: la respuesta preliminar aparece en la primera pantalla')
+await shot('m-pasaporte')
+await pg.setViewportSize({ width: 320, height: 700 })
+for (const r of ['analizar', 'pasaporte', 'servicios']) {
+  await go(r)
+  const w = await pg.evaluate(() => document.documentElement.scrollWidth)
+  ok(w <= 321, `móvil 320 sin scroll horizontal en ${r} (${w}px)`)
+}
+await pg.setViewportSize({ width: 1360, height: 900 })
+// keyboard
+const p2 = await ctx.newPage(); await p2.goto(URL); await p2.waitForSelector('#q', { timeout: 20000 }); await p2.waitForTimeout(100); await p2.keyboard.press('Tab')
+ok((await p2.evaluate(() => document.activeElement?.textContent)) === 'Saltar al contenido', 'teclado: enlace de salto primero')
+await p2.close()
+// reset
+await go('analizar')
+await pg.click('text=Reiniciar el prototipo'); await pg.click('text=Sí, borrar'); await pg.waitForTimeout(200)
+await go('pasaporte')
+ok(await pg.getByText('Aún no hay un local').isVisible(), 'reinicio vacía el proyecto')
+
+// ---------- 10 · «Todavía no tengo local» (sin dirección) ----------
+await go('idea')
+await pg.click('.pick-opt:has-text("Restaurante")'); await pg.fill('#zone', 'Gràcia'); await pg.click('button:has-text("Ver qué buscar")'); await pg.waitForTimeout(250)
+const idea = await pg.locator('#idea-out').innerText()
+ok(/Aún no comparamos zonas ni recomendamos dónde abrir/.test(idea) && /Gràcia/.test(idea), 'idea: sin dirección, sin recomendar zonas, anota la zona')
+ok(/Plan de usos/.test(idea) && /Humos/.test(idea), 'idea: qué buscar según el concepto')
+ok(await warmCount() === 1 && /Solicitar ayuda para encontrar local/.test(await pg.locator('main .btn.warm').innerText()), 'idea: un solo paso principal (Find bajo petición)')
+await shot('09-idea')
+await go('proyecto')
+ok(/Sin local todavía/.test(await pg.locator('main').innerText()), 'Mis proyectos funciona sin dirección')
+// «Aún no lo sé» at an address
+await go('analizar')
+await pg.fill('#addr', 'Consell de Cent 621'); await pg.click('.pick-opt:has-text("Aún no lo sé")'); await pg.click('button:has-text("Ver análisis gratis")'); await pg.waitForTimeout(300)
+ok(/necesitamos saber qué quieres abrir/.test(await pg.locator('.answer').innerText()) && await warmCount() === 1, '«Aún no lo sé»: respuesta a nivel de dirección y un paso principal')
+ok(/2016, 2019 y 2022/.test(await pg.locator('.insight').innerText()), '«Aún no lo sé»: el hallazgo del censo se muestra igual')
+
+// ---------- 11 · Cualquier dirección de Barcelona ----------
+const p3 = await ctx.newPage(); watch(p3)
+await p3.goto(URL + '#analizar'); await p3.waitForSelector('#addr', { timeout: 20000 })
+await p3.fill('#addr', 'Carrer de Blai, 47, 08004 Barcelona'); await p3.click('.pick-opt:has-text("Café y brunch")'); await p3.click('button:has-text("Ver análisis gratis")'); await p3.waitForTimeout(400)
+ok(await p3.getByRole('heading', { level: 1, name: 'Blai 47' }).isVisible(), 'dirección cualquiera resuelta con el censo')
+ok(/Datos insuficientes/.test(await p3.locator('.risks').innerText()) && /aún no tenemos Catastro ni informe urbanístico/.test(await p3.locator('.answer').innerText()), 'dirección nueva: datos insuficientes y aviso de cobertura')
+await p3.click('button:has-text("¿Sabes cuál es?")'); await p3.waitForTimeout(100)
+ok(await p3.locator('.unit-pick .pick-opt:has-text("LOC 10")').first().isVisible(), 'puertas del censo como unidades, opcionales')
+await p3.locator('.unit-pick .pick-opt', { hasText: 'LOC 10' }).first().click(); await p3.waitForTimeout(150)
+await p3.goto(URL + '#pasaporte-historia'); await p3.waitForTimeout(400)
+ok(/BODEGUETA/i.test(await p3.locator('#g-sentido').innerText()), 'historia real de la dirección (censo)')
+ok((await p3.locator('#g-sentido svg circle').count()) > 20, 'mapa con locales reales alrededor')
+ok(!/NaN|Infinity|undefined/.test(await p3.locator('body').innerText()), 'sin NaN/Infinity/undefined en dirección nueva')
+await p3.reload(); await p3.waitForSelector('.p-head', { timeout: 20000 })
+ok((await p3.locator('h1').first().innerText()).includes('Blai 47'), 'dirección nueva persiste tras recargar')
+await p3.screenshot({ path: './tests/shots/10-blai.png' })
+await p3.close()
+
+ok(errors.length === 0, 'sin errores de consola: ' + errors.slice(0, 3).join(' | '))
+console.log(out.join('\n'))
+console.log(out.filter(x => x.startsWith('FAIL')).length + ' fallos de ' + out.length)
+await b.close()

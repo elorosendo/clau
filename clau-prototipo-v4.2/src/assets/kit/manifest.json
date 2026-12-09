@@ -1,0 +1,213 @@
+{
+  "version": "1.0",
+  "palette": {
+    "ink": "#0E0E0E",
+    "orange": "#FF5B2E",
+    "yellow": "#F2E443",
+    "olive": "#8E8A1E",
+    "mint": "#DCE5D8",
+    "lilac": "#BDB6F2",
+    "cream": "#EEEAE2",
+    "off_white": "#FAF8F4"
+  },
+  "assets": [
+    {
+      "group": "01-packs",
+      "id": "find",
+      "title": "Find",
+      "alt_es": "Retícula de manzanas con una parcela destacada.",
+      "suggested_background": "#F2E443",
+      "svg": "01-packs/svg/find.svg",
+      "png": "01-packs/png/find.png",
+      "usage": "Card Find, localização e descoberta.",
+      "repeatable": false
+    },
+    {
+      "group": "01-packs",
+      "id": "acquire",
+      "title": "Acquire",
+      "alt_es": "Un portal abierto representa una nueva oportunidad.",
+      "suggested_background": "#FF5B2E",
+      "svg": "01-packs/svg/acquire.svg",
+      "png": "01-packs/png/acquire.png",
+      "usage": "Card Acquire, compra e regularização.",
+      "repeatable": false
+    },
+    {
+      "group": "01-packs",
+      "id": "build",
+      "title": "Build",
+      "alt_es": "Planta conceptual con habitaciones y una apertura.",
+      "suggested_background": "#DCE5D8",
+      "svg": "01-packs/svg/build.svg",
+      "png": "01-packs/png/build.png",
+      "usage": "Card Build, adaptação e reforma.",
+      "repeatable": false
+    },
+    {
+      "group": "01-packs",
+      "id": "operate",
+      "title": "Operate",
+      "alt_es": "Módulos verticales que representan el ritmo de una operación.",
+      "suggested_background": "#8E8A1E",
+      "svg": "01-packs/svg/operate.svg",
+      "png": "01-packs/png/operate.png",
+      "usage": "Card Operate, gestão e operação; gráfico decorativo, não dados.",
+      "repeatable": false
+    },
+    {
+      "group": "01-packs",
+      "id": "brand",
+      "title": "Brand",
+      "alt_es": "Una forma singular destaca dentro de una familia de módulos.",
+      "suggested_background": "#BDB6F2",
+      "svg": "01-packs/svg/brand.svg",
+      "png": "01-packs/png/brand.png",
+      "usage": "Card Brand, identidade e posicionamento.",
+      "repeatable": false
+    },
+    {
+      "group": "01-packs",
+      "id": "clau-360",
+      "title": "Clau 360",
+      "alt_es": "Cuatro módulos conectados por un núcleo común.",
+      "suggested_background": "#FAF8F4",
+      "svg": "01-packs/svg/clau-360.svg",
+      "png": "01-packs/png/clau-360.png",
+      "usage": "Card 360, coordenação integrada.",
+      "repeatable": false
+    },
+    {
+      "group": "02-marca",
+      "id": "open-block",
+      "title": "The open block",
+      "alt_es": "Una manzana achaflanada contiene una puerta abierta.",
+      "suggested_background": "#F2E443",
+      "svg": "02-marca/svg/open-block.svg",
+      "png": "02-marca/png/open-block.png",
+      "usage": "Hero, campanha, assinatura gráfica exploratória; não é logotipo definitivo.",
+      "repeatable": false
+    },
+    {
+      "group": "02-marca",
+      "id": "intelligence-layers",
+      "title": "Layers of intelligence",
+      "alt_es": "Capas superpuestas de información urbana.",
+      "suggested_background": "#BDB6F2",
+      "svg": "02-marca/svg/intelligence-layers.svg",
+      "png": "02-marca/png/intelligence-layers.png",
+      "usage": "Hero Intelligence, metodologia; usar uma ilustração por seção.",
+      "repeatable": false
+    },
+    {
+      "group": "02-marca",
+      "id": "urban-grid",
+      "title": "Urban geometry",
+      "alt_es": "Mosaico inspirado en las manzanas de Barcelona.",
+      "suggested_background": "#EEEAE2",
+      "svg": "02-marca/svg/urban-grid.svg",
+      "png": "02-marca/png/urban-grid.png",
+      "usage": "Hero e comunicação institucional.",
+      "repeatable": false
+    },
+    {
+      "group": "03-produto",
+      "id": "license-documents",
+      "title": "Licencias",
+      "alt_es": "Documentos superpuestos con información pendiente de incorporar.",
+      "suggested_background": "#DCE5D8",
+      "svg": "03-produto/svg/license-documents.svg",
+      "png": "03-produto/png/license-documents.png",
+      "usage": "Licenças, documentos necessários; sem símbolo de aprovação.",
+      "repeatable": false
+    },
+    {
+      "group": "03-produto",
+      "id": "technical-feasibility",
+      "title": "Viabilidad técnica",
+      "alt_es": "Corte conceptual de un edificio con un recorrido de extracción.",
+      "suggested_background": "#DCE5D8",
+      "svg": "03-produto/svg/technical-feasibility.svg",
+      "png": "03-produto/png/technical-feasibility.png",
+      "usage": "Viabilidade técnica; esquema ilustrativo, não solução de engenharia.",
+      "repeatable": false
+    },
+    {
+      "group": "03-produto",
+      "id": "location-history",
+      "title": "Historia",
+      "alt_es": "Tres fachadas esquemáticas conectadas por una línea temporal.",
+      "suggested_background": "#EEEAE2",
+      "svg": "03-produto/svg/location-history.svg",
+      "png": "03-produto/png/location-history.png",
+      "usage": "Histórico comercial; sem inferir atividade contínua.",
+      "repeatable": false
+    },
+    {
+      "group": "03-produto",
+      "id": "market-context",
+      "title": "Mercado",
+      "alt_es": "Área de influencia conceptual con negocios alrededor de un punto.",
+      "suggested_background": "#F2E443",
+      "svg": "03-produto/svg/market-context.svg",
+      "png": "03-produto/png/market-context.png",
+      "usage": "Mercado e concorrência; não é mapa real nem demonstra demanda.",
+      "repeatable": false
+    },
+    {
+      "group": "03-produto",
+      "id": "financial-simulator",
+      "title": "Finanzas",
+      "alt_es": "Calculadora modular para explorar escenarios de inversión.",
+      "suggested_background": "#BDB6F2",
+      "svg": "03-produto/svg/financial-simulator.svg",
+      "png": "03-produto/png/financial-simulator.png",
+      "usage": "Simulador de investimento e ponto de equilíbrio.",
+      "repeatable": false
+    },
+    {
+      "group": "04-estados",
+      "id": "empty-project",
+      "title": "Nuevo proyecto",
+      "alt_es": "Una manzana con una apertura y un signo de añadir.",
+      "suggested_background": "#EEEAE2",
+      "svg": "04-estados/svg/empty-project.svg",
+      "png": "04-estados/png/empty-project.png",
+      "usage": "Estado vazio: nenhum projeto salvo; acompanhado de CTA textual.",
+      "repeatable": false
+    },
+    {
+      "group": "04-estados",
+      "id": "missing-evidence",
+      "title": "Por confirmar",
+      "alt_es": "Una lupa sobre un documento indica información pendiente.",
+      "suggested_background": "#EEEAE2",
+      "svg": "04-estados/svg/missing-evidence.svg",
+      "png": "04-estados/png/missing-evidence.png",
+      "usage": "Dados pendentes ou cobertura insuficiente; não implica erro nem licença rejeitada.",
+      "repeatable": false
+    },
+    {
+      "group": "05-padroes",
+      "id": "barcelona-tile",
+      "title": "Barcelona grid",
+      "alt_es": "Patrón repetible de manzanas achaflanadas.",
+      "suggested_background": "#FF5B2E",
+      "svg": "05-padroes/svg/barcelona-tile.svg",
+      "png": "05-padroes/png/barcelona-tile.png",
+      "usage": "Textura de marca, capas e áreas decorativas; evitar em texto.",
+      "repeatable": true
+    },
+    {
+      "group": "05-padroes",
+      "id": "open-doors-tile",
+      "title": "Open doors",
+      "alt_es": "Patrón repetible de portales geométricos.",
+      "suggested_background": "#BDB6F2",
+      "svg": "05-padroes/svg/open-doors-tile.svg",
+      "png": "05-padroes/png/open-doors-tile.png",
+      "usage": "Textura de marca, separadores e fundos decorativos.",
+      "repeatable": true
+    }
+  ]
+}

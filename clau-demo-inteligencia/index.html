@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clau · Demo de inteligencia</title>
+<meta name="claude:search" content="Demo interactiva de Clau: un agente que analiza qué negocio abrir en un local de Barcelona cruzando datos públicos reales del censo de locales, Catastro y el informe urbanístico. Muestra un mapa del entorno por años, las llamadas a cada fuente, un motor de reglas con estados y una calculadora de punto de equilibrio. Estilo suizo modular con azul y acentos naranjas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm product UI for a founder demo: confident, evidence first, nothing oversold
+   IDEA   a location passport being filled in live: each source a stamp, each rule a line in the ledger
+   PICTURE the 200 m map of real ground-floor units around Consell de Cent 621, switchable by census year
+   COLOUR warm grey ground, ink, Clau blue as lead, orange gradient only on the pin and the main action
+   TYPE   Hanken Grotesk throughout, tight on headings, tabular numerals; LAYOUT two-column hero, modular tiles below */
+:root{color-scheme:light dark;--bg:light-dark(#EEEAE2,#0F1014);--surf:light-dark(#FAF8F4,#1A1C22);--ink:light-dark(#0E0E0E,#EEEAE2);--mut:light-dark(#5c5a55,#aeb0b8);--line:light-dark(rgba(14,14,14,.14),rgba(238,234,226,.18));--blue:light-dark(#2448E8,#8DA6FF);--blue-s:light-dark(#DCE3FF,#1E2A55);--grad:linear-gradient(120deg,#FF5B2E,#FF9A3D);--ok:light-dark(#1F7A5A,#6FD3A8);--warn:light-dark(#A66300,#F2B45A);--bad:light-dark(#C2361B,#FF7A5C);--na:light-dark(#6b6b6b,#9a9a9a);--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:clamp(24px,3.5vw,56px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:14px}h3{font-size:18px;letter-spacing:-.01em;margin-bottom:8px}
+p{margin:0 0 10px}.mut{color:var(--mut)}.small{font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+.wm{font-weight:700;font-size:28px;letter-spacing:-.05em}.wm b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--surf);border-radius:var(--r);padding:clamp(16px,2vw,26px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0F1014)}
+.chip:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+textarea,input{font:inherit;font-size:16px;width:100%;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px}
+textarea{min-height:74px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{font:inherit;font-weight:600;font-size:16px;min-height:48px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;background:var(--grad);color:#0E0E0E}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}.btn[disabled]{opacity:.5;cursor:default}
+.trace{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.trace li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:var(--bg);font-size:14px;animation:in .35s ease}
+.trace code{font-weight:600;font-size:13px}.dot{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--blue)}
+.trace .src{color:var(--mut);white-space:nowrap}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.trace li{animation:none}}
+.answer{margin-top:14px;border-left:3px solid var(--blue);padding:4px 0 4px 16px;min-height:24px}
+.answer ul{margin:4px 0 10px;padding-left:20px}.answer p{margin:0 0 8px}
+.fig{position:relative;aspect-ratio:1/1;max-height:560px;width:100%}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.s4{grid-column:span 4}.s6{grid-column:span 6}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.kpi{font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:10px}.tl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}.tl b{font-size:18px}
+.st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap;border:1.5px solid currentColor}
+.st.restriction_identified{color:var(--bad)}.st.conditional{color:var(--warn)}.st.potentially_compatible{color:var(--ok)}.st.insufficient_data{color:var(--na)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right}
+.bars{display:grid;gap:7px}.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:14px}.bar div{height:12px;border-radius:6px;background:var(--line)}.bar div i{display:block;height:100%;border-radius:6px}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.calc label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+pre{overflow-x:auto;background:var(--bg);border-radius:14px;padding:12px;font-size:13px;margin:0}code{overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.s4,.s6,.s8{grid-column:span 12}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:110px minmax(0,1fr) 30px}.calc{grid-template-columns:minmax(0,1fr)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><span class="wm">cl<b>au</b></span><span class="pill">Demo de integraciones e inteligencia · datos públicos consultados el 08/12/2026</span></header>
+
+<main>
+<section class="band"><div class="wrap hero">
+ <div class="card">
+  <h1>¿Qué puedo abrir en Consell de Cent 621?</h1>
+  <p class="mut" style="margin-top:10px">El Clot, Sant Martí. Clau consulta el Catastro, cuatro censos municipales de locales y el informe urbanístico de la parcela, aplica reglas verificables y redacta una lectura con fuentes.</p>
+  <div class="chips" id="concepts" role="group" aria-label="Concepto de negocio"></div>
+  <label for="q" class="small mut">Tu pregunta</label>
+  <textarea id="q">Quiero abrir una cafetería de especialidad con algo de cocina. ¿Tiene sentido este local y qué me falta saber?</textarea>
+  <div class="row"><button class="btn" id="run">Analizar con Clau</button><button class="btn sec" id="stop" hidden>Detener</button><span class="small mut" id="hint"></span></div>
+  <ol class="trace" id="trace" aria-live="polite"></ol>
+  <div class="answer" id="answer" aria-live="polite"><p class="mut small">La lectura aparecerá aquí. Cada paso de arriba es una llamada real a los datos de la demo.</p></div>
+ </div>
+ <div class="card">
+  <div class="row" style="margin:0 0 10px;justify-content:space-between"><h3 style="margin:0">Entorno de 200 m</h3><div class="seg" id="years" role="group" aria-label="Año del censo"></div></div>
+  <div class="fig"><svg id="map" role="img" aria-label="Mapa de locales en planta baja alrededor de Consell de Cent 621"></svg></div>
+  <div class="legend" id="legend"></div>
+  <p class="small mut" id="mapnote" style="margin-top:8px"></p>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Lo que Clau sabe de este local</h2>
+ <div class="grid">
+  <div class="card s4"><h3>Parcela · Catastro</h3><p class="kpi">26</p><p class="mut small">inmuebles en la referencia 2044112DF3824C, construida en 1970</p><table><tbody id="cat"></tbody></table><p class="small mut" style="margin-top:8px">El Catastro clasifica la planta baja como almacén-estacionamiento, mientras el censo vio un restaurante. Es justo el tipo de discrepancia que Clau debe señalar.</p></div>
+  <div class="card s4"><h3>Historial observado · censo</h3><ul class="tl" id="hist"></ul><p class="small mut" style="margin-top:10px">Observaciones puntuales, no fechas de apertura o cierre.</p></div>
+  <div class="card s4"><h3>Entorno · <span id="envtitle"></span></h3><div class="row" style="margin:0 0 10px;gap:18px"><div><p class="kpi" id="k1"></p><p class="small mut" id="k1l"></p></div><div><p class="kpi" id="k2"></p><p class="small mut">locales vacíos en 2022</p></div></div><div class="bars" id="bars"></div></div>
+  <div class="card s8"><h3>Motor de reglas · <span id="rulestitle"></span></h3><p class="small mut">Código determinista: cada línea tiene fuente y estado. Un bloqueo regulatorio nunca se compensa con buen mercado.</p><table class="stack"><thead><tr><th>Regla</th><th>Resultado</th><th>Fuente</th></tr></thead><tbody id="rules"></tbody></table></div>
+  <div class="card s4"><h3>Números hipotéticos</h3><div class="calc" id="calc"></div><div style="margin-top:14px"><p class="kpi" id="be"></p><p class="small mut" id="bel"></p><p id="res" style="font-weight:600"></p><p class="small mut">Fórmula del documento vivo. Parámetros de ejemplo, no datos de mercado.</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+ <div class="card s8"><h2>Integraciones del MVP</h2><table class="stack"><thead><tr><th>Fuente</th><th>En esta demo</th><th>En producción</th><th>Prioridad</th></tr></thead><tbody id="integ"></tbody></table></div>
+ <div class="card s4"><h2>De la demo al producto</h2><p class="small">Las herramientas que usa el agente aquí son las mismas que expondría la API de Clau y, más adelante, un servidor MCP de solo lectura.</p><pre id="api"></pre></div>
+</div></section>
+</main>
+<footer class="band small mut"><div class="wrap">Datos: Ajuntament de Barcelona, Cens de locals en planta baixa 2016, 2019, 2022 y 2024 (Open Data BCN, CC BY 4.0); Dirección General del Catastro, consulta de la referencia 2044112DF3824C; informe «Situación urbanística de la parcela» del Ajuntament (documento sin valor normativo). El censo de 2024 cubre solo parte de el Clot. Esta demo no es una licencia, autorización municipal ni parecer técnico.</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GROUPS={rest:{l:'Restaurante',c:'#FF5B2E',a:[4,7,24,69]},bar:{l:'Bar o cafetería',c:'#F2A23B',a:[16,47,5]},pan:{l:'Panadería',c:'#C98A2B',a:[17]},alim:{l:'Alimentación',c:'#8E8A1E',a:[3,11,33,35,59,68]},moda:{l:'Moda',c:'#9B8FE8',a:[10,46]},vacio:{l:'Local vacío',c:'none',a:[0,1,2,48]},sin:{l:'Sin información',c:'#9a9a9a',a:[61,62,63,67]},otro:{l:'Otros servicios',c:'#6F86C9',a:[]}};
+const grp=a=>{for(const k in GROUPS)if(GROUPS[k].a.includes(a))return k;return 'otro'};
+const CONCEPTS={cafeteria:{l:'Cafetería',comp:['bar','pan']},restaurante:{l:'Restaurante',comp:['rest','bar']},ropa:{l:'Tienda de ropa',comp:['moda']},super:{l:'Supermercado',comp:['alim']},apuestas:{l:'Casa de apuestas',comp:[]}};
+const U=DATA.units.map(u=>{const obs={};u[5].split(',').forEach(p=>{const [y,a]=p.split(':');obs[2000+ +y]=+a});const x=u[4]*0.835,y=u[3]*1.113;return{st:DATA.streets[u[0]],num:u[1],porta:u[2],x,y,d:Math.hypot(x,y),obs,name:u[6]||''}}).filter(u=>u.d<=200);
+const S={concept:'cafeteria',year:2022,fin:{ticket:8,clients_day:75,days:26,margin:65,fixed:9000}};
+
+/* ---------- tools: the same functions the agent calls ---------- */
+const PARCEL={ref:'2044112DF3824C',address:'Carrer del Consell de Cent, 621, 08026 Barcelona',barrio:'el Clot',distrito:'Sant Martí',coords:DATA.center,catastro:{inmuebles:26,residencial:23,construccion:1970,planta_baja:[{ref:'2044112DF3824C0001',acceso:'Consell de Cent 621',uso:'Almacén-estacionamiento',m2:68},{ref:'2044112DF3824C0002',acceso:'Consell de Cent 621',uso:'Almacén-estacionamiento',m2:57},{ref:'2044112DF3824C0003',acceso:'Ptge. Vintró 1',uso:'Almacén-estacionamiento',m2:24}]},census_units:['LOC 10','LOC 20']};
+const HISTORY=[{year:2016,obs:'Braseria El 8 · «Serveis de menjar i begudes» (activo). Otra entrada de la parcela sin información.',st:'observado'},{year:2019,obs:'LOC 20: Kenji Braseria El 8 · Restaurante (activo). LOC 10: sin actividad económica.',st:'observado'},{year:2022,obs:'LOC 20: Kenji Braseria El 8 · Restaurante (activo). LOC 10 sin registro.',st:'observado'},{year:2024,obs:'Sin observación. El censo 2024 solo recoge 282 locales de el Clot frente a 904 en 2022: la ausencia no significa cierre.',st:'cobertura parcial'}];
+const REGS={zonificacion:'13E',ambitos:75,normas:[{ref:'B1806',tema:'Plan de usos de Sant Martí',relevancia:'restauración y cafeterías'},{ref:'PECAB15',tema:'Comercio alimentario',relevancia:'supermercados según formato y superficie'},{ref:'BE201C',tema:'Usos',relevancia:'general'},{ref:'3221',tema:'Patrimonio',relevancia:'reformas, fachada e instalaciones'},{ref:'B1878 / B1649',tema:'Suspensión de juegos de azar hasta 05/07/2027',relevancia:'casas de apuestas'}],fuente:'Ajuntament de Barcelona, «Situación urbanística de la parcela», 08/12/2026, sin valor normativo'};
+const RANK={restriction_identified:3,insufficient_data:2,conditional:1,potentially_compatible:0};
+const STL={restriction_identified:'Restricción identificada',insufficient_data:'Datos insuficientes',conditional:'Condicionado',potentially_compatible:'Potencialmente compatible'};
+const near=(gs,yr,r)=>U.filter(u=>u.d<=r&&gs.includes(grp(u.obs[yr]??-1)));
+const RULES=[
+ {id:'SUSP-JUEGO',on:c=>c==='apuestas',run:()=>({st:'restriction_identified',txt:'Suspensión indicada para juegos de azar hasta el 05/07/2027 (B1878, B1649). Verificar alcance y excepciones.',src:'Informe urbanístico'})},
+ {id:'USOS-B1806',on:c=>c==='cafeteria'||c==='restaurante',run:()=>({st:'insufficient_data',txt:'Aplica el plan de usos B1806. Clasificación exacta de la actividad y condiciones de densidad o distancia aún no estructuradas.',src:'Informe urbanístico'})},
+ {id:'DENS-DEMO',on:c=>c==='cafeteria'||c==='restaurante',run:()=>{const n=near(['rest','bar'],2022,50).length;return{st:n>=3?'conditional':'potentially_compatible',txt:`Cálculo real: ${n} locales de restauración o bar a menos de 50 m en 2022. Umbral de 3 ficticio, solo para mostrar cómo se evaluará B1806.`,src:'Censo 2022 + parámetro de ejemplo'}}},
+ {id:'HUMOS',on:c=>c==='restaurante'||c==='cafeteria',run:c=>({st:c==='restaurante'?'insufficient_data':'conditional',txt:c==='restaurante'?'Salida de humos no verificada. Imprescindible para cocina con humos.':'Con cocina ligera puede no requerir salida de humos; confirmar con técnico.',src:'Pendiente de visita'})},
+ {id:'ALIM-PECAB15',on:c=>c==='super',run:()=>({st:'insufficient_data',txt:'PECAB15 depende del formato y de la superficie de venta. Falta el dato de superficie útil.',src:'Informe urbanístico'})},
+ {id:'USO-GENERAL',on:c=>c==='ropa',run:()=>({st:'potentially_compatible',txt:'El informe no indica una restricción específica para comercio de ropa. Revisar usos generales (BE201C).',src:'Informe urbanístico'})},
+ {id:'PATR-3221',on:()=>true,run:()=>({st:'conditional',txt:'Posibles condicionantes patrimoniales en reformas, fachada e instalaciones (3221).',src:'Informe urbanístico'})},
+ {id:'CAT-USO',on:()=>true,run:()=>({st:'conditional',txt:'El Catastro registra la planta baja como almacén-estacionamiento (68 m² y 57 m²), pero el censo observó un restaurante en LOC 20 entre 2016 y 2022. Confirmar uso y superficie.',src:'Catastro + censos'})},
+ {id:'LICENCIA',on:()=>true,run:()=>({st:'insufficient_data',txt:'No consta licencia o comunicación de actividad vigente en las fuentes públicas consultadas. Pedir copia al propietario.',src:'Sin fuente pública'})}];
+function checkFeasibility(c){const out=RULES.filter(r=>r.on(c)).map(r=>({id:r.id,...r.run(c)}));const worst=out.reduce((a,r)=>RANK[r.st]>RANK[a]?r.st:a,'potentially_compatible');return{concepto:CONCEPTS[c].l,estado_global:worst,reglas:out}}
+function catchment(c,r=200){const cc=CONCEPTS[c];const all22=U.filter(u=>u.d<=r&&u.obs[2022]!==undefined);const comp=near(cc.comp,2022,r).sort((a,b)=>a.d-b.d);const comp19=near(cc.comp,2019,r).length,comp16=c==='cafeteria'||c==='restaurante'?near(['rest'],2016,r).length:null;
+ const vac=all22.filter(u=>grp(u.obs[2022])==='vacio').length;const both=U.filter(u=>u.d<=r&&u.porta&&u.obs[2019]!==undefined&&u.obs[2022]!==undefined&&!['sin'].includes(grp(u.obs[2019])));const changed=both.filter(u=>grp(u.obs[2019])!==grp(u.obs[2022])).length;
+ const byGroup={};all22.forEach(u=>{const g=grp(u.obs[2022]);byGroup[g]=(byGroup[g]||0)+1});
+ return{radio_m:r,anio_base:2022,locales_observados:all22.length,competidores:comp.length,competidores_2019:comp19,restauracion_2016:comp16,mas_cercanos:comp.slice(0,8).map(u=>({nombre:u.name||'(sin nombre)',direccion:`${u.st} ${u.num}`,distancia_m:Math.round(u.d),actividad:DATA.acts[u.obs[2022]]})),vacios_pct:Math.round(100*vac/all22.length),rotacion_2019_2022_pct:Math.round(100*changed/Math.max(1,both.length)),por_grupo:byGroup,cobertura:{'2016':U.filter(u=>u.obs[2016]!==undefined).length,'2019':U.filter(u=>u.obs[2019]!==undefined).length,'2022':all22.length,'2024':U.filter(u=>u.obs[2024]!==undefined).length},nota:'Censo 2024 parcial en el Clot; la taxonomía de 2016 agrupa toda la restauración en una sola categoría. Ausencia de competidores no equivale a demanda.'}}
+function viability(p){const t=+p.ticket||0,n=+p.clients_day||0,d=+p.days||26,m=(+p.margin||0)/100,f=+p.fixed||0;const rev=t*n*d,be=m?f/m:Infinity,beC=t&&d?be/(t*d):Infinity;return{facturacion_mes:Math.round(rev),punto_equilibrio_mes:Math.round(be),clientes_dia_equilibrio:Math.ceil(beC),resultado_operativo_mes:Math.round(rev*m-f),supuestos:'Hipotéticos. No incluye financiación, amortización, IVA ni contingencias.'}}
+const TOOLS=[
+ {name:'resolve_address',description:'Resuelve una dirección de Barcelona a parcela catastral, inmuebles y unidades del censo. Devuelve referencia, barrio, usos catastrales de la planta baja.',src:'Catastro',inputSchema:{type:'object',properties:{address:{type:'string'}},required:['address']},execute:i=>{const a=String(i.address||'').toLowerCase();if(!/consell/.test(a)||!/621/.test(a))throw new Error('Fuera de la cobertura de esta demo: solo Consell de Cent 621. En producción se usaría el geocodificador de GeoBCN y el Catastro.');return PARCEL},sum:r=>`Ref. ${r.ref} · ${r.catastro.inmuebles} inmuebles · planta baja ${r.catastro.planta_baja.map(p=>p.m2+' m²').join(' + ')}`},
+ {name:'get_location_history',description:'Devuelve las observaciones del censo municipal de locales para esta parcela en 2016, 2019, 2022 y 2024, con notas de cobertura.',src:'Censo de locales',execute:()=>HISTORY,sum:r=>`${r.filter(h=>h.st==='observado').length} observaciones · 2024 con cobertura parcial`},
+ {name:'get_regulations',description:'Devuelve la zonificación y las normas urbanísticas asociadas a la parcela según el informe municipal.',src:'Informe urbanístico',execute:()=>REGS,sum:r=>`Zona ${r.zonificacion} · ${r.normas.map(n=>n.ref).join(', ')}`},
+ {name:'analyze_catchment_area',description:'Analiza los locales en planta baja alrededor de la parcela para un concepto: competidores, vacíos, rotación 2019-2022 y cobertura de datos. concept: cafeteria, restaurante, ropa, super o apuestas.',src:'Censos 2016–2024',inputSchema:{type:'object',properties:{concept:{type:'string',enum:Object.keys(CONCEPTS)},radius_m:{type:'number'}},required:['concept']},execute:i=>catchment(CONCEPTS[i.concept]?i.concept:S.concept,Math.min(200,Math.max(50,+i.radius_m||200))),sum:r=>`${r.competidores} competidores a ${r.radio_m} m · ${r.vacios_pct}% vacíos · rotación ${r.rotacion_2019_2022_pct}%`},
+ {name:'check_activity_feasibility',description:'Ejecuta el motor de reglas verificables para un concepto y devuelve el estado global (restriction_identified, insufficient_data, conditional, potentially_compatible) con cada regla y su fuente.',src:'Motor de reglas',inputSchema:{type:'object',properties:{concept:{type:'string',enum:Object.keys(CONCEPTS)}},required:['concept']},execute:i=>checkFeasibility(CONCEPTS[i.concept]?i.concept:S.concept),sum:r=>`${STL[r.estado_global]} · ${r.reglas.length} reglas`},
+ {name:'estimate_business_viability',description:'Calcula facturación, punto de equilibrio y resultado operativo con parámetros hipotéticos: ticket (€), clients_day, days, margin (%), fixed (€/mes).',src:'Calculadora',inputSchema:{type:'object',properties:{ticket:{type:'number'},clients_day:{type:'number'},days:{type:'number'},margin:{type:'number'},fixed:{type:'number'}}},execute:i=>viability({...S.fin,...i}),sum:r=>`Equilibrio ${r.clientes_dia_equilibrio} clientes/día · resultado ${r.resultado_operativo_mes.toLocaleString('es-ES')} €/mes`}];
+
+/* ---------- trace + agent ---------- */
+const trace=$('trace'),ans=$('answer');
+function logTool(t,input,res,err,ms){const li=document.createElement('li');li.innerHTML=`<span class="dot" style="${err?'background:var(--bad)':''}"></span><div><code>${esc(t.name)}</code>${input&&Object.keys(input).length?' <span class="mut">'+esc(JSON.stringify(input))+'</span>':''}<br>${esc(err?err:t.sum(res))}</div><span class="src">${esc(t.src)} · ${ms} ms</span>`;trace.append(li)}
+const wrapTools=()=>TOOLS.map(t=>({name:t.name,description:t.description,inputSchema:t.inputSchema,execute:async i=>{const t0=performance.now();try{const r=t.execute(i||{});logTool(t,i,r,null,Math.round(performance.now()-t0));return r}catch(e){logTool(t,i,null,e.message,Math.round(performance.now()-t0));throw e}}}));
+function md(s){const L=esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').split('\n');let h='',ul=false;for(const l of L){const m=l.match(/^\s*[-•]\s+(.*)/);if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+m[1]+'</li>'}else{if(ul){h+='</ul>';ul=false}if(l.trim())h+='<p>'+l.replace(/^#+\s*/,'')+'</p>'}}return h+(ul?'</ul>':'')}
+function deterministic(){trace.innerHTML='';const c=S.concept;const steps=[['resolve_address',{address:'Consell de Cent 621'}],['get_location_history',{}],['get_regulations',{}],['analyze_catchment_area',{concept:c}],['check_activity_feasibility',{concept:c}],['estimate_business_viability',{}]];let k=0;const W=wrapTools();const go=async()=>{if(k>=steps.length){const f=checkFeasibility(c),m=catchment(c),v=viability(S.fin);ans.innerHTML=`<p><strong>Estado: ${esc(STL[f.estado_global])}.</strong> Resumen generado por el motor determinista, sin IA.</p><ul>${f.reglas.filter(r=>r.st!=='potentially_compatible').map(r=>'<li>'+esc(r.txt)+'</li>').join('')}<li>${m.competidores} competidores directos a 200 m (2022), ${m.vacios_pct}% de locales vacíos.</li><li>Equilibrio con ${v.clientes_dia_equilibrio} clientes al día con los supuestos actuales.</li></ul>`;return}const [n,i]=steps[k++];await W.find(t=>t.name===n).execute(i);setTimeout(go,260)};go()}
+let sample=null,ctl=null;
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch{}; $('hint').textContent=sample?'':'Sin acceso a Claude en esta vista: se usará el motor determinista.'})();
+function prompt(){const c=CONCEPTS[S.concept];return `Eres el motor de inteligencia de Clau, un servicio que ayuda a decidir qué negocio abrir en un local de Barcelona. Responde en español, en tono claro y prudente.
+Usa las herramientas para obtener los datos. No inventes nada que no devuelvan. Cita la fuente y el año de cada dato. Distingue hechos observados de hipótesis. Nunca digas que la actividad está autorizada: Clau no emite licencias ni pareceres técnicos. Un bloqueo regulatorio no se compensa con buen mercado. La ausencia en el censo de 2024 no significa cierre.
+Local: Consell de Cent 621, Barcelona. Concepto elegido: ${c.l} (código ${S.concept}). Parámetros financieros hipotéticos: ${JSON.stringify(S.fin)}.
+Pregunta de la persona: «${$('q').value.slice(0,800)}»
+Formato, máximo 230 palabras, sin tablas:
+**Veredicto:** estado global en palabras y una frase.
+**Lo que dicen los datos** y 3 a 5 viñetas con fuente.
+**Riesgos y lagunas** y 2 a 4 viñetas.
+**Siguiente paso** y 1 a 3 viñetas concretas (documentos a pedir, visita técnica, revisión de norma).`}
+$('run').onclick=async()=>{if(!sample){deterministic();return}trace.innerHTML='';ans.innerHTML='<p class="mut">Pensando…</p>';$('run').disabled=true;$('stop').hidden=false;ctl=new AbortController();
+ try{await sample(prompt(),{tools:wrapTools(),signal:ctl.signal,onText:({text})=>{ans.innerHTML=md(text)}})}
+ catch(e){if(e.text)ans.innerHTML=md(e.text);if(e.code==='not_granted'||e.code==='sampling_disabled'||e.code==='tools_unavailable'||e.code==='not_declared'){sample=null;$('hint').textContent='Claude no está disponible aquí. Mostrando el motor determinista.';deterministic()}else if(e.code!=='cancelled'){ans.insertAdjacentHTML('beforeend','<p class="mut small">'+(e.code==='rate_limited'?'Demasiadas consultas seguidas. Prueba en un momento.':'La consulta se interrumpió. Puedes volver a intentarlo.')+'</p>')}}
+ finally{$('run').disabled=false;$('stop').hidden=true}};
+$('stop').onclick=()=>ctl?.abort();
+
+/* ---------- map ---------- */
+const svg=$('map');
+function drawMap(){const W=svg.clientWidth||500,H=svg.clientHeight||500,s=Math.min(W,H)/2/215,cx=W/2,cy=H/2,yr=S.year,comp=CONCEPTS[S.concept].comp;let h='';
+ for(const r of [50,100,200])h+=`<circle cx="${cx}" cy="${cy}" r="${r*s}" fill="none" stroke="var(--line)" stroke-width="1.5" ${r===200?'':'stroke-dasharray="4 5"'}/><text x="${cx+r*s*0.707+4}" y="${cy-r*s*0.707-4}" font-size="12" fill="var(--mut)">${r} m</text>`;
+ const pts=U.filter(u=>u.obs[yr]!==undefined);
+ for(const u of pts){const g=grp(u.obs[yr]),G=GROUPS[g],hi=comp.includes(g);const x=cx+u.x*s,y=cy-u.y*s;h+=G.c==='none'?`<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="var(--ink)" stroke-width="1.5" opacity=".7"><title>${esc(u.st+' '+u.num+' · '+DATA.acts[u.obs[yr]])}</title></circle>`:`<circle cx="${x}" cy="${y}" r="${hi?6.5:4.5}" fill="${G.c}" opacity="${comp.length&&!hi?0.38:0.95}" ${hi?'stroke="var(--surf)" stroke-width="1.5"':''}><title>${esc((u.name?u.name+' · ':'')+u.st+' '+u.num+' · '+DATA.acts[u.obs[yr]])}</title></circle>`}
+ h+=`<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5B2E"/><stop offset="1" stop-color="#FF9A3D"/></linearGradient></defs><circle cx="${cx}" cy="${cy}" r="16" fill="url(#pg)" opacity=".25"/><circle cx="${cx}" cy="${cy}" r="8" fill="url(#pg)" stroke="var(--surf)" stroke-width="2.5"/><text x="${cx+14}" y="${cy+26}" font-size="13" font-weight="600" fill="var(--ink)">Consell de Cent 621</text><text x="${W-18}" y="24" font-size="13" font-weight="600" fill="var(--mut)" text-anchor="end">N ↑</text>`;
+ svg.innerHTML=h;$('mapnote').textContent=`${pts.length} locales observados en ${yr} dentro de 200 m.`+(yr===2024?' Cobertura parcial: faltan muchos locales de el Clot.':yr===2016?' En 2016 toda la restauración figura como una sola categoría.':'')+(comp.length?' Resaltados: competidores directos.':'')}
+const ro=new ResizeObserver(drawMap);ro.observe(svg);
+$('legend').innerHTML=Object.values(GROUPS).map(g=>`<span><i style="${g.c==='none'?'border:1.5px solid var(--ink)':'background:'+g.c}"></i>${esc(g.l)}</span>`).join('');
+$('years').innerHTML=[2016,2019,2022,2024].map(y=>`<button aria-pressed="${y===S.year}" data-y="${y}">${y}</button>`).join('');
+$('years').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.year=+b.dataset.y;[...$('years').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap()};
+
+/* ---------- panels ---------- */
+$('concepts').innerHTML=Object.entries(CONCEPTS).map(([k,c])=>`<button class="chip" aria-pressed="${k===S.concept}" data-c="${k}">${esc(c.l)}</button>`).join('');
+const QS={cafeteria:'Quiero abrir una cafetería de especialidad con algo de cocina. ¿Tiene sentido este local y qué me falta saber?',restaurante:'Quiero abrir un restaurante con cocina completa. ¿Qué riesgos tiene este local?',ropa:'Estoy pensando en una tienda de ropa de segunda mano. ¿Encaja aquí?',super:'¿Podría abrir un supermercado de proximidad en este local?',apuestas:'¿Puedo abrir una casa de apuestas aquí?'};
+$('concepts').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.concept=b.dataset.c;[...$('concepts').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('q').value=QS[S.concept];renderPanels();drawMap()};
+$('cat').innerHTML=PARCEL.catastro.planta_baja.map(p=>`<tr><td>${esc(p.acceso)}</td><td>${esc(p.uso)}</td><td class="n">${p.m2} m²</td></tr>`).join('');
+$('hist').innerHTML=HISTORY.map(h=>`<li><b>${h.year}</b><span>${esc(h.obs)}</span></li>`).join('');
+const F=[['ticket','Ticket medio (€)'],['clients_day','Clientes al día'],['margin','Margen de contribución (%)'],['fixed','Costes fijos (€/mes)']];
+$('calc').innerHTML=F.map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" id="f-${k}" value="${S.fin[k]}"></label>`).join('');
+$('calc').oninput=e=>{const k=e.target.id.slice(2);S.fin[k]=+e.target.value;renderCalc()};
+function renderCalc(){const v=viability(S.fin);$('be').textContent=isFinite(v.clientes_dia_equilibrio)?v.clientes_dia_equilibrio+' clientes/día':'—';$('bel').textContent=`para cubrir ${v.punto_equilibrio_mes.toLocaleString('es-ES')} € al mes (26 días)`;$('res').textContent=`Con ${S.fin.clients_day} clientes/día: ${v.resultado_operativo_mes>=0?'+':''}${v.resultado_operativo_mes.toLocaleString('es-ES')} € al mes`;$('res').style.color=v.resultado_operativo_mes>=0?'var(--ok)':'var(--bad)'}
+function renderPanels(){const c=S.concept,m=catchment(c),f=checkFeasibility(c);$('envtitle').textContent=CONCEPTS[c].l.toLowerCase();$('rulestitle').textContent=CONCEPTS[c].l.toLowerCase();
+ $('k1').textContent=m.competidores;$('k1l').textContent=CONCEPTS[c].comp.length?`competidores directos a 200 m (2019: ${m.competidores_2019})`:'sin categoría equivalente en el censo';$('k2').textContent=m.vacios_pct+'%';
+ const tot=Object.values(m.por_grupo).reduce((a,b)=>a+b,0);$('bars').innerHTML=Object.entries(m.por_grupo).sort((a,b)=>b[1]-a[1]).map(([g,n])=>`<div class="bar"><span>${esc(GROUPS[g].l)}</span><div><i style="width:${(100*n/tot).toFixed(1)}%;background:${GROUPS[g].c==='none'?'var(--ink)':GROUPS[g].c}"></i></div><span class="n" style="text-align:right">${n}</span></div>`).join('');
+ $('rules').innerHTML=`<tr><td><strong>Estado global</strong></td><td><span class="st ${f.estado_global}">${STL[f.estado_global]}</span></td><td class="mut">peor caso de las reglas</td></tr>`+f.reglas.map(r=>`<tr><td><code>${esc(r.id)}</code><br><span class="small">${esc(r.txt)}</span></td><td><span class="st ${r.st}">${STL[r.st]}</span></td><td class="small mut">${esc(r.src)}</td></tr>`).join('')}
+const INT=[['Catastro (Sede Electrónica)','Real: consulta de la referencia, 26 inmuebles y usos','Servicio web OVC por referencia y coordenadas','P0'],['Censo de locales en planta baja','Real: 4 años, 489 unidades a 200 m','API CKAN de Open Data BCN y cruce temporal por dirección','P0'],['Informe urbanístico de la parcela','Real, estructurado a mano desde el PDF','Descarga y extracción de fichas con revisión humana','P0'],['GeoBCN geocodificador','No usado: dirección fija','Resolver cualquier dirección a parcela','P0'],['Licencias individuales','No accesible','Documentos del cliente y solicitud oficial','P0 crítico'],['INE renta y demografía','Pendiente','Atlas de renta por sección censal','P1'],['Anuncios de traspaso','Pendiente','Aportados por el usuario o feed autorizado','P1']];
+$('integ').innerHTML=INT.map(r=>`<tr>${r.map((c,i)=>`<td${i===3?' style="white-space:nowrap"':''}>${esc(c)}</td>`).join('')}</tr>`).join('');
+$('api').textContent=TOOLS.map(t=>t.name).join('\n')+'\n\nGET  /v1/locations/{id}\nPOST /v1/assessments\nGET  /v1/assessments/{id}\nGET  /v1/regulations/{id}';
+renderPanels();renderCalc();
+}
+</script>
+</body>
+</html>

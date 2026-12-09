@@ -1,0 +1,210 @@
+PASS [V4] inicio: titular V4 (944 ms hasta el primer titular)
+PASS [V4] inicio: subtítulo del brief
+PASS [V4] búsqueda universal: placeholder del brief
+PASS [V4] inicio: un solo botón principal, «Buscar»
+PASS [V4] ejemplos: Gràcia, Consell de Cent 621, Pegar enlace
+PASS [V4] navegación: Explorar, Analizar, Servicios, Mis proyectos (Explorar, Analizar, Servicios, Mis proyectos)
+PASS [V4] inicio: «Explora Barcelona» con 4 barrios
+PASS [V4] inicio: secciones del brief en orden
+PASS [V4] inicio: «Así funciona» y Diagnóstico / Validación / Ejecución
+PASS [V4] barrios destacados sin ranking ni demanda
+PASS [V4] cifras de barrio con año y fuente
+PASS [V4] ilustraciones del kit decorativas con alt vacío (4)
+PASS [V4] Mostra 14 rotulado como ficticio en el inicio
+PASS [V4] buscar «Gràcia» abre el perfil del barrio
+PASS [V4] barrio: nombre oficial y alias
+PASS [V4] barrio: síntesis con año y fuente
+PASS [V4] barrio: sin demanda, probabilidad ni ranking
+PASS [V4] barrio: cobertura del censo declarada
+PASS [V4] 2016: vacíos sin dato, no cero
+PASS [V4] 2016: aviso de taxonomía
+PASS [V4] barrio: un solo botón principal
+PASS [V4] guardar barrio (aria-pressed)
+PASS [V4] sin NaN/undefined en barrio
+PASS [V4] barrio inexistente: estado vacío
+PASS [V4] «Quiero abrir una cafetería en el Clot» abre el Clot
+PASS [V4] concepto detectado y marcado en el barrio
+PASS [V4] el Clot: norma B1806 citada como dato de una parcela, no del barrio entero
+PASS [V4] concepto no soportado: conserva su nombre
+PASS [V4] concepto no soportado: no cambia de pantalla ni aplica otro concepto
+PASS [V4] distrito: elige entre sus barrios
+PASS [V4] sugerencias agrupadas por tipo mientras escribes
+PASS [V4] búsqueda vacía: mensaje en el sitio
+PASS [V4] dirección: pasaporte directo
+PASS [V4] pasaporte: migas Explorar › barrio › local
+PASS [V4] pasaporte: riesgos, después alternativas, después franquicias
+PASS [V4] «Qué podría ser este local»: los otros dos conceptos
+PASS [V4] franquicias: máximo 3 y rotuladas como ficticias
+PASS [V4] franquicias: sin porcentajes ni promesas
+PASS [V4] riesgos críticos siguen visibles
+PASS [V4] alternativa: cambia el concepto del análisis
+PASS [V4] enlace en la búsqueda: pasa a «Pegar enlace»
+PASS [V4] fallback manual con el texto del brief
+PASS [V4] portal reconocido, sin leer el contenido
+PASS [V4] datos del anuncio: pasaporte
+PASS [V4] pasaporte: anuncio de origen con datos declarados
+PASS [V4] pasaporte: aviso de que el anuncio no se leyó
+PASS [V4] enlace original en pestaña nueva, sin referrer
+PASS [V4] franquicias usan la superficie declarada como dato condicionado
+PASS [V4] JSON: schema 4 con listing_reference no leído
+PASS [V4] JSON: franchise_matches marcados como ficticios
+PASS [V4] enlace rechazado: protocolo
+PASS [V4] enlace rechazado: credenciales
+PASS [V4] enlace rechazado: red privada
+PASS [V4] enlace rechazado: localhost
+PASS [V4] sin enlace: datos manuales
+PASS [V4] solo un barrio: va al barrio y pide confirmar la dirección
+PASS [V4] tres franquicias ficticias rotuladas
+PASS [V4] un anuncio de otro barrio no se pega a otro local
+PASS [V4] ficha: «Franquicia ficticia»
+PASS [V4] Ejemplo C en Mostra 14: incompatibilidad identificada
+PASS [V4] cinco criterios, territorio siempre sin confirmar
+PASS [V4] inversión: qué incluye y qué no
+PASS [V4] alias #mis-proyectos
+PASS [V4] Mis proyectos: barrio guardado
+PASS [V4] Mis proyectos: franquicia guardada
+PASS [V4] alias #metodologia → datos
+PASS [V4] alias #explorar: los 73 barrios del censo
+PASS [V4] filtro por nombre (clot → 3 barrios)
+PASS [V4] atrás del navegador vuelve al barrio
+PASS [V4] Analizar: un enlace va a «Pegar enlace»
+PASS [V4] móvil: logo, Mis proyectos y menú
+PASS [V4] móvil: menú abre con aria-expanded
+PASS [V4] móvil: el menú se cierra al navegar
+PASS [V4] móvil 390 sin scroll horizontal en inicio (390px)
+PASS [V4] móvil 390 sin scroll horizontal en explorar-barrios (390px)
+PASS [V4] móvil 390 sin scroll horizontal en explorar-locales (390px)
+PASS [V4] móvil 390 sin scroll horizontal en explorar-franquicias (390px)
+PASS [V4] móvil 390 sin scroll horizontal en barrio-vila-de-gracia (390px)
+PASS [V4] móvil 390 sin scroll horizontal en barrio-clot (390px)
+PASS [V4] móvil 390 sin scroll horizontal en importar (390px)
+PASS [V4] móvil 390 sin scroll horizontal en franquicia-ejemplo-c (390px)
+PASS [V4] móvil 390 sin scroll horizontal en pasaporte (390px)
+PASS [V4] móvil 390 sin scroll horizontal en proyecto (390px)
+PASS [V4] móvil 390 sin scroll horizontal en analizar (390px)
+PASS [V4] móvil 320 sin scroll horizontal en inicio (320px)
+PASS [V4] móvil 320 sin scroll horizontal en barrio-vila-de-gracia (320px)
+PASS [V4] móvil 320 sin scroll horizontal en importar (320px)
+PASS [V4] móvil 320 sin scroll horizontal en franquicia-ejemplo-c (320px)
+PASS [V4] móvil 320 sin scroll horizontal en pasaporte (320px)
+PASS [V3.3] analizar: titular «¿Puedes abrir tu negocio en este local?»
+PASS [V3.3] analizar: cuatro opciones de concepto, incluida «Aún no lo sé»
+PASS [V3.3] analizar: un solo botón principal, «Ver análisis gratis»
+PASS [V3.3] analizar: camino secundario «Todavía no tengo local»
+PASS [V3.3] asistente sin botón global
+PASS [V3.3] pie: datos y API, área profesional y monitor
+PASS [V3.3] analizar sin catálogo de planes
+PASS [V3.3] calle inexistente: fuera de cobertura
+PASS [V3.3] calle ambigua: opciones para elegir
+PASS [V3.3] número sin locales: números cercanos
+PASS [V3.3] dirección vacía: error
+PASS [V3.3] con errores no sale de Analizar
+PASS [V3.3] otro número de Consell de Cent: no reutiliza datos del 621
+PASS [V3.3] dirección + concepto: pasaporte directo, sin cuestionario
+PASS [V3.3] sin NaN/Infinity/undefined en pasaporte
+PASS [V3.3] respuesta preliminar en lenguaje claro
+PASS [V3.3] respuesta: alcance y cobertura visibles
+PASS [V3.3] sin probabilidades ni notas
+PASS [V3.3] hallazgo: años concretos del censo
+PASS [V3.3] hallazgo: dirección ≠ local, sin inferir licencia
+PASS [V3.3] riesgos críticos visibles sin pagar (3)
+PASS [V3.3] B1806 en «Datos insuficientes»
+PASS [V3.3] un único próximo paso principal
+PASS [V3.3] tres grupos en lugar de seis pestañas
+PASS [V3.3] grupos cerrados por defecto
+PASS [V3.3] DENS-DEMO fuera de la evaluación
+PASS [V3.3] cuatro estados independientes en los resúmenes de grupo
+PASS [V3.3] el local concreto se pregunta después, de forma opcional
+PASS [V3.3] ruta antigua #pasaporte-licencias abre «¿Puedo abrir aquí?»
+PASS [V3.3] cambiar concepto marca el análisis anterior para revisión
+PASS [V3.3] la respuesta se recalcula con el nuevo concepto
+PASS [V3.3] humos: campana no resuelve licencia
+PASS [V3.3] ruta antigua #pasaporte-finanzas abre «¿Cuánto necesito?»
+PASS [V3.3] equilibrio calculado: 45 clientes/día
+PASS [V3.3] margen 0: equilibrio no alcanzable
+PASS [V3.3] sin NaN/Infinity/undefined en finanzas margen 0
+PASS [V3.3] entrada inválida: error
+PASS [V3.3] presupuesto se pide solo dentro de «¿Cuánto necesito?»
+PASS [V3.3] sin NaN/Infinity/undefined en finanzas
+PASS [V3.3] ruta antigua #pasaporte-mercado abre «¿Tiene sentido aquí?»
+PASS [V3.3] 2024: aviso de fechas de revisión
+PASS [V3.3] 2016: competidores no comparables
+PASS [V3.3] mapa y texto coinciden en año y radio
+PASS [V3.3] mercado: sin afirmar demanda a partir del censo
+PASS [V3.3] sin NaN/Infinity/undefined en mercado
+PASS [V3.3] página de comprobaciones
+PASS [V3.3] cada comprobación dice cómo y quién (10)
+PASS [V3.3] comprobación marcable
+PASS [V3.3] comprobaciones: como mucho un botón principal
+PASS [V3.3] tres escenarios en el mismo local
+PASS [V3.3] comparar: local ficticio rotulado, bloqueo para restaurante
+PASS [V3.3] sin NaN/Infinity/undefined en comparar
+PASS [V3.3] JSON == pantalla: Datos insuficientes / Datos insuficientes / Datos insuficientes / Condicionado
+PASS [V3.3] JSON con concepto y presupuesto actuales
+PASS [V3.3] sin nota agregada en el JSON
+PASS [V3.3] JSON incluye la respuesta preliminar de la pantalla
+PASS [V3.3] JSON solo recomienda servicios del catálogo de lanzamiento
+PASS [V3.3] JSON registra comprobaciones marcadas
+PASS [V3.3] pregunta sugerida abre el asistente ya respondida
+PASS [V3.3] asistente propone cambio y pide confirmación
+PASS [V3.3] propuesta no aplicada sin confirmar
+PASS [V3.3] asistente no ofrece servicios fuera del lanzamiento
+PASS [V3.3] pregunta fuera de cobertura: declara cobertura
+PASS [V3.3] modo Claude desactivado en HTML independiente
+PASS [V3.3] servicios: Explore, Location Report y Expert Review
+PASS [V3.3] Find y Acquire bajo petición
+PASS [V3.3] resto de la oferta fuera del catálogo por defecto
+PASS [V3.3] precio final con IVA: 361,79 €
+PASS [V3.3] servicios: un solo botón principal
+PASS [V3.3] informe de ejemplo con marca EJEMPLO y apartados «Lo añade el informe»
+PASS [V3.3] pedir exige aceptar alcance y simulación
+PASS [V3.3] desglose del IVA antes de pedir
+PASS [V3.3] solicitud simulada registrada, sin cobro
+PASS [V3.3] servicios-operate: «en preparación», sin botón de compra
+PASS [V3.3] planes-plus: «en preparación», sin botón de compra
+PASS [V3.3] planes-pass: «en preparación», sin botón de compra
+PASS [V3.3] Acquire: propuesta, no compra directa
+PASS [V3.3] pasaporte: oferta discreta después del análisis gratuito
+PASS [V3.3] parecer vacío bloqueado
+PASS [V3.3] parecer completo emitido
+PASS [V3.3] monitor exige revisor
+PASS [V3.3] B1806 sigue en datos insuficientes tras publicación simulada
+PASS [V3.3] Mis proyectos: lo más importante ahora
+PASS [V3.3] Mis proyectos: locales guardados y comprobaciones pendientes
+PASS [V3.3] sin jornada Find→Brand ni equipo de ejemplo
+PASS [V3.3] «En curso» aparece solo con revisión o solicitud
+PASS [V3.3] Mis proyectos: un solo botón principal
+PASS [V3.3] estado persiste tras recargar
+PASS [V3.3] sin NaN/Infinity/undefined en datos
+PASS [V3.3] móvil 390 sin scroll horizontal en analizar (390px)
+PASS [V3.3] móvil 390 sin scroll horizontal en pasaporte (390px)
+PASS [V3.3] móvil 390 sin scroll horizontal en pasaporte-mercado (390px)
+PASS [V3.3] móvil 390 sin scroll horizontal en pasaporte-finanzas (390px)
+PASS [V3.3] móvil 390 sin scroll horizontal en comprobar (390px)
+PASS [V3.3] móvil 390 sin scroll horizontal en servicios (390px)
+PASS [V3.3] móvil 390 sin scroll horizontal en servicios-ejemplo (390px)
+PASS [V3.3] móvil 390 sin scroll horizontal en servicios-report (390px)
+PASS [V3.3] móvil 390 sin scroll horizontal en proyecto (390px)
+PASS [V3.3] móvil 390 sin scroll horizontal en idea (390px)
+PASS [V3.3] móvil 390 sin scroll horizontal en comparar (390px)
+PASS [V3.3] móvil: la respuesta preliminar aparece en la primera pantalla
+PASS [V3.3] móvil 320 sin scroll horizontal en analizar (320px)
+PASS [V3.3] móvil 320 sin scroll horizontal en pasaporte (320px)
+PASS [V3.3] móvil 320 sin scroll horizontal en servicios (320px)
+PASS [V3.3] teclado: enlace de salto primero
+PASS [V3.3] reinicio vacía el proyecto
+PASS [V3.3] idea: sin dirección, sin recomendar zonas, anota la zona
+PASS [V3.3] idea: qué buscar según el concepto
+PASS [V3.3] idea: un solo paso principal (Find bajo petición)
+PASS [V3.3] Mis proyectos funciona sin dirección
+PASS [V3.3] «Aún no lo sé»: respuesta a nivel de dirección y un paso principal
+PASS [V3.3] «Aún no lo sé»: el hallazgo del censo se muestra igual
+PASS [V3.3] dirección cualquiera resuelta con el censo
+PASS [V3.3] dirección nueva: datos insuficientes y aviso de cobertura
+PASS [V3.3] puertas del censo como unidades, opcionales
+PASS [V3.3] historia real de la dirección (censo)
+PASS [V3.3] mapa con locales reales alrededor
+PASS [V3.3] sin NaN/Infinity/undefined en dirección nueva
+PASS [V3.3] dirección nueva persiste tras recargar
+PASS [V3.3] sin errores de consola: 
+0 fallos de 209

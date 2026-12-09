@@ -1,0 +1,108 @@
+{
+ "v41": {
+  "desktop": {
+   "all": 467,
+   "fold": 140,
+   "bySec": {
+    "Tu próximo negocio empieza aquí.": 30,
+    "Explora Barcelona": 129,
+    "Descubre oportunidades": 112,
+    "Lo que no ves en un anuncio": 84,
+    "De una pregunta a una decisión.": 61,
+    "Intelligence meets experience.": 51
+   },
+   "height": 3201,
+   "searchTop": 346,
+   "searchBottom": 402,
+   "buscarBottom": 402,
+   "overflow": false
+  },
+  "mobile": {
+   "all": 467,
+   "fold": 46,
+   "bySec": {
+    "Tu próximo negocio empieza aquí.": 30,
+    "Explora Barcelona": 129,
+    "Descubre oportunidades": 112,
+    "Lo que no ves en un anuncio": 84,
+    "De una pregunta a una decisión.": 61,
+    "Intelligence meets experience.": 51
+   },
+   "height": 5411,
+   "searchTop": 251,
+   "searchBottom": 303,
+   "buscarBottom": 363,
+   "overflow": false
+  },
+  "narrow": {
+   "all": 467,
+   "fold": 30,
+   "bySec": {
+    "Tu próximo negocio empieza aquí.": 30,
+    "Explora Barcelona": 129,
+    "Descubre oportunidades": 112,
+    "Lo que no ves en un anuncio": 84,
+    "De una pregunta a una decisión.": 61,
+    "Intelligence meets experience.": 51
+   },
+   "height": 6512,
+   "searchTop": 336,
+   "searchBottom": 388,
+   "buscarBottom": 448,
+   "overflow": false
+  }
+ },
+ "v42": {
+  "desktop": {
+   "all": 151,
+   "fold": 16,
+   "bySec": {
+    "Tu próximo negocio empieza aquí.": 10,
+    "¿Qué tienes en mente?": 4,
+    "Explora Barcelona.": 35,
+    "Descubre posibilidades.": 70,
+    "Así funciona Clau.": 23,
+    "Intelligence meets experience.": 9
+   },
+   "height": 3217,
+   "searchTop": 317,
+   "searchBottom": 373,
+   "buscarBottom": 373,
+   "overflow": false
+  },
+  "mobile": {
+   "all": 151,
+   "fold": 33,
+   "bySec": {
+    "Tu próximo negocio empieza aquí.": 10,
+    "¿Qué tienes en mente?": 4,
+    "Explora Barcelona.": 35,
+    "Descubre posibilidades.": 70,
+    "Así funciona Clau.": 23,
+    "Intelligence meets experience.": 9
+   },
+   "height": 5347,
+   "searchTop": 205,
+   "searchBottom": 257,
+   "buscarBottom": 317,
+   "overflow": false
+  },
+  "narrow": {
+   "all": 151,
+   "fold": 14,
+   "bySec": {
+    "Tu próximo negocio empieza aquí.": 10,
+    "¿Qué tienes en mente?": 4,
+    "Explora Barcelona.": 35,
+    "Descubre posibilidades.": 70,
+    "Así funciona Clau.": 23,
+    "Intelligence meets experience.": 9
+   },
+   "height": 6203,
+   "searchTop": 220,
+   "searchBottom": 272,
+   "buscarBottom": 332,
+   "overflow": false
+  }
+ }
+}
