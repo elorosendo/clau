@@ -7,27 +7,27 @@
            Hanken Grotesk only for the wordmark. Moderate weights, no poster sizes.
    LAYOUT  one centred column up to 1180px; two columns only where it shortens the path to action. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light; /* always light, even when the OS or the Claude viewer is in dark mode (Elô, 10/12) */
   --orange: #FF5B2E; --orange-h: #FF7650; --yellow: #F2E443; --olive: #8E8A1E; --mint: #DCE5D8; --lilac: #BDB6F2; --lilac2: #A49CE0; --black: #0E0E0E; --cream: #EEEAE2; --off: #FAF8F4;
-  --bg: light-dark(#FAF8F4, #0E0E0E);
-  --ink: light-dark(#0E0E0E, #EEEAE2);
-  --surface: light-dark(#EEEAE2, #1A1A1A);
-  --panel2: light-dark(#E4DFD5, #262626);
-  --field: light-dark(#FFFFFF, #141414);
-  --mapbg: light-dark(#FAF8F4, #1A1A1A);
-  --line: light-dark(rgba(14, 14, 14, .13), rgba(238, 234, 226, .18));
-  --line2: light-dark(rgba(14, 14, 14, .3), rgba(238, 234, 226, .35));
-  --muted: light-dark(#5C5A55, #B3AFA8);
-  --blue: light-dark(#0E0E0E, #EEEAE2);
-  --blue-ink: light-dark(#EEEAE2, #0E0E0E);
-  --focus: light-dark(#0E0E0E, #F2E443);
+  --bg: #FAF8F4;
+  --ink: #0E0E0E;
+  --surface: #EEEAE2;
+  --panel2: #E4DFD5;
+  --field: #FFFFFF;
+  --mapbg: #FAF8F4;
+  --line: rgba(14, 14, 14, .13);
+  --line2: rgba(14, 14, 14, .3);
+  --muted: #5C5A55;
+  --blue: #0E0E0E;
+  --blue-ink: #EEEAE2;
+  --focus: #0E0E0E;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --brand: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --r: 20px;
-  --v-fg: light-dark(#1d5c45, #8fd6b4); --v-bg: light-dark(#d6ebdf, #133326);
-  --p-fg: light-dark(#6a4300, #f3c66b); --p-bg: light-dark(#f6e6b4, #362607);
-  --r-fg: light-dark(#9b1028, #ff9aab); --r-bg: light-dark(#f7d6dc, #3d0f18);
-  --i-fg: light-dark(#3c3834, #d4ccc6); --i-bg: light-dark(#e6e1d8, #2c2826);
+  --v-fg: #1d5c45; --v-bg: #d6ebdf;
+  --p-fg: #6a4300; --p-bg: #f6e6b4;
+  --r-fg: #9b1028; --r-bg: #f7d6dc;
+  --i-fg: #3c3834; --i-bg: #e6e1d8;
 }
 /* coloured modules always carry dark ink, in both themes */
 .answer, .ex-card, .be, .metrics div:first-child, .hyp, .opt.on, .msg.user, .assistant .ai-tag, .adds { color: #0E0E0E; --ink: #0E0E0E; --muted: #3c3834; --line: rgba(14, 14, 14, .18); --blue: #0E0E0E; --blue-ink: #EEEAE2; --surface: rgba(250, 248, 244, .7); --panel2: rgba(14, 14, 14, .07); --focus: #0E0E0E; --i-fg: #3c3834; --i-bg: rgba(250, 248, 244, .75); --v-fg: #1d5c45; --v-bg: #d6ebdf; --p-fg: #6a4300; --p-bg: #f6e6b4; --r-fg: #9b1028; --r-bg: #f7d6dc }

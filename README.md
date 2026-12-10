@@ -1,5 +1,7 @@
 # Clau
 
+**Ver online:** https://elorosendo.github.io/clau/ (abre a V4.2) · [todas as versões](https://elorosendo.github.io/clau/versiones.html)
+
 Protótipos navegáveis da Clau («De la idea a la apertura»), Barcelona.
 
 Cada versão fica numa pasta própria; as anteriores não são alteradas.
