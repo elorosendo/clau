@@ -1,0 +1,292 @@
+{
+ "date": "2026-12-13T18:28:41.576Z",
+ "pass": 57,
+ "total": 57,
+ "results": [
+  {
+   "name": "três pilares + fundação na vista inicial",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "legenda existente vs futuro com 4 estados",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "contador 0 validadas visível",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "vista ecosystem renderiza",
+   "pass": true,
+   "info": "#ecosystem"
+  },
+  {
+   "name": "vista connections renderiza",
+   "pass": true,
+   "info": "#connections"
+  },
+  {
+   "name": "vista journey renderiza",
+   "pass": true,
+   "info": "#journey"
+  },
+  {
+   "name": "vista business renderiza",
+   "pass": true,
+   "info": "#business"
+  },
+  {
+   "name": "vista focus renderiza",
+   "pass": true,
+   "info": "#focus"
+  },
+  {
+   "name": "vista knowledge renderiza",
+   "pass": true,
+   "info": "#knowledge"
+  },
+  {
+   "name": "vista evidence renderiza",
+   "pass": true,
+   "info": "#evidence"
+  },
+  {
+   "name": "drill em Consulting mostra módulos",
+   "pass": true,
+   "info": "13"
+  },
+  {
+   "name": "drill até componente (Operate)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "ficha abre em componente folha",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "ficha tem todos os campos",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "edição grava nome, horizonte, passos, dependência e evidência",
+   "pass": true,
+   "info": "{\"id\":\"cons-op-talent\",\"parent\":\"cons-operate\",\"type\":\"component\",\"name\":\"Talent mapping e recrutamento\",\"line\":\"Que per"
+  },
+  {
+   "name": "estado «Edições locais» aparece",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mover para outro pai",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "reordenar irmãos",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "nova ligação criada",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "Esc fecha a ficha",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "nova área/pilar criada com ID estável",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "desfazer remove a nova área",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "estrela muda prioridade",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mover de horizonte",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "arrastar entre colunas",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "grafo desenha ligações",
+   "pass": true,
+   "info": "29"
+  },
+  {
+   "name": "selecionar área isola ligações",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mostrar suporte da Intelligence",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "matriz liga suporte",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "resumo de suporte por área",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "novo experimento",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "caminho pela consultoria",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "persistência após recarregar",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "hash restaura vista",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "markdown tem pilares, ligações, jornada, modelo, experimentos",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "JSON exporta schema e todos os nós",
+   "pass": true,
+   "info": "154"
+  },
+  {
+   "name": "botão Exportar JSON gera download",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "importar JSON",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "rejeita JSON fora do schema",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "restaurar versão publicada",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "busca global",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "Enter abre o primeiro resultado",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "árvore completa expande tudo",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "filtro de estado esmaece possibilidades",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "botão Publicar aparece com a capability",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "publicar gera página com estado novo (rev 2)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "página publicada abre e mantém a edição",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "página publicada sem scripts duplicados",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "zero erros de JavaScript",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "name": "mobile 390 sem rolagem horizontal: ecosystem",
+   "pass": true,
+   "info": "390"
+  },
+  {
+   "name": "mobile 390 sem rolagem horizontal: connections",
+   "pass": true,
+   "info": "390"
+  },
+  {
+   "name": "mobile 390 sem rolagem horizontal: journey",
+   "pass": true,
+   "info": "390"
+  },
+  {
+   "name": "mobile 390 sem rolagem horizontal: business",
+   "pass": true,
+   "info": "390"
+  },
+  {
+   "name": "mobile 390 sem rolagem horizontal: focus",
+   "pass": true,
+   "info": "390"
+  },
+  {
+   "name": "mobile 390 sem rolagem horizontal: knowledge",
+   "pass": true,
+   "info": "390"
+  },
+  {
+   "name": "mobile 390 sem rolagem horizontal: evidence",
+   "pass": true,
+   "info": "390"
+  },
+  {
+   "name": "mobile sem erros",
+   "pass": true,
+   "info": ""
+  }
+ ]
+}

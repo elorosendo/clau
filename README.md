@@ -14,6 +14,7 @@ Cada versão fica numa pasta própria; as anteriores não são alteradas.
 | `clau-prototipo-v3/` | V3 a V3.3 | censo de Barcelona embutido |
 | `clau-prototipo/` | V1 e V2 | |
 | `clau-demo-inteligencia/` | Demo de inteligência com dados reais | |
+| `clau-ecosystem/` | The Ecosystem v1.0 (ferramenta interna) | Mapa vivo da empresa: 3 pilares + Clau Intelligence, 7 vistas · 57 testes e2e · [abrir](https://elorosendo.github.io/clau/clau-ecosystem/) |
 
 Cada pasta de protótipo é um projeto React + TypeScript + Vite que gera um HTML único:
 

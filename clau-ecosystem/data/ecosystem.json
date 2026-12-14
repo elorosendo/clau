@@ -1,0 +1,7117 @@
+{
+ "meta": {
+  "schema": "clau.ecosystem/1",
+  "version": "1.0.0",
+  "rev": 1,
+  "date": "2026-12-13",
+  "title": "Clau — The Ecosystem",
+  "thesis": "Reduzir o risco de quem abre um negócio em Barcelona, antes de assinar e depois de abrir. Hipótese: nenhuma oferta validada com compra real até 13/12/2026.",
+  "focusNow": "Recomendação (hipótese, para os founders decidirem): Validate de ponta a ponta (análise grátis N1 → relatório concierge → Validate com revisão humana) + piloto editorial de entrevistas. O resto alimenta ou espera sinais.",
+  "team": "Elô = experiência do usuário, dados e AI. Fran = hospitality e F&B. Responsáveis por área ficam «A definir» até os founders decidirem.",
+  "counters": {
+   "validated": 0,
+   "partners": 0,
+   "rulesReviewed": 0,
+   "customers": 0
+  },
+  "preserved": [
+   "Opportunity Map v1.0 (artifact e pasta opportunity-map/) intacto",
+   "Protótipos V4.x intactos",
+   "Pipeline 0.3 intacto"
+  ]
+ },
+ "vocab": {
+  "reality": [
+   {
+    "id": "construido",
+    "label": "Em uso interno",
+    "hint": "Existe e é usado hoje pela equipe."
+   },
+   {
+    "id": "prototipo",
+    "label": "Protótipo / código",
+    "hint": "Construído e testável, sem clientes."
+   },
+   {
+    "id": "desenhado",
+    "label": "Desenhado",
+    "hint": "Especificado em documento; não construído."
+   },
+   {
+    "id": "possibilidade",
+    "label": "Possibilidade futura",
+    "hint": "Ideia ainda sem desenho."
+   }
+  ],
+  "maturity": [
+   {
+    "id": "hipotese",
+    "label": "Hipótese"
+   },
+   {
+    "id": "documental",
+    "label": "Evidência documental"
+   },
+   {
+    "id": "experimento",
+    "label": "Em experimento"
+   },
+   {
+    "id": "validada",
+    "label": "Validada com clientes"
+   }
+  ],
+  "horizon": [
+   {
+    "id": "agora",
+    "label": "Agora"
+   },
+   {
+    "id": "proximo",
+    "label": "Próximo"
+   },
+   {
+    "id": "futuro",
+    "label": "Futuro"
+   },
+   {
+    "id": "investigacao",
+    "label": "Em investigação"
+   }
+  ],
+  "type": [
+   {
+    "id": "pillar",
+    "label": "Pilar"
+   },
+   {
+    "id": "foundation",
+    "label": "Fundação"
+   },
+   {
+    "id": "area",
+    "label": "Área"
+   },
+   {
+    "id": "component",
+    "label": "Componente"
+   },
+   {
+    "id": "agent",
+    "label": "Agente"
+   },
+   {
+    "id": "knowledge",
+    "label": "Base / dados"
+   },
+   {
+    "id": "playbook",
+    "label": "Método / playbook"
+   },
+   {
+    "id": "tool",
+    "label": "Ferramenta"
+   },
+   {
+    "id": "human",
+    "label": "Revisão humana"
+   }
+  ],
+  "linkKind": [
+   {
+    "id": "alimenta",
+    "label": "Alimenta",
+    "hint": "Leva pessoas ou informação"
+   },
+   {
+    "id": "converte",
+    "label": "Converte",
+    "hint": "Grátis → pago, uso → projeto"
+   },
+   {
+    "id": "encaminha",
+    "label": "Encaminha",
+    "hint": "Passa o cliente a um humano"
+   },
+   {
+    "id": "executa",
+    "label": "Executa com",
+    "hint": "Entrega feita por parceiro"
+   },
+   {
+    "id": "gera",
+    "label": "Gera conhecimento",
+    "hint": "Volta para a base"
+   },
+   {
+    "id": "depende",
+    "label": "Depende de",
+    "hint": "Precisa para funcionar"
+   },
+   {
+    "id": "suporta",
+    "label": "Suporta",
+    "hint": "Intelligence alimenta a área"
+   }
+  ],
+  "evidenceClass": [
+   {
+    "id": "A",
+    "label": "A · dado verificado"
+   },
+   {
+    "id": "B",
+    "label": "B · fonte oficial/documental"
+   },
+   {
+    "id": "C",
+    "label": "C · terceiros/mercado"
+   },
+   {
+    "id": "H",
+    "label": "H · hipótese interna"
+   }
+  ],
+  "expStatus": [
+   {
+    "id": "proposto",
+    "label": "Proposto"
+   },
+   {
+    "id": "pendente",
+    "label": "Pendente"
+   },
+   {
+    "id": "pesquisa pendente",
+    "label": "Pesquisa pendente"
+   },
+   {
+    "id": "em-curso",
+    "label": "Em curso"
+   },
+   {
+    "id": "concluido",
+    "label": "Concluído"
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "id": "platform",
+   "parent": null,
+   "type": "pillar",
+   "name": "Clau Platform",
+   "line": "O produto digital inteligente: da primeira pergunta grátis ao relatório que se paga.",
+   "purpose": "Dar a quem quer abrir um negócio em Barcelona uma leitura independente, com fontes, do lugar e do conceito antes de comprometer capital.",
+   "audience": [
+    "Empreendedores com local em vista",
+    "Quem avalia um traspaso",
+    "Quem ainda procura zona",
+    "Profissionais (futuro)"
+   ],
+   "opportunities": [
+    "Primeiro insight útil antes de qualquer paywall",
+    "Relatório com evidências e lacunas como produto pago",
+    "Workspace que acompanha o projeto até a abertura"
+   ],
+   "offers": [
+    "Clau Explore (grátis)",
+    "Location Report / License & Fit / Compare",
+    "Plus ou Project Pass",
+    "Clau Pro (futuro)"
+   ],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "H",
+     "text": "Protótipos V4.x navegáveis e pipeline 0.3 com 5 relatórios internos; nenhum uso por cliente.",
+     "src": "proto"
+    }
+   ],
+   "revenue": "Hipótese: freemium; receita em relatórios avulsos e, depois, acesso recorrente. Nenhuma venda até 13/12.",
+   "owner": "A definir",
+   "responsibilities": [
+    "Produto, UX e AI: Elô (proposta)",
+    "Conteúdo F&B dos relatórios: Fran (proposta)"
+   ],
+   "next": [
+    "Fechar o relatório N1/N2 com o pipeline 0.3",
+    "Rodar 10 análises acompanhadas (x-report-useful)"
+   ],
+   "notes": "O mapa é porta de entrada, não promessa central (visor municipal já cobre boa parte).",
+   "legacy": [],
+   "icon": "platform",
+   "color": "#FF5B2E",
+   "order": 0
+  },
+  {
+   "id": "consulting",
+   "parent": null,
+   "type": "pillar",
+   "name": "Clau Consulting",
+   "line": "Serviços profissionais centrados nas pessoas: da busca do local ao serviço excelente depois de abrir.",
+   "purpose": "Acompanhar pessoalmente cada etapa em que o dado sozinho não basta: decidir, negociar, adaptar, abrir e operar bem.",
+   "audience": [
+    "Empreendedores de F&B e comércio",
+    "Negócios existentes",
+    "Redes em expansão"
+   ],
+   "opportunities": [
+    "Validate e Acquire como primeiros pacotes pagos",
+    "Serviço presencial e acompanhamento pessoal como diferença frente ao digital",
+    "Excelência de serviço e equipe (Experience) como vertical a investigar"
+   ],
+   "offers": [
+    "Packs Find, Validate, Acquire, Build, Brand, Operate",
+    "Experience Audit / Team & Service Sprint",
+    "Growth (mensal)",
+    "Clau 360"
+   ],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "C",
+     "text": "DR §18: Acquire e Build com dor alta; Operate sob demanda; Brand posterior; 360 futuro.",
+     "src": "dr"
+    },
+    {
+     "cls": "H",
+     "text": "Direção expressa pelos founders (DV XIV), não decisão de lançar.",
+     "src": "dv-xiv"
+    }
+   ],
+   "revenue": "Hipótese: pacotes de €490 a €4.900 e Growth €390–790/mês (DV XIV v0.2). Sem preço testado.",
+   "owner": "A definir",
+   "responsibilities": [
+    "Hospitality, F&B e rede: Fran (proposta)",
+    "Método, dados e entregáveis: Elô (proposta)"
+   ],
+   "next": [
+    "Parecer jurídico de escopo AICAT antes de Find/Acquire",
+    "Pilotar Validate assistido com 3 casos reais"
+   ],
+   "notes": "",
+   "legacy": [],
+   "icon": "consulting",
+   "color": "#BDB6F2",
+   "order": 1
+  },
+  {
+   "id": "editorial",
+   "parent": null,
+   "type": "pillar",
+   "name": "Clau Editorial",
+   "line": "Conteúdo, cultura, media e comunidade de quem abre negócios em Barcelona.",
+   "purpose": "Contar a cidade comercial com voz própria: pessoas que abrem, bairros, lugares, ofício e serviço. Tem valor editorial por si, não é folheto de produto.",
+   "audience": [
+    "Quem sonha abrir",
+    "Quem acabou de abrir",
+    "Vizinhos e amantes de bairro",
+    "Profissionais de hospitality, arquitetura e design"
+   ],
+   "opportunities": [
+    "Audiência própria que chega antes da necessidade",
+    "Histórias que geram confiança e pedidos de análise",
+    "Arquivo vivo da cidade que alimenta a Intelligence"
+   ],
+   "offers": [
+    "Séries em Instagram/TikTok",
+    "Newsletter",
+    "Eventos (futuro)",
+    "Patrocínio rotulado (futuro, com regras)"
+   ],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [
+    {
+     "cls": "H",
+     "text": "Doc «Como a Clau funciona e frentes de engajamento» (10/12) com 6 séries e piloto de 8 semanas; não aprovado.",
+     "src": "dv-322"
+    }
+   ],
+   "revenue": "Hipótese: valor indireto (aquisição e marca). Receita direta só depois de audiência: patrocínio rotulado, eventos.",
+   "owner": "A definir",
+   "responsibilities": [
+    "Direção editorial: a definir",
+    "Entrevistas F&B: Fran (proposta)",
+    "Fotografia e vídeo: a definir"
+   ],
+   "next": [
+    "Decidir quem aparece, língua e nome do perfil",
+    "Piloto de 4 semanas com 1 série (x-content)"
+   ],
+   "notes": "Independência: o editorial escolhe histórias pelo interesse delas, nunca por serem clientes. Conteúdo pago leva rótulo.",
+   "legacy": [],
+   "icon": "editorial",
+   "color": "#F2E443",
+   "order": 2
+  },
+  {
+   "id": "intelligence",
+   "parent": null,
+   "type": "foundation",
+   "name": "Clau Intelligence",
+   "line": "A fundação que alimenta os três pilares: agentes, dados, conhecimento, ferramentas e revisão humana.",
+   "purpose": "Produzir conclusões rastreáveis: cada afirmação tem fonte, data, unidade e estado; o que não se sabe aparece como lacuna.",
+   "audience": [
+    "Times internos",
+    "Especialistas parceiros",
+    "Clientes (através dos produtos)"
+   ],
+   "opportunities": [
+    "Ledger de evidências como ativo acumulado",
+    "Base de regras revisadas por distrito",
+    "Conhecimento dos casos volta para todos os pilares"
+   ],
+   "offers": [
+    "Nenhuma oferta direta hoje",
+    "API / licenciamento de dados (futuro, depende de direitos)"
+   ],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "A",
+     "text": "Pipeline 0.3 roda: 61 testes sem falha, motor de regras 32/32, auditoria 18/18 (13/12).",
+     "src": "piloto-03"
+    },
+    {
+     "cls": "H",
+     "text": "Expert Network 0.1 é desenho; agentes não implementados.",
+     "src": "en-01"
+    }
+   ],
+   "revenue": "Centro de custo hoje. Hipótese futura: licenciamento de dados próprios, se houver direitos.",
+   "owner": "A definir",
+   "responsibilities": [
+    "Arquitetura de dados e AI: Elô (proposta)",
+    "Revisão profissional: técnico, financeiro e jurista a nomear"
+   ],
+   "next": [
+    "Fundações determinísticas da rede 0.2 (ledger, schema, validação)",
+    "Reconstruir censo 2019/2024 no Mac"
+   ],
+   "notes": "Ausência de restrição nos dados nunca é prova de autorização. Dado histórico não é estabelecimento ativo.",
+   "legacy": [],
+   "icon": "intelligence",
+   "color": "#0E0E0E",
+   "order": 3
+  },
+  {
+   "id": "plat-discovery",
+   "parent": "platform",
+   "type": "area",
+   "name": "Free discovery",
+   "line": "Busca por endereço, link ou bairro e primeira análise grátis.",
+   "purpose": "Responder em segundos «o que se sabe deste endereço?» sem pedir cadastro nem pagamento.",
+   "audience": [
+    "Quem tem um endereço ou anúncio",
+    "Quem explora bairros"
+   ],
+   "opportunities": [
+    "Entrada por link de anúncio",
+    "Histórico comercial do endereço",
+    "Conversa «Pregúntale a la ciudad»"
+   ],
+   "offers": [
+    "Clau Explore (€0)"
+   ],
+   "dependencies": [
+    "kb-census",
+    "tool-pipeline",
+    "data-geo"
+   ],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "H",
+     "text": "Protótipos V4.1–V4.7 com busca universal, passaportes e Clau Live.",
+     "src": "proto"
+    },
+    {
+     "cls": "C",
+     "text": "DR §12: visor municipal já entrega censo e mapa; diferença tem de vir da leitura, não do mapa.",
+     "src": "dr"
+    }
+   ],
+   "revenue": "Gratuito. Converte para relatório pago (hipótese, sem taxa medida).",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Teste com e sem mapa (x-map)",
+    "Medir quantos pedem o relatório depois da análise grátis"
+   ],
+   "notes": "",
+   "legacy": [
+    "opp-find-import",
+    "opp-disc-neighborhood",
+    "opp-val-history"
+   ],
+   "icon": "search",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "plat-disc-search",
+   "parent": "plat-discovery",
+   "type": "component",
+   "name": "Busca universal",
+   "line": "Endereço, link de anúncio ou bairro na mesma caixa; Gràcia ambíguo resolvido.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [
+    {
+     "cls": "H",
+     "text": "V4.1: busca universal e desambiguação Gràcia.",
+     "src": "proto"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "plat-disc-passport",
+   "parent": "plat-discovery",
+   "type": "component",
+   "name": "Location Passport N1 (só endereço)",
+   "line": "O que se sabe do endereço: censo, histórico, terraços, Catastro, com lacunas visíveis.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "kb-census",
+    "data-catastro",
+    "tool-pipeline"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "A",
+     "text": "Pipeline 0.3 gera N1 para 5 endereços de Sant Martí.",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "plat-disc-neigh",
+   "parent": "plat-discovery",
+   "type": "component",
+   "name": "Neighborhood Passport",
+   "line": "Bairro em números: locais ativos, vazios, mix e evolução.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "kb-census"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "plat-disc-live",
+   "parent": "plat-discovery",
+   "type": "component",
+   "name": "Clau Live «Pregúntale a la ciudad»",
+   "line": "Conversa com voz sobre a cidade, ordenando só pelo critério pedido.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "Regras: nunca «melhor bairro»; só bairros com ≥ 300 locais; sem aluguéis nem peões inventados.",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "plat-disc-history",
+   "parent": "plat-discovery",
+   "type": "component",
+   "name": "Histórico comercial do endereço",
+   "line": "«Este local fue…»: atividades por ano no censo 2016–2024.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "kb-census"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [
+    {
+     "cls": "A",
+     "text": "Erro corrigido no 0.3: o protótipo colava o último nome em todos os anos.",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "plat-disc-compare",
+   "parent": "plat-discovery",
+   "type": "component",
+   "name": "Comparar 2 locais (leve)",
+   "line": "Lado a lado, só com o que se sabe.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "plat-reports",
+   "parent": "platform",
+   "type": "area",
+   "name": "Premium reports",
+   "line": "Relatório pago por níveis N1–N4, com estados por afirmação e pedidos de dados.",
+   "purpose": "Transformar dúvida antes de assinar em decisão: Seguir investigando, Verificar antes de firmar, Negociar con condiciones ou Descartar para este concepto.",
+   "audience": [
+    "Com local em negociação",
+    "Traspaso",
+    "Primeiro negócio"
+   ],
+   "opportunities": [
+    "Concierge: relatório assistido por humano antes de automatizar",
+    "Expert Review como complemento"
+   ],
+   "offers": [
+    "Location Report",
+    "License & Fit",
+    "Compare",
+    "Market Discovery"
+   ],
+   "dependencies": [
+    "tool-pipeline",
+    "tool-rules",
+    "qa-validators",
+    "rev-humana"
+   ],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "H",
+     "text": "Report First (10/12): spec, 3 exemplos, schema JSON, 22 casos de teste.",
+     "src": "rf"
+    },
+    {
+     "cls": "A",
+     "text": "5 relatórios reais do pipeline 0.3 e fichas Mallorca 601 (borrador interno).",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "Hipótese em conflito: €299 (DV XIII) vs testar €49/€99/€199 (DR §13). Preço só com ofertas reais.",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Oferta paga com escopo claro a 15 leads (x-payment)",
+    "Fichar 3 casos reais com Fran"
+   ],
+   "notes": "",
+   "legacy": [
+    "opp-val-triage",
+    "opp-val-report",
+    "opp-val-evidence",
+    "opp-val-scenarios"
+   ],
+   "icon": "report",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "plat-rep-location",
+   "parent": "plat-reports",
+   "type": "component",
+   "name": "Location Report N1–N4",
+   "line": "Endereço → +conceito → +anúncio → +documentos; cada nível pede o que falta.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "tool-pipeline",
+    "kb-rules"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "€49–€299 (hipótese em conflito)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "plat-rep-fit",
+   "parent": "plat-reports",
+   "type": "component",
+   "name": "License & Fit",
+   "line": "O que a norma permite para este conceito neste local, só com regra revisada.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "kb-rules",
+    "rev-tecnico"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "€99 (hipótese)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "Sem regra revisada o estado é «evaluación no concluida».",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "plat-rep-compare",
+   "parent": "plat-reports",
+   "type": "component",
+   "name": "Compare",
+   "line": "Até 3 candidatos com os mesmos critérios.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "€549 (hipótese)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "plat-rep-market",
+   "parent": "plat-reports",
+   "type": "component",
+   "name": "Market Discovery",
+   "line": "«¿Dónde abrir?»: zonas candidatas para um conceito, sem inferir demanda.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "€249 piloto (hipótese)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "plat-rep-fichas",
+   "parent": "plat-reports",
+   "type": "component",
+   "name": "Fichas de 1 página",
+   "line": "Preliminar e enriquecida, HTML + PDF, em espanhol.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [
+    {
+     "cls": "A",
+     "text": "Mallorca 601: ficha preliminar e enriquecida (BORRADOR INTERNO, sem candidato real).",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "plat-rep-requests",
+   "parent": "plat-reports",
+   "type": "component",
+   "name": "Pedidos de dados («Datos insuficientes»)",
+   "line": "Cada lacuna vira cartão: o que falta, por quê, quem, como, que decisão destrava.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "plat-location",
+   "parent": "platform",
+   "type": "area",
+   "name": "Location & neighborhood intelligence",
+   "line": "Camadas de cidade: censo, terraços, mobilidade, Catastro e, no futuro, fluxo de pessoas.",
+   "purpose": "Dar contexto verificável de rua e bairro, sempre com data e unidade.",
+   "audience": [
+    "Todos os usuários da plataforma",
+    "Editorial (Barrio a barrio)",
+    "Consultoria Find"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "kb-census",
+    "data-catastro",
+    "data-terraces",
+    "data-geo"
+   ],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "proximo",
+   "priority": 2,
+   "evidence": [
+    {
+     "cls": "A",
+     "text": "Censo 2016 e 2022 completos via API; 2019/2024 truncados; reconstrução pendente no Mac.",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "Não vende sozinho; sustenta relatórios e conteúdo.",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Rodar rebuild_census.py no Mac",
+    "Mapa de dados dos «Datos insuficientes» por ondas"
+   ],
+   "notes": "",
+   "legacy": [
+    "opp-disc-demand",
+    "opp-find-finder"
+   ],
+   "icon": "map",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "plat-loc-census",
+   "parent": "plat-location",
+   "type": "component",
+   "name": "Censo comercial por endereço e bairro",
+   "line": "Locais ativos e vazios, atividade, evolução 2016–2024.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "kb-census"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "plat-loc-mobility",
+   "parent": "plat-location",
+   "type": "component",
+   "name": "Mobilidade e mapa base",
+   "line": "Protomaps, transporte, ícones próprios.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "plat-loc-footfall",
+   "parent": "plat-location",
+   "type": "component",
+   "name": "Footfall e isócronas",
+   "line": "Fluxo de pessoas por hora; hoje só dados pontuais de terceiros.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "Fora de prioridade: cobertura, licença e valor não validados (P2).",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "plat-loc-terraces",
+   "parent": "plat-location",
+   "type": "component",
+   "name": "Terraços e licenças visíveis",
+   "line": "Histórico de terraços por endereço (Sant Martí).",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "data-terraces"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "plat-analysis",
+   "parent": "platform",
+   "type": "area",
+   "name": "Market, regulatory & financial analysis",
+   "line": "Concorrência, norma aplicável e cenários de custo, espera e equilíbrio.",
+   "purpose": "Separar o que impede, o que condiciona e o que ainda não se sabe, com cálculo determinístico e sem inventar números.",
+   "audience": [
+    "Com local em negociação",
+    "Traspaso"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "tool-rules",
+    "tool-finance",
+    "kb-rules",
+    "rev-tecnico",
+    "rev-financeiro"
+   ],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "A",
+     "text": "Registro de regras Sant Martí v0.2: 7 propostas, 0 revisadas por profissional.",
+     "src": "piloto-03"
+    },
+    {
+     "cls": "H",
+     "text": "Defaults escondidos (clientes/dia 120/70/60, aluguel €1.800) devem sair do simulador.",
+     "src": "rf"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Técnico de licenças revisa o registro v0.2",
+    "Especialista financeiro revisa método e premissas"
+   ],
+   "notes": "",
+   "legacy": [
+    "opp-val-checklist",
+    "opp-int-norms",
+    "opp-val-scenarios"
+   ],
+   "icon": "chart",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "plat-an-reg",
+   "parent": "plat-analysis",
+   "type": "component",
+   "name": "Regulatório e técnico",
+   "line": "Plano de usos, distâncias, licença; só conclui com regra revisada.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "kb-rules",
+    "tool-rules",
+    "rev-tecnico"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "plat-an-market",
+   "parent": "plat-analysis",
+   "type": "component",
+   "name": "Mercado e concorrência",
+   "line": "Quem está em volta, complementares e lacunas de oferta (sem inferir demanda).",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "kb-census"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "plat-an-fin",
+   "parent": "plat-analysis",
+   "type": "component",
+   "name": "Financeiro: custo, espera e equilíbrio",
+   "line": "Cenários editáveis; só com aluguel e ticket informados.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "tool-finance",
+    "rev-financeiro"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "plat-an-traspaso",
+   "parent": "plat-analysis",
+   "type": "component",
+   "name": "Leitura de traspaso",
+   "line": "O que um traspaso transfere de fato: licença, contrato, obras, dívidas.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "rev-juridico"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "plat-workspace",
+   "parent": "platform",
+   "type": "area",
+   "name": "Workspace & project management",
+   "line": "Mi proyecto: ideias, locais, documentos, tarefas e decisões num só lugar.",
+   "purpose": "Acompanhar o projeto do primeiro endereço até a abertura e ligar o digital ao trabalho da consultoria.",
+   "audience": [
+    "Clientes com projeto ativo",
+    "Consultores Clau",
+    "Especialistas convidados (futuro)"
+   ],
+   "opportunities": [],
+   "offers": [
+    "Plus €29/mês ou Project Pass €79/90 dias (hipóteses; escolher um)"
+   ],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "Hipótese: acesso recorrente só se houver uso repetido.",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Escolher Plus ou Project Pass quando houver uso repetido"
+   ],
+   "notes": "",
+   "legacy": [
+    "opp-ws-project",
+    "opp-find-compare"
+   ],
+   "icon": "folder",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "plat-ws-save",
+   "parent": "plat-workspace",
+   "type": "component",
+   "name": "Salvar e comparar locais",
+   "line": "Lista de candidatos com notas.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "plat-ws-docs",
+   "parent": "plat-workspace",
+   "type": "component",
+   "name": "Documentos e evidências do projeto",
+   "line": "Contrato, licenças e fotos com origem e data.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "plat-ws-tasks",
+   "parent": "plat-workspace",
+   "type": "component",
+   "name": "Tarefas, decisões e responsáveis",
+   "line": "Quem faz o quê até a abertura.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "plat-ws-shared",
+   "parent": "plat-workspace",
+   "type": "component",
+   "name": "Espaço partilhado com a consultoria",
+   "line": "O consultor e o especialista trabalham no mesmo projeto do cliente.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "plat-pro",
+   "parent": "platform",
+   "type": "area",
+   "name": "Professional & expansion tools",
+   "line": "Ferramentas futuras para técnicos, agências e redes em expansão.",
+   "purpose": "Servir quem trabalha com locais todos os dias, se a base de dados e regras amadurecer.",
+   "audience": [
+    "Engenheiros e arquitetos",
+    "Agências imobiliárias",
+    "Redes e franquias"
+   ],
+   "opportunities": [],
+   "offers": [
+    "Pro Technical €79/mês",
+    "Pro Agency €149/mês",
+    "Pro Expansion desde €299/mês",
+    "API / licenciamento"
+   ],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "Hipótese B2B recorrente; preços só para entrevistas.",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [
+    "opp-b2b-technical",
+    "opp-b2b-agency",
+    "opp-expd-territory",
+    "opp-int-export"
+   ],
+   "icon": "expand",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "plat-pro-tech",
+   "parent": "plat-pro",
+   "type": "component",
+   "name": "Pro Technical",
+   "line": "Para engenheiros e arquitetos: regras e histórico por endereço.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "plat-pro-agency",
+   "parent": "plat-pro",
+   "type": "component",
+   "name": "Pro Agency",
+   "line": "Para agências: fichas de local com evidências.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "plat-pro-expansion",
+   "parent": "plat-pro",
+   "type": "component",
+   "name": "Pro Expansion",
+   "line": "Território e comparação de áreas para redes.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "plat-pro-api",
+   "parent": "plat-pro",
+   "type": "component",
+   "name": "API / MCP",
+   "line": "Exportação AI-readable; depende de direitos sobre os dados.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "cons-find",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Find",
+   "line": "Critérios, zonas e shortlist de locais sem intermediar.",
+   "purpose": "",
+   "audience": [
+    "Empreendedores de F&B e comércio"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-specialists"
+   ],
+   "reality": "desenhado",
+   "maturity": "documental",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "€490–990 (hipótese)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "Diferenciar da OAE e não virar intermediação (AICAT).",
+   "legacy": [
+    "opp-find-consulting"
+   ],
+   "icon": "find",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "cons-validate",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Validate",
+   "line": "Investigar antes de assinar, com o relatório e revisão humana.",
+   "purpose": "",
+   "audience": [
+    "Empreendedores de F&B e comércio"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-specialists"
+   ],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "Relatório assistido + Expert Review sob orçamento",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "Tese central a validar. Pipeline 0.3 já apoia o concierge; nenhum cliente real ainda.",
+   "legacy": [
+    "opp-val-triage",
+    "opp-val-expert"
+   ],
+   "icon": "validate",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "cons-acquire",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Acquire",
+   "line": "Due diligence de traspaso e revisão de contrato.",
+   "purpose": "",
+   "audience": [
+    "Empreendedores de F&B e comércio"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-specialists"
+   ],
+   "reality": "desenhado",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "€690–1.490 (hipótese)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "DR §18: dor alta. Depende de parecer AICAT.",
+   "legacy": [
+    "opp-acq-diligence",
+    "opp-acq-contract"
+   ],
+   "icon": "acquire",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "cons-build",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Build",
+   "line": "Adaptação, orçamento total e coordenação de obra com parceiros.",
+   "purpose": "",
+   "audience": [
+    "Empreendedores de F&B e comércio"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-specialists"
+   ],
+   "reality": "desenhado",
+   "maturity": "documental",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "A partir de €1.500 (hipótese)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [
+    "opp-build-adapt",
+    "opp-build-coord"
+   ],
+   "icon": "build",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "cons-brand",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Brand",
+   "line": "Conceito, posicionamento e identidade para quem vai entrar pela porta.",
+   "purpose": "",
+   "audience": [
+    "Empreendedores de F&B e comércio"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "€990–2.490 (hipótese)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "DR §18: posterior.",
+   "legacy": [
+    "opp-brand-strategy"
+   ],
+   "icon": "brand",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "cons-operate",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Operate",
+   "line": "Equipe, fornecedores, rotinas e playbook para o primeiro dia.",
+   "purpose": "",
+   "audience": [
+    "Empreendedores de F&B e comércio"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-specialists"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "€1.490–2.990 (hipótese)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [
+    "opp-op-playbook"
+   ],
+   "icon": "operate",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "cons-experience",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Experience",
+   "line": "Excelência de serviço: ligar a promessa da marca ao que clientes e equipe vivem.",
+   "purpose": "",
+   "audience": [
+    "Empreendedores de F&B e comércio"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-specialists"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "investigacao",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "Audit / Sprint / Partner (sem preço)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "Incubada, não validada: pesquisa pendente.",
+   "legacy": [
+    "opp-exp-audit",
+    "opp-exp-sprint"
+   ],
+   "icon": "experience",
+   "color": "",
+   "order": 6
+  },
+  {
+   "id": "cons-grow",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Grow",
+   "line": "Acompanhamento pós-abertura e melhoria contínua.",
+   "purpose": "",
+   "audience": [
+    "Empreendedores de F&B e comércio"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-specialists"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "€390–790/mês (hipótese)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [
+    "opp-grow-growth",
+    "opp-grow-feedback"
+   ],
+   "icon": "grow",
+   "color": "",
+   "order": 7
+  },
+  {
+   "id": "cons-expand",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Expand",
+   "line": "Critérios para novas unidades, redes e franquias.",
+   "purpose": "",
+   "audience": [
+    "Empreendedores de F&B e comércio"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-specialists"
+   ],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "Projeto B2B sob orçamento",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [
+    "opp-expd-franchise"
+   ],
+   "icon": "expand",
+   "color": "",
+   "order": 8
+  },
+  {
+   "id": "cons-360",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Clau 360",
+   "line": "Coordena os módulos escolhidos do início à abertura.",
+   "purpose": "",
+   "audience": [
+    "Empreendedores de F&B e comércio"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-specialists"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "A partir de €4.900 (hipótese)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "Até 60 h internas por projeto; capacidade não confirmada.",
+   "legacy": [
+    "opp-360"
+   ],
+   "icon": "360",
+   "color": "",
+   "order": 9
+  },
+  {
+   "id": "cons-val-concierge",
+   "parent": "cons-validate",
+   "type": "component",
+   "name": "Validate assistido (concierge)",
+   "line": "Consultor + pipeline 0.3 + especialista; entrega ficha e próximos passos.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "tool-pipeline",
+    "rev-tecnico",
+    "rev-fran"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "H",
+     "text": "Piloto assistido 0.3 pronto; faltam 5 empreendedores e técnico de licenças (Fran).",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "cons-val-visit",
+   "parent": "cons-validate",
+   "type": "component",
+   "name": "Visita técnica ao local",
+   "line": "Técnico parceiro verifica o que o dado não vê.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-tech"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "Referência de mercado: MIB €400 visita + estudo (C)",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "cons-acq-dd",
+   "parent": "cons-acquire",
+   "type": "component",
+   "name": "Due diligence de traspaso",
+   "line": "Licença, contrato, obras, dívidas, o que de fato se transfere.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-legal",
+    "rev-juridico"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "cons-acq-contract",
+   "parent": "cons-acquire",
+   "type": "component",
+   "name": "Revisão de contrato e renovação",
+   "line": "Cláusulas, prazos e riscos com advogado parceiro.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-legal"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "cons-acq-nego",
+   "parent": "cons-acquire",
+   "type": "component",
+   "name": "Preparação de negociação",
+   "line": "Argumentos e condições com base nas evidências.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "cons-build-budget",
+   "parent": "cons-build",
+   "type": "component",
+   "name": "Avaliação de adaptação e orçamento total",
+   "line": "Quanto custa e quanto demora tornar o local apto.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-tech",
+    "net-build"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "cons-build-coord",
+   "parent": "cons-build",
+   "type": "component",
+   "name": "Coordenação de obra e fornecedores",
+   "line": "Via parceiros sob demanda.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-build"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "cons-op-playbook",
+   "parent": "cons-operate",
+   "type": "component",
+   "name": "Playbook de abertura",
+   "line": "Rotinas, fornecedores, checklists do primeiro mês.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "cons-op-talent",
+   "parent": "cons-operate",
+   "type": "component",
+   "name": "Talent mapping",
+   "line": "Que perfis contratar, onde encontrá-los, como avaliar.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-ops"
+   ],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "cons-op-training",
+   "parent": "cons-operate",
+   "type": "component",
+   "name": "Team training",
+   "line": "Formação da equipe antes e depois de abrir.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-ops"
+   ],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "cons-op-improve",
+   "parent": "cons-operate",
+   "type": "component",
+   "name": "Operational improvement",
+   "line": "Diagnóstico de processos e custos em negócio aberto.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "cons-exp-audit",
+   "parent": "cons-experience",
+   "type": "component",
+   "name": "Experience Audit",
+   "line": "Diagnóstico do serviço vivido por clientes e equipe.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "investigacao",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "cons-exp-sprint",
+   "parent": "cons-experience",
+   "type": "component",
+   "name": "Team & Service Sprint",
+   "line": "Sprint curto de padrões de serviço com a equipe.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "investigacao",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "cons-exp-excellence",
+   "parent": "cons-experience",
+   "type": "component",
+   "name": "Service excellence standard",
+   "line": "Padrão Clau de hospitality aplicável a qualquer negócio de porta aberta.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "rev-fran"
+   ],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "investigacao",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "cons-grow-follow",
+   "parent": "cons-grow",
+   "type": "component",
+   "name": "Growth mensal",
+   "line": "Indicadores, rituais e ajustes depois de abrir.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "cons-brand-strategy",
+   "parent": "cons-brand",
+   "type": "component",
+   "name": "Estratégia e direção de marca",
+   "line": "Conceito, nome, identidade e voz.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "net-creative"
+   ],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "cons-expand-criteria",
+   "parent": "cons-expand",
+   "type": "component",
+   "name": "Critérios de expansão",
+   "line": "Requisitos de local e território para redes.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "cons-modes",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Modos de atendimento",
+   "line": "Presencial, orientação pessoal e acompanhamento remoto.",
+   "purpose": "A forma de entrega é parte do valor: estar no local, ouvir a pessoa, acompanhar decisões.",
+   "audience": [
+    "Todos os clientes da consultoria"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "person",
+   "color": "",
+   "order": 10
+  },
+  {
+   "id": "cons-mode-onsite",
+   "parent": "cons-modes",
+   "type": "component",
+   "name": "Consultoria presencial",
+   "line": "Visita ao local, ao bairro e ao negócio com o cliente.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "cons-mode-guidance",
+   "parent": "cons-modes",
+   "type": "component",
+   "name": "Orientação pessoal 1:1",
+   "line": "Sessões para decidir com calma e com dados.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "cons-mode-remote",
+   "parent": "cons-modes",
+   "type": "component",
+   "name": "Acompanhamento remoto",
+   "line": "Pelo workspace partilhado, com marcos e alertas.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "plat-ws-shared"
+   ],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "net-specialists",
+   "parent": "consulting",
+   "type": "area",
+   "name": "Rede de especialistas e parceiros",
+   "line": "Técnicos, juristas, financeiros, construtoras, criativos e operação, curados pela Clau.",
+   "purpose": "Executar com quem tem habilitação o que a Clau não faz nem assina, com escopo, prazo e responsabilidade claros.",
+   "audience": [
+    "Clientes da consultoria",
+    "Plataforma (Expert Review)"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "H",
+     "text": "0 parceiros confirmados até 13/12. Fran recrutando técnico de licenças.",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "Hipótese: Expert Review sob orçamento; comissão de indicação depende de parecer AICAT.",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "3–5 parceiros revisam exemplos e orçamento (x-experts)"
+   ],
+   "notes": "Começar com rede curada pequena; marketplace aberto fica fora (cold start).",
+   "legacy": [
+    "opp-part-network",
+    "opp-val-expert"
+   ],
+   "icon": "partners",
+   "color": "",
+   "order": 11
+  },
+  {
+   "id": "net-tech",
+   "parent": "net-specialists",
+   "type": "component",
+   "name": "Técnicos de licenças, engenheiros e arquitetos",
+   "line": "Visita, viabilidade técnica e licença.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "net-legal",
+   "parent": "net-specialists",
+   "type": "component",
+   "name": "Advogados e gestorías",
+   "line": "Contrato, traspaso, sociedade.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "net-fin",
+   "parent": "net-specialists",
+   "type": "component",
+   "name": "Especialistas financeiros",
+   "line": "Método, premissas e viabilidade.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "net-build",
+   "parent": "net-specialists",
+   "type": "component",
+   "name": "Construtoras e fornecedores",
+   "line": "Obra, mobiliário, equipamento.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "net-creative",
+   "parent": "net-specialists",
+   "type": "component",
+   "name": "Criativos",
+   "line": "Marca, interiorismo, fotografia.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "net-ops",
+   "parent": "net-specialists",
+   "type": "component",
+   "name": "Operação, talento e treinamento",
+   "line": "Recrutamento, formação, serviço.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "net-agencies",
+   "parent": "net-specialists",
+   "type": "component",
+   "name": "Agências habilitadas",
+   "line": "Inventário de locais e traspasos, com quem pode intermediar.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "Clau não intermedeia: parceiro habilitado faz essa parte.",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 6
+  },
+  {
+   "id": "ed-interviews",
+   "parent": "editorial",
+   "type": "area",
+   "name": "Entrevistas com empreendedores",
+   "line": "«Abrió hace poco»: quem abriu, por quê, quanto custou, o que faria diferente.",
+   "purpose": "Dar rosto e números reais a quem abriu, com consentimento. É a série de partida do piloto.",
+   "audience": [
+    "Comunidade Clau"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Lista de 8 pessoas que abriram em 2025–2026",
+    "Guião de entrevista e autorização de imagem"
+   ],
+   "notes": "",
+   "legacy": [
+    "opp-media-content"
+   ],
+   "icon": "people",
+   "color": "",
+   "order": 0,
+   "ev": [
+    {
+     "cls": "H",
+     "text": "Proposta: começar por entrevistas + história do endereço, ~8 h/semana, 8 semanas.",
+     "src": "dv-322"
+    }
+   ]
+  },
+  {
+   "id": "ed-openings",
+   "parent": "editorial",
+   "type": "area",
+   "name": "Novas aberturas",
+   "line": "O que abriu esta semana na cidade, com contexto do lugar.",
+   "purpose": "",
+   "audience": [
+    "Comunidade Clau"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "spark",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "ed-neighborhood",
+   "parent": "editorial",
+   "type": "area",
+   "name": "Histórias de bairro",
+   "line": "«Barrio a barrio» e «Este local fue…»: a memória comercial da rua.",
+   "purpose": "",
+   "audience": [
+    "Comunidade Clau"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [
+    "opp-media-content"
+   ],
+   "icon": "map",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "ed-architecture",
+   "parent": "editorial",
+   "type": "area",
+   "name": "Arquitetura e interiores",
+   "line": "Como espaços comuns viraram lugares memoráveis.",
+   "purpose": "",
+   "audience": [
+    "Comunidade Clau"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "build",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "ed-hospitality",
+   "parent": "editorial",
+   "type": "area",
+   "name": "Hospitality e excelência de serviço",
+   "line": "Ofício de servir bem: equipes, rituais, detalhes.",
+   "purpose": "",
+   "audience": [
+    "Comunidade Clau"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "experience",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "ed-education",
+   "parent": "editorial",
+   "type": "area",
+   "name": "Educação de negócios",
+   "line": "«¿Cuánto cuesta abrir…?», licenças explicadas, erros comuns.",
+   "purpose": "",
+   "audience": [
+    "Comunidade Clau"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "book",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "ed-opportunities",
+   "parent": "editorial",
+   "type": "area",
+   "name": "Locais e traspasos selecionados",
+   "line": "«Lo que el anuncio no dice»: oportunidades com informação autorizada.",
+   "purpose": "",
+   "audience": [
+    "Comunidade Clau"
+   ],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "investigacao",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "Decisão da Elô (10/12): anúncios externos ficam de fora; só anúncios internos e autorizados. Anúncios reais só após parecer AICAT. Nunca copiar portais (termos Idealista; TJUE C-762/19).",
+   "legacy": [],
+   "icon": "key",
+   "color": "",
+   "order": 6,
+   "deps": [
+    "ed-ethics"
+   ],
+   "ev": [
+    {
+     "cls": "B",
+     "text": "Termos do Idealista proíbem cópia, scraping e deep link sem autorização.",
+     "src": "anuncios"
+    }
+   ]
+  },
+  {
+   "id": "ed-int-video",
+   "parent": "ed-interviews",
+   "type": "component",
+   "name": "Vídeo curto (Reels/TikTok)",
+   "line": "60–90 s, a pessoa no seu lugar.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "ed-int-long",
+   "parent": "ed-interviews",
+   "type": "component",
+   "name": "Entrevista longa (newsletter/site)",
+   "line": "Texto com números e aprendizados.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "ed-nb-history",
+   "parent": "ed-neighborhood",
+   "type": "component",
+   "name": "«Este local fue…»",
+   "line": "A história de um endereço a partir do censo.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "kb-census"
+   ],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [
+    {
+     "cls": "H",
+     "text": "Campanha desenhada no bento board de marca (10/12).",
+     "src": "branding"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "ed-nb-barrio",
+   "parent": "ed-neighborhood",
+   "type": "component",
+   "name": "«Barrio a barrio»",
+   "line": "Retrato de bairro com dados e pessoas.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "ed-edu-cost",
+   "parent": "ed-education",
+   "type": "component",
+   "name": "«¿Cuánto cuesta abrir…?»",
+   "line": "Custos reais por tipo de negócio, com fontes.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "ed-edu-license",
+   "parent": "ed-education",
+   "type": "component",
+   "name": "Licenças explicadas",
+   "line": "O que é cada trâmite e quanto demora (prazo legal ≠ observado).",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [
+    "kb-rules"
+   ],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "ed-edu-note",
+   "parent": "ed-education",
+   "type": "component",
+   "name": "«La nota Clau»",
+   "line": "Análise de um lugar com critérios públicos.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "ed-channels",
+   "parent": "editorial",
+   "type": "area",
+   "name": "Formatos e canais",
+   "line": "Fotografia, vídeo, redes, newsletter e eventos.",
+   "purpose": "Onde e como o editorial chega às pessoas.",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "media",
+   "color": "",
+   "order": 7
+  },
+  {
+   "id": "ed-ch-photo",
+   "parent": "ed-channels",
+   "type": "component",
+   "name": "Fotografia",
+   "line": "«La gente que abre»: ofício, luz real, pessoas antes de fachadas.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "Direitos das fotos da pasta photos a verificar antes de uso público.",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "ed-ch-video",
+   "parent": "ed-channels",
+   "type": "component",
+   "name": "Vídeo",
+   "line": "Storyboards e 3 vídeos gerados dos dados (V4.5).",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "ed-ch-social",
+   "parent": "ed-channels",
+   "type": "component",
+   "name": "Instagram e TikTok",
+   "line": "Séries semanais; perfil, língua e quem aparece a decidir.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "ed-ch-news",
+   "parent": "ed-channels",
+   "type": "component",
+   "name": "Newsletter",
+   "line": "Resumo semanal com consentimento.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "ed-ch-events",
+   "parent": "ed-channels",
+   "type": "component",
+   "name": "Eventos e encontros",
+   "line": "Conversas no local de quem abriu.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "ed-ethics",
+   "parent": "editorial",
+   "type": "area",
+   "name": "Voz e independência editorial",
+   "line": "Personalidade própria e regras que separam editorial de comercial.",
+   "purpose": "Garantir que o conteúdo valha por si: escolha por interesse, rótulo em tudo o que é pago, consentimento de quem aparece.",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Escrever guia editorial de 1 página",
+    "Definir regra de patrocínio rotulado"
+   ],
+   "notes": "",
+   "legacy": [],
+   "icon": "shield",
+   "color": "",
+   "order": 8
+  },
+  {
+   "id": "int-agents",
+   "parent": "intelligence",
+   "type": "area",
+   "name": "Agentes especializados",
+   "line": "Rede multiagente desenhada (0.1) sobre o pipeline 0.3; nada implementado.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "agent",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "int-data",
+   "parent": "intelligence",
+   "type": "area",
+   "name": "Dados e evidências",
+   "line": "Fontes públicas com bytes brutos, sha256, data e unidade.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "data",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "int-kb",
+   "parent": "intelligence",
+   "type": "area",
+   "name": "Bases de conhecimento",
+   "line": "Regras, dores, casos e fontes que todos os pilares consultam.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "book",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "int-methods",
+   "parent": "intelligence",
+   "type": "area",
+   "name": "Metodologias e playbooks",
+   "line": "Como a Clau investiga e decide, por escrito.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "list",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "int-tools",
+   "parent": "intelligence",
+   "type": "area",
+   "name": "Ferramentas determinísticas",
+   "line": "Código que calcula e verifica sem modelo de linguagem.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "tool",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "int-auto",
+   "parent": "intelligence",
+   "type": "area",
+   "name": "Automação",
+   "line": "Coleta, atualização e produção repetível.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "loop",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "int-qa",
+   "parent": "intelligence",
+   "type": "area",
+   "name": "Garantia de qualidade",
+   "line": "Validadores, testes adversariais e portões.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "documental",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "shield",
+   "color": "",
+   "order": 6
+  },
+  {
+   "id": "int-review",
+   "parent": "intelligence",
+   "type": "area",
+   "name": "Revisão humana profissional",
+   "line": "Quem assina o que a máquina não pode: nunca aprovação simulada.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "person",
+   "color": "",
+   "order": 7
+  },
+  {
+   "id": "ag-orch",
+   "parent": "int-agents",
+   "type": "agent",
+   "name": "Orquestrador",
+   "line": "Decide quais agentes chamar conforme o objetivo; N1 só endereço não bloqueia.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [
+    {
+     "cls": "H",
+     "text": "Parecer 13/12 (P0-4): corrigir roteamento N1 sem conceito.",
+     "src": "en-02"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Grafo de dependências tipado (rede 0.2)"
+   ],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "ag-property",
+   "parent": "int-agents",
+   "type": "agent",
+   "name": "Property agent",
+   "line": "Identidade do imóvel: Catastro, censo, histórico, unidade.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "ag-market",
+   "parent": "int-agents",
+   "type": "agent",
+   "name": "Market agent",
+   "line": "Concorrência, complementares e contexto de bairro.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "ag-financial",
+   "parent": "int-agents",
+   "type": "agent",
+   "name": "Financial agent",
+   "line": "Usa só calculadoras determinísticas; vazio quando faltam aluguel ou ticket.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "ag-regulatory",
+   "parent": "int-agents",
+   "type": "agent",
+   "name": "Regulatory & Technical agent",
+   "line": "Aplica regras revisadas; sem regra revisada, inconclusivo.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "ag-qa",
+   "parent": "int-agents",
+   "type": "agent",
+   "name": "Evidence & QA agent",
+   "line": "Confere suporte, data, unidade e direitos de cada afirmação.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "ag-editorial",
+   "parent": "int-agents",
+   "type": "agent",
+   "name": "Editorial research agent",
+   "line": "Prepara pautas: histórico do endereço, dados do bairro, perguntas.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 6
+  },
+  {
+   "id": "ag-consult",
+   "parent": "int-agents",
+   "type": "agent",
+   "name": "Consulting copilot",
+   "line": "Monta o caso com os playbooks antes da sessão humana.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 7
+  },
+  {
+   "id": "ag-match",
+   "parent": "int-agents",
+   "type": "agent",
+   "name": "Specialist matching",
+   "line": "Sugere o especialista certo por escopo, zona e disponibilidade.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 8
+  },
+  {
+   "id": "ag-live",
+   "parent": "int-agents",
+   "type": "agent",
+   "name": "Clau Live (conversa)",
+   "line": "Conversa com a cidade; hoje motor sem IA + chamada de modelo no protótipo.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 9
+  },
+  {
+   "id": "kb-census",
+   "parent": "int-data",
+   "type": "knowledge",
+   "name": "Censo comercial BCN",
+   "line": "2016 e 2022 completos; 2019/2024 truncados; 7 linhas 2024 a verificar.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "A",
+     "text": "Transformação 2022 do protótipo reproduzida exata (13/12).",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Rodar tools/rebuild_census.py no Mac"
+   ],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "data-catastro",
+   "parent": "int-data",
+   "type": "knowledge",
+   "name": "Catastro",
+   "line": "12 parcelas adquiridas com bytes brutos e sha256.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "data-terraces",
+   "parent": "int-data",
+   "type": "knowledge",
+   "name": "Terraços (histórico Sant Martí)",
+   "line": "Licenças de terraço por ano.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "data-geo",
+   "parent": "int-data",
+   "type": "knowledge",
+   "name": "Geografia (carrerer, bairros, mapa base)",
+   "line": "Endereços normalizados e limites.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "data-ledger",
+   "parent": "int-data",
+   "type": "knowledge",
+   "name": "Ledger de evidências",
+   "line": "Append-only, IDs gerados pelo backend, autoria e data.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Implementar na fase 1 da rede 0.2 (offline)"
+   ],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "data-sources",
+   "parent": "int-data",
+   "type": "knowledge",
+   "name": "Manifesto de fontes",
+   "line": "Origem, licença, data e limitações de cada fonte.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "kb-rules",
+   "parent": "int-kb",
+   "type": "knowledge",
+   "name": "Registro de regras Sant Martí",
+   "line": "v0.2: 7 propostas, 0 revisadas; cobertura v0.1 proposta por IA.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "A",
+     "text": "Motor 0.3: sem regra revisada → evaluación no concluida.",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [
+    "Revisão por técnico de licenças"
+   ],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "kb-pains",
+   "parent": "int-kb",
+   "type": "knowledge",
+   "name": "Dores de quem abre (20)",
+   "line": "Mapa de dores com intensidade hipotética e evidência A/B/C/H.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "kb-cases",
+   "parent": "int-kb",
+   "type": "knowledge",
+   "name": "Casos piloto",
+   "line": "Mallorca 601, Pamplona 33 e 5 endereços de Sant Martí; regressão, não prova.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "kb-dv",
+   "parent": "int-kb",
+   "type": "knowledge",
+   "name": "Documento Vivo",
+   "line": "Estratégia, pesquisa e decisões cumulativas.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "construido",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "kb-editorial",
+   "parent": "int-kb",
+   "type": "knowledge",
+   "name": "Arquivo editorial",
+   "line": "Entrevistas e histórias como conhecimento consultável (com consentimento).",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "kb-network",
+   "parent": "int-kb",
+   "type": "knowledge",
+   "name": "Mapa de especialistas",
+   "line": "Quem sabe o quê, onde, com que habilitação.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "m-reportfirst",
+   "parent": "int-methods",
+   "type": "playbook",
+   "name": "Report First (N1–N4, estados)",
+   "line": "Spec do relatório padrão-ouro, 4 níveis, 4 decisões, estados por afirmação.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "m-pb-fran",
+   "parent": "int-methods",
+   "type": "playbook",
+   "name": "Playbook F&B e mercado (Fran)",
+   "line": "Template de conhecimento com escopo, data e validade.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "m-pb-fin",
+   "parent": "int-methods",
+   "type": "playbook",
+   "name": "Playbook financeiro",
+   "line": "Método e premissas revisados por especialista nomeado.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "m-pb-tech",
+   "parent": "int-methods",
+   "type": "playbook",
+   "name": "Playbook técnico e licenças",
+   "line": "Checklist por atividade e zona.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "m-pb-ux",
+   "parent": "int-methods",
+   "type": "playbook",
+   "name": "Playbook dados e UX (Elô)",
+   "line": "Como mostrar incerteza, lacunas e pedidos.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "m-consult",
+   "parent": "int-methods",
+   "type": "playbook",
+   "name": "Método modular de consultoria",
+   "line": "Find → Expand: entradas, entregas e critérios de cada pacote.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "m-editorial",
+   "parent": "int-methods",
+   "type": "playbook",
+   "name": "Guia editorial",
+   "line": "Voz, pauta, consentimento, rótulos.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 6
+  },
+  {
+   "id": "tool-pipeline",
+   "parent": "int-tools",
+   "type": "tool",
+   "name": "Pipeline 0.3",
+   "line": "Do endereço ao relatório schema 1.1, com evidências e lacunas.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "A",
+     "text": "Mediana 1.121 ms frio / 454 ms quente.",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "tool-rules",
+   "parent": "int-tools",
+   "type": "tool",
+   "name": "Motor de regras",
+   "line": "Aplica o registro de regras; conclui só com regra revisada.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "tool-finance",
+   "parent": "int-tools",
+   "type": "tool",
+   "name": "Calculadora financeira",
+   "line": "Custo, espera e equilíbrio; sem inputs inventados.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "tool-catastro",
+   "parent": "int-tools",
+   "type": "tool",
+   "name": "catastro_acquire",
+   "line": "Aquisição com bytes brutos, sha256 e origem.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "tool-census",
+   "parent": "int-tools",
+   "type": "tool",
+   "name": "rebuild_census",
+   "line": "Reconstrói 2019/2024 a partir dos CSV (roda no Mac).",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "tool-geo",
+   "parent": "int-tools",
+   "type": "tool",
+   "name": "Indicadores geográficos",
+   "line": "Distâncias e densidades para regras.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 5
+  },
+  {
+   "id": "auto-ingest",
+   "parent": "int-auto",
+   "type": "tool",
+   "name": "Ingestão com guarda",
+   "line": "Só fontes permitidas, com registro.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "auto-refresh",
+   "parent": "int-auto",
+   "type": "tool",
+   "name": "Atualização programada de fontes",
+   "line": "Censo, terraços, normas por data.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "auto-films",
+   "parent": "int-auto",
+   "type": "tool",
+   "name": "Vídeos gerados dos dados",
+   "line": "Cenas e render a partir do censo.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "auto-content",
+   "parent": "int-auto",
+   "type": "tool",
+   "name": "Pauta automática",
+   "line": "Novas aberturas e mudanças de atividade viram sugestão de pauta.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "futuro",
+   "priority": 0,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "qa-validators",
+   "parent": "int-qa",
+   "type": "tool",
+   "name": "Validador V1–V17",
+   "line": "Esquema, fixtures fora de relatórios reais, afirmação normativa só com regra revisada.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "prototipo",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [
+    {
+     "cls": "A",
+     "text": "run_tests 61/2/5 sem falhas; test_audit_0_3 18/18 (13/12).",
+     "src": "piloto-03"
+    }
+   ],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "qa-v18",
+   "parent": "int-qa",
+   "type": "tool",
+   "name": "Validadores V18–V22",
+   "line": "Suporte semântico, tempo, unidade, direitos; fechar conflito exige nova evidência.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "qa-adversarial",
+   "parent": "int-qa",
+   "type": "tool",
+   "name": "Testes adversariais e holdout selado",
+   "line": "Citações verdadeiras mas irrelevantes, casos inéditos fora dos prompts.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "rev-humana",
+   "parent": "int-review",
+   "type": "human",
+   "name": "Portões de revisão",
+   "line": "Conclusões críticas só com aprovação humana registrada.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "desenhado",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 0
+  },
+  {
+   "id": "rev-fran",
+   "parent": "int-review",
+   "type": "human",
+   "name": "Fran: hospitality e F&B",
+   "line": "Experiência de setor; não assina método financeiro.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "construido",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "Fran",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 1
+  },
+  {
+   "id": "rev-tecnico",
+   "parent": "int-review",
+   "type": "human",
+   "name": "Técnico de licenças",
+   "line": "Revisa regras e visita locais. Em recrutamento.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 2
+  },
+  {
+   "id": "rev-financeiro",
+   "parent": "int-review",
+   "type": "human",
+   "name": "Especialista financeiro",
+   "line": "Revisa método e premissas. A nomear.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "proximo",
+   "priority": 1,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 3
+  },
+  {
+   "id": "rev-juridico",
+   "parent": "int-review",
+   "type": "human",
+   "name": "Jurista (AICAT e contratos)",
+   "line": "Parecer de escopo pendente.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "possibilidade",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 3,
+   "evidence": [],
+   "revenue": "",
+   "owner": "A definir",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 4
+  },
+  {
+   "id": "rev-elo",
+   "parent": "int-review",
+   "type": "human",
+   "name": "Elô: dados e UX",
+   "line": "Qualidade de dados, apresentação de incerteza.",
+   "purpose": "",
+   "audience": [],
+   "opportunities": [],
+   "offers": [],
+   "dependencies": [],
+   "reality": "construido",
+   "maturity": "hipotese",
+   "horizon": "agora",
+   "priority": 2,
+   "evidence": [],
+   "revenue": "",
+   "owner": "Elô",
+   "responsibilities": [],
+   "next": [],
+   "notes": "",
+   "legacy": [],
+   "icon": "",
+   "color": "",
+   "order": 5
+  }
+ ],
+ "links": [
+  {
+   "id": "l-001",
+   "from": "ed-interviews",
+   "to": "plat-discovery",
+   "kind": "alimenta",
+   "label": "Quem vê a história pesquisa o próprio endereço",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-002",
+   "from": "ed-neighborhood",
+   "to": "plat-location",
+   "kind": "alimenta",
+   "label": "Histórias de bairro levam ao passaporte do bairro",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-003",
+   "from": "ed-opportunities",
+   "to": "plat-discovery",
+   "kind": "alimenta",
+   "label": "Local selecionado → análise grátis do endereço",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-004",
+   "from": "ed-education",
+   "to": "plat-reports",
+   "kind": "alimenta",
+   "label": "Explica o que o relatório responde",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-005",
+   "from": "ed-hospitality",
+   "to": "cons-experience",
+   "kind": "alimenta",
+   "label": "Interesse por serviço vira diagnóstico",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-006",
+   "from": "ed-openings",
+   "to": "net-specialists",
+   "kind": "alimenta",
+   "label": "Quem fez a obra e a marca aparece com crédito",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-007",
+   "from": "plat-discovery",
+   "to": "plat-reports",
+   "kind": "converte",
+   "label": "Grátis → relatório pago",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-008",
+   "from": "plat-discovery",
+   "to": "plat-workspace",
+   "kind": "converte",
+   "label": "Guardar o local cria o projeto",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-009",
+   "from": "plat-reports",
+   "to": "cons-validate",
+   "kind": "encaminha",
+   "label": "«Verificar antes de firmar» → acompanhamento humano",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-010",
+   "from": "plat-reports",
+   "to": "net-specialists",
+   "kind": "encaminha",
+   "label": "Expert Review com técnico parceiro",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-011",
+   "from": "plat-analysis",
+   "to": "cons-acquire",
+   "kind": "encaminha",
+   "label": "Traspaso com dúvidas → due diligence",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-012",
+   "from": "plat-workspace",
+   "to": "cons-360",
+   "kind": "encaminha",
+   "label": "Projeto grande → coordenação",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-013",
+   "from": "cons-find",
+   "to": "plat-workspace",
+   "kind": "depende",
+   "label": "Shortlist vive no workspace",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-014",
+   "from": "cons-validate",
+   "to": "plat-reports",
+   "kind": "depende",
+   "label": "Consultor usa o relatório como base",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-015",
+   "from": "cons-validate",
+   "to": "net-specialists",
+   "kind": "executa",
+   "label": "Visita e parecer técnico",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-016",
+   "from": "cons-acquire",
+   "to": "net-specialists",
+   "kind": "executa",
+   "label": "Advogado e gestoría",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-017",
+   "from": "cons-build",
+   "to": "net-specialists",
+   "kind": "executa",
+   "label": "Obra e fornecedores",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-018",
+   "from": "cons-brand",
+   "to": "net-specialists",
+   "kind": "executa",
+   "label": "Criativos",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-019",
+   "from": "cons-operate",
+   "to": "net-specialists",
+   "kind": "executa",
+   "label": "Talento e formação",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-020",
+   "from": "cons-modes",
+   "to": "cons-validate",
+   "kind": "depende",
+   "label": "Presencial e 1:1 são o diferencial do Validate",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-021",
+   "from": "cons-grow",
+   "to": "ed-interviews",
+   "kind": "gera",
+   "label": "Cliente que abriu pode virar história (com consentimento)",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-022",
+   "from": "cons-validate",
+   "to": "int-kb",
+   "kind": "gera",
+   "label": "Casos e regras revisadas voltam à base",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-023",
+   "from": "net-specialists",
+   "to": "int-methods",
+   "kind": "gera",
+   "label": "Especialistas escrevem playbooks com escopo e validade",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-024",
+   "from": "ed-interviews",
+   "to": "int-kb",
+   "kind": "gera",
+   "label": "Entrevistas alimentam o mapa de dores",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-025",
+   "from": "int-kb",
+   "to": "ed-education",
+   "kind": "alimenta",
+   "label": "O que a base sabe vira conteúdo educativo",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-026",
+   "from": "cons-expand",
+   "to": "plat-pro",
+   "kind": "converte",
+   "label": "Redes viram clientes Pro Expansion",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-027",
+   "from": "plat-pro",
+   "to": "net-specialists",
+   "kind": "alimenta",
+   "label": "Profissionais usuários viram parceiros",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-028",
+   "from": "ed-channels",
+   "to": "ed-interviews",
+   "kind": "depende",
+   "label": "",
+   "state": "hipotese"
+  },
+  {
+   "id": "l-029",
+   "from": "ag-orch",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-030",
+   "from": "ag-orch",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-031",
+   "from": "ag-property",
+   "to": "plat-discovery",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-032",
+   "from": "ag-property",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-033",
+   "from": "ag-property",
+   "to": "plat-location",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-034",
+   "from": "ag-property",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-035",
+   "from": "ag-property",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-036",
+   "from": "ag-market",
+   "to": "plat-discovery",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-037",
+   "from": "ag-market",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-038",
+   "from": "ag-market",
+   "to": "plat-location",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-039",
+   "from": "ag-market",
+   "to": "cons-find",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-040",
+   "from": "ag-market",
+   "to": "cons-expand",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-041",
+   "from": "ag-market",
+   "to": "ed-neighborhood",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-042",
+   "from": "ag-financial",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-043",
+   "from": "ag-financial",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-044",
+   "from": "ag-financial",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-045",
+   "from": "ag-financial",
+   "to": "cons-build",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-046",
+   "from": "ag-regulatory",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-047",
+   "from": "ag-regulatory",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-048",
+   "from": "ag-regulatory",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-049",
+   "from": "ag-regulatory",
+   "to": "cons-build",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-050",
+   "from": "ag-regulatory",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-051",
+   "from": "ag-qa",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-052",
+   "from": "ag-qa",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-053",
+   "from": "ag-qa",
+   "to": "ed-opportunities",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-054",
+   "from": "ag-editorial",
+   "to": "ed-interviews",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-055",
+   "from": "ag-editorial",
+   "to": "ed-openings",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-056",
+   "from": "ag-editorial",
+   "to": "ed-neighborhood",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-057",
+   "from": "ag-editorial",
+   "to": "ed-education",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-058",
+   "from": "ag-consult",
+   "to": "cons-find",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-059",
+   "from": "ag-consult",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-060",
+   "from": "ag-consult",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-061",
+   "from": "ag-consult",
+   "to": "cons-operate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-062",
+   "from": "ag-consult",
+   "to": "cons-360",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-063",
+   "from": "ag-match",
+   "to": "net-specialists",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-064",
+   "from": "ag-match",
+   "to": "cons-360",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-065",
+   "from": "ag-live",
+   "to": "plat-discovery",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-066",
+   "from": "kb-census",
+   "to": "plat-discovery",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-067",
+   "from": "kb-census",
+   "to": "plat-location",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-068",
+   "from": "kb-census",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-069",
+   "from": "kb-census",
+   "to": "ed-neighborhood",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-070",
+   "from": "kb-census",
+   "to": "ed-openings",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-071",
+   "from": "kb-census",
+   "to": "cons-find",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-072",
+   "from": "data-catastro",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-073",
+   "from": "data-catastro",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-074",
+   "from": "data-terraces",
+   "to": "plat-location",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-075",
+   "from": "data-terraces",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-076",
+   "from": "data-geo",
+   "to": "plat-discovery",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-077",
+   "from": "data-geo",
+   "to": "plat-location",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-078",
+   "from": "data-ledger",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-079",
+   "from": "data-ledger",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-080",
+   "from": "data-ledger",
+   "to": "ed-opportunities",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-081",
+   "from": "data-sources",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-082",
+   "from": "data-sources",
+   "to": "ed-education",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-083",
+   "from": "kb-rules",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-084",
+   "from": "kb-rules",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-085",
+   "from": "kb-rules",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-086",
+   "from": "kb-rules",
+   "to": "cons-build",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-087",
+   "from": "kb-rules",
+   "to": "ed-education",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-088",
+   "from": "kb-pains",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-089",
+   "from": "kb-pains",
+   "to": "cons-find",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-090",
+   "from": "kb-pains",
+   "to": "ed-education",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-091",
+   "from": "kb-pains",
+   "to": "ed-interviews",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-092",
+   "from": "kb-cases",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-093",
+   "from": "kb-cases",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-094",
+   "from": "kb-cases",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-095",
+   "from": "kb-dv",
+   "to": "platform",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-096",
+   "from": "kb-dv",
+   "to": "consulting",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-097",
+   "from": "kb-dv",
+   "to": "editorial",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-098",
+   "from": "kb-editorial",
+   "to": "ed-interviews",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-099",
+   "from": "kb-editorial",
+   "to": "ed-neighborhood",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-100",
+   "from": "kb-editorial",
+   "to": "cons-experience",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-101",
+   "from": "kb-network",
+   "to": "net-specialists",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-102",
+   "from": "kb-network",
+   "to": "cons-360",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-103",
+   "from": "kb-network",
+   "to": "cons-build",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-104",
+   "from": "m-reportfirst",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-105",
+   "from": "m-reportfirst",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-106",
+   "from": "m-pb-fran",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-107",
+   "from": "m-pb-fran",
+   "to": "cons-operate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-108",
+   "from": "m-pb-fran",
+   "to": "cons-experience",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-109",
+   "from": "m-pb-fran",
+   "to": "ed-hospitality",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-110",
+   "from": "m-pb-fin",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-111",
+   "from": "m-pb-fin",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-112",
+   "from": "m-pb-tech",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-113",
+   "from": "m-pb-tech",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-114",
+   "from": "m-pb-tech",
+   "to": "cons-build",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-115",
+   "from": "m-pb-ux",
+   "to": "plat-discovery",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-116",
+   "from": "m-pb-ux",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-117",
+   "from": "m-pb-ux",
+   "to": "plat-workspace",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-118",
+   "from": "m-consult",
+   "to": "cons-find",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-119",
+   "from": "m-consult",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-120",
+   "from": "m-consult",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-121",
+   "from": "m-consult",
+   "to": "cons-build",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-122",
+   "from": "m-consult",
+   "to": "cons-brand",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-123",
+   "from": "m-consult",
+   "to": "cons-operate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-124",
+   "from": "m-consult",
+   "to": "cons-360",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-125",
+   "from": "m-editorial",
+   "to": "ed-interviews",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-126",
+   "from": "m-editorial",
+   "to": "ed-opportunities",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-127",
+   "from": "m-editorial",
+   "to": "ed-channels",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-128",
+   "from": "m-editorial",
+   "to": "ed-ethics",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-129",
+   "from": "tool-pipeline",
+   "to": "plat-discovery",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-130",
+   "from": "tool-pipeline",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-131",
+   "from": "tool-pipeline",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-132",
+   "from": "tool-rules",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-133",
+   "from": "tool-rules",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-134",
+   "from": "tool-finance",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-135",
+   "from": "tool-finance",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-136",
+   "from": "tool-catastro",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-137",
+   "from": "tool-census",
+   "to": "plat-location",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-138",
+   "from": "tool-census",
+   "to": "ed-neighborhood",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-139",
+   "from": "tool-geo",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-140",
+   "from": "tool-geo",
+   "to": "plat-location",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-141",
+   "from": "auto-ingest",
+   "to": "plat-location",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-142",
+   "from": "auto-refresh",
+   "to": "plat-location",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-143",
+   "from": "auto-refresh",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-144",
+   "from": "auto-films",
+   "to": "ed-channels",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-145",
+   "from": "auto-content",
+   "to": "ed-openings",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-146",
+   "from": "qa-validators",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-147",
+   "from": "qa-v18",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-148",
+   "from": "qa-adversarial",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-149",
+   "from": "rev-humana",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-150",
+   "from": "rev-humana",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-151",
+   "from": "rev-humana",
+   "to": "ed-opportunities",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-152",
+   "from": "rev-fran",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-153",
+   "from": "rev-fran",
+   "to": "cons-operate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-154",
+   "from": "rev-fran",
+   "to": "cons-experience",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-155",
+   "from": "rev-fran",
+   "to": "ed-interviews",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-156",
+   "from": "rev-fran",
+   "to": "ed-hospitality",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-157",
+   "from": "rev-tecnico",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-158",
+   "from": "rev-tecnico",
+   "to": "cons-validate",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-159",
+   "from": "rev-tecnico",
+   "to": "cons-build",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-160",
+   "from": "rev-financeiro",
+   "to": "plat-analysis",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-161",
+   "from": "rev-financeiro",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-162",
+   "from": "rev-juridico",
+   "to": "cons-acquire",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-163",
+   "from": "rev-juridico",
+   "to": "cons-find",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-164",
+   "from": "rev-juridico",
+   "to": "ed-opportunities",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-165",
+   "from": "rev-elo",
+   "to": "plat-discovery",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-166",
+   "from": "rev-elo",
+   "to": "plat-reports",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  },
+  {
+   "id": "l-167",
+   "from": "rev-elo",
+   "to": "plat-workspace",
+   "kind": "suporta",
+   "label": "",
+   "state": "desenhado"
+  }
+ ],
+ "journey": {
+  "stages": [
+   {
+    "id": "s-discover",
+    "name": "Descobrir",
+    "q": "Existe um lugar e uma ideia que fazem sentido para mim?"
+   },
+   {
+    "id": "s-free",
+    "name": "Entender grátis",
+    "q": "O que já se sabe deste endereço ou bairro?"
+   },
+   {
+    "id": "s-deep",
+    "name": "Aprofundar",
+    "q": "O que pode impedir, quanto custa e quanto demora?"
+   },
+   {
+    "id": "s-decide",
+    "name": "Decidir com apoio",
+    "q": "Assino, negocio ou descarto?"
+   },
+   {
+    "id": "s-open",
+    "name": "Abrir",
+    "q": "Como adapto, contrato e preparo o primeiro dia?"
+   },
+   {
+    "id": "s-grow",
+    "name": "Operar e crescer",
+    "q": "Como sirvo bem e melhoro?"
+   },
+   {
+    "id": "s-story",
+    "name": "Contar e devolver",
+    "q": "O que aprendemos volta para a comunidade e para a base?"
+   }
+  ],
+  "paths": [
+   {
+    "id": "p-content",
+    "name": "Entra pelo Editorial",
+    "who": "Viu uma entrevista ou a história de um bairro",
+    "steps": {
+     "s-discover": [
+      "ed-interviews",
+      "ed-neighborhood"
+     ],
+     "s-free": [
+      "plat-discovery"
+     ],
+     "s-deep": [
+      "plat-reports"
+     ],
+     "s-decide": [
+      "cons-validate"
+     ],
+     "s-open": [
+      "cons-build",
+      "cons-operate"
+     ],
+     "s-grow": [
+      "cons-grow"
+     ],
+     "s-story": [
+      "ed-interviews",
+      "int-kb"
+     ]
+    }
+   },
+   {
+    "id": "p-address",
+    "name": "Entra pela Plataforma",
+    "who": "Tem um endereço ou link de anúncio",
+    "steps": {
+     "s-free": [
+      "plat-discovery"
+     ],
+     "s-deep": [
+      "plat-reports",
+      "plat-analysis"
+     ],
+     "s-decide": [
+      "net-specialists",
+      "cons-validate"
+     ],
+     "s-open": [
+      "plat-workspace"
+     ],
+     "s-story": [
+      "ed-openings"
+     ]
+    }
+   },
+   {
+    "id": "p-traspaso",
+    "name": "Entra com um traspaso",
+    "who": "Encontrou um negócio à venda",
+    "steps": {
+     "s-free": [
+      "plat-discovery"
+     ],
+     "s-deep": [
+      "plat-analysis"
+     ],
+     "s-decide": [
+      "cons-acquire",
+      "net-specialists"
+     ],
+     "s-open": [
+      "cons-build"
+     ],
+     "s-grow": [
+      "cons-experience"
+     ]
+    }
+   },
+   {
+    "id": "p-consult",
+    "name": "Entra pela Consultoria",
+    "who": "Indicação ou contato direto, quer alguém ao lado",
+    "steps": {
+     "s-discover": [
+      "cons-find",
+      "cons-modes"
+     ],
+     "s-deep": [
+      "plat-reports"
+     ],
+     "s-decide": [
+      "cons-validate"
+     ],
+     "s-open": [
+      "cons-360",
+      "cons-brand"
+     ],
+     "s-grow": [
+      "cons-operate",
+      "cons-experience"
+     ],
+     "s-story": [
+      "int-kb"
+     ]
+    }
+   },
+   {
+    "id": "p-existing",
+    "name": "Negócio já aberto",
+    "who": "Quer servir melhor, treinar equipe ou crescer",
+    "steps": {
+     "s-discover": [
+      "ed-hospitality"
+     ],
+     "s-grow": [
+      "cons-experience",
+      "cons-operate",
+      "cons-grow"
+     ],
+     "s-story": [
+      "ed-interviews"
+     ]
+    }
+   },
+   {
+    "id": "p-pro",
+    "name": "Profissional ou rede",
+    "who": "Técnico, agência ou franquia",
+    "steps": {
+     "s-discover": [
+      "plat-pro"
+     ],
+     "s-deep": [
+      "plat-analysis"
+     ],
+     "s-decide": [
+      "cons-expand"
+     ],
+     "s-story": [
+      "net-specialists"
+     ]
+    }
+   }
+  ]
+ },
+ "streams": [
+  {
+   "id": "rs-free",
+   "pillar": "platform",
+   "name": "Clau Explore",
+   "model": "Gratuito",
+   "payer": "Ninguém",
+   "price": "€0",
+   "role": "Aquisição",
+   "node": "plat-discovery",
+   "state": "prototipo"
+  },
+  {
+   "id": "rs-report",
+   "pillar": "platform",
+   "name": "Relatórios avulsos",
+   "model": "Por relatório",
+   "payer": "Empreendedor",
+   "price": "€49–€299 (conflito)",
+   "role": "Receita principal a testar",
+   "node": "plat-reports",
+   "state": "desenhado"
+  },
+  {
+   "id": "rs-access",
+   "pillar": "platform",
+   "name": "Plus ou Project Pass",
+   "model": "Assinatura / passe",
+   "payer": "Empreendedor com projeto",
+   "price": "€29/mês ou €79/90 dias",
+   "role": "Retenção",
+   "node": "plat-workspace",
+   "state": "desenhado"
+  },
+  {
+   "id": "rs-pro",
+   "pillar": "platform",
+   "name": "Clau Pro",
+   "model": "Assinatura B2B",
+   "payer": "Técnicos, agências, redes",
+   "price": "€79–€299/mês",
+   "role": "Receita recorrente futura",
+   "node": "plat-pro",
+   "state": "possibilidade"
+  },
+  {
+   "id": "rs-packs",
+   "pillar": "consulting",
+   "name": "Packs modulares",
+   "model": "Projeto",
+   "payer": "Empreendedor",
+   "price": "€490–€2.990 por módulo",
+   "role": "Receita principal a testar",
+   "node": "consulting",
+   "state": "desenhado"
+  },
+  {
+   "id": "rs-360",
+   "pillar": "consulting",
+   "name": "Clau 360",
+   "model": "Projeto coordenado",
+   "payer": "Empreendedor / investidor",
+   "price": "desde €4.900",
+   "role": "Ticket alto",
+   "node": "cons-360",
+   "state": "desenhado"
+  },
+  {
+   "id": "rs-growth",
+   "pillar": "consulting",
+   "name": "Growth e Experience",
+   "model": "Mensal / sprint",
+   "payer": "Negócio aberto",
+   "price": "€390–€790/mês",
+   "role": "Recorrência",
+   "node": "cons-grow",
+   "state": "desenhado"
+  },
+  {
+   "id": "rs-review",
+   "pillar": "consulting",
+   "name": "Expert Review",
+   "model": "Sob orçamento",
+   "payer": "Empreendedor",
+   "price": "Ref. €400 (MIB)",
+   "role": "Margem sobre rede",
+   "node": "net-specialists",
+   "state": "possibilidade"
+  },
+  {
+   "id": "rs-ed-indirect",
+   "pillar": "editorial",
+   "name": "Audiência e confiança",
+   "model": "Indireto",
+   "payer": "—",
+   "price": "—",
+   "role": "Aquisição e marca",
+   "node": "editorial",
+   "state": "desenhado"
+  },
+  {
+   "id": "rs-ed-sponsor",
+   "pillar": "editorial",
+   "name": "Patrocínio rotulado",
+   "model": "Patrocínio",
+   "payer": "Marcas do setor",
+   "price": "A definir",
+   "role": "Receita direta futura",
+   "node": "ed-ethics",
+   "state": "possibilidade"
+  },
+  {
+   "id": "rs-ed-events",
+   "pillar": "editorial",
+   "name": "Eventos",
+   "model": "Ingresso / patrocínio",
+   "payer": "Comunidade, marcas",
+   "price": "A definir",
+   "role": "Comunidade",
+   "node": "ed-channels",
+   "state": "possibilidade"
+  },
+  {
+   "id": "rs-data",
+   "pillar": "intelligence",
+   "name": "Licenciamento de dados",
+   "model": "Licença / API",
+   "payer": "B2B",
+   "price": "Sob orçamento",
+   "role": "Futuro, depende de direitos",
+   "node": "plat-pro-api",
+   "state": "possibilidade"
+  }
+ ],
+ "roles": [
+  {
+   "pillar": "editorial",
+   "acquire": "Forte: chega antes da necessidade",
+   "convert": "Fraco a medir",
+   "revenue": "Baixa no início",
+   "cost": "Tempo de produção (~8 h/semana)",
+   "moat": "Arquivo e relações na cidade"
+  },
+  {
+   "pillar": "platform",
+   "acquire": "Médio: busca e indicação",
+   "convert": "Grátis → relatório (sem taxa medida)",
+   "revenue": "Relatórios, depois recorrência",
+   "cost": "Dados, revisão e manutenção",
+   "moat": "Evidências e regras revisadas acumuladas"
+  },
+  {
+   "pillar": "consulting",
+   "acquire": "Indicação e rede",
+   "convert": "Alta intenção",
+   "revenue": "Maior ticket por cliente",
+   "cost": "Horas humanas e parceiros",
+   "moat": "Confiança, presença e rede curada"
+  },
+  {
+   "pillar": "intelligence",
+   "acquire": "—",
+   "convert": "Aumenta qualidade de tudo",
+   "revenue": "Indireta",
+   "cost": "Centro de custo (API, dados, revisão)",
+   "moat": "Ledger, casos e playbooks próprios"
+  }
+ ],
+ "experiments": [
+  {
+   "id": "x-interviews",
+   "name": "24 entrevistas de pesquisa primária",
+   "hypothesis": "Risco pré-assinatura é prioritário.",
+   "test": "Amostra intencional: 6 com local em negociação, 4 traspaso, 3 sem local, 4 abriram recentemente, 3 desistiram/fecharam, 4 profissionais. Não apresentar a Clau na primeira metade.",
+   "criterion": "≥6 de 10 candidatos relatam risco concreto recente e ação para resolvê-lo.",
+   "status": "proposto",
+   "nodes": [
+    "plat-reports",
+    "cons-validate",
+    "kb-pains"
+   ],
+   "src": "dr §19–21",
+   "result": ""
+  },
+  {
+   "id": "x-report-useful",
+   "name": "10 análises acompanhadas",
+   "hypothesis": "O relatório é útil.",
+   "test": "Análise de caso real com fontes e limitações, sem oferecer aprovação regulatória.",
+   "criterion": "≥8 de 10 identificam corretamente próximos passos e lacunas.",
+   "status": "proposto",
+   "nodes": [
+    "plat-reports"
+   ],
+   "src": "dr §21",
+   "result": ""
+  },
+  {
+   "id": "x-payment",
+   "name": "Oferta paga com escopo claro",
+   "hypothesis": "Há pagamento real.",
+   "test": "Oferecer relatório a 15 leads qualificados; comparar preços experimentais.",
+   "criterion": "≥3 compras entre 15 ofertas qualificadas (amostra inicial).",
+   "status": "proposto",
+   "nodes": [
+    "plat-reports",
+    "consulting"
+   ],
+   "src": "dr §21",
+   "result": ""
+  },
+  {
+   "id": "x-experts",
+   "name": "Canal de especialistas",
+   "hypothesis": "O canal de técnicos funciona.",
+   "test": "3–5 parceiros revisam exemplos e orçamento.",
+   "criterion": "Escopo, responsabilidade, prazo e custo acordados.",
+   "status": "proposto",
+   "nodes": [
+    "net-specialists"
+   ],
+   "src": "dr §21",
+   "result": ""
+  },
+  {
+   "id": "x-map",
+   "name": "Mapa agrega valor?",
+   "hypothesis": "O mapa melhora a decisão.",
+   "test": "Tarefa de comparação com e sem mapa.",
+   "criterion": "Evidência observável de decisão melhor ou mais rápida.",
+   "status": "proposto",
+   "nodes": [
+    "plat-discovery",
+    "plat-location"
+   ],
+   "src": "dr §21",
+   "result": ""
+  },
+  {
+   "id": "x-legal",
+   "name": "Parecer jurídico de escopo (AICAT)",
+   "hypothesis": "Find, Acquire e due diligence podem ser oferecidos sem registro AICAT.",
+   "test": "Parecer específico para locais comerciais, traspasos, sourcing, due diligence e coordenação.",
+   "criterion": "Escopo permitido por escrito.",
+   "status": "pendente",
+   "nodes": [
+    "cons-acquire",
+    "cons-find",
+    "ed-opportunities"
+   ],
+   "src": "dv-xiv §7",
+   "result": ""
+  },
+  {
+   "id": "x-experience",
+   "name": "Diagnóstico + sprint de Experience",
+   "hypothesis": "Há demanda por excelência de serviço.",
+   "test": "Entrevistas com proprietários, gestores e equipes; depois diagnóstico e sprint com 2–3 negócios.",
+   "criterion": "Compras reais, custo de entrega conhecido, satisfação de equipe e cliente.",
+   "status": "pesquisa pendente",
+   "nodes": [
+    "cons-experience"
+   ],
+   "src": "dv-321",
+   "result": ""
+  },
+  {
+   "id": "x-content",
+   "name": "Piloto de conteúdo",
+   "hypothesis": "Conteúdo de cidade gera pedidos de análise.",
+   "test": "Uma série durante 4 semanas.",
+   "criterion": "Pedidos de análise qualificados (meta a definir após baseline).",
+   "status": "proposto",
+   "nodes": [
+    "editorial",
+    "ed-interviews"
+   ],
+   "src": "dv-322",
+   "result": ""
+  },
+  {
+   "id": "x-network",
+   "name": "Rede de agentes vs pipeline (A0/C/B)",
+   "hypothesis": "Agentes especializados acham mais fatos úteis sem erros críticos.",
+   "test": "A0 pipeline 0.3, C agente único, B rede; mesmos dados e orçamento; holdout selado; revisão cega.",
+   "criterion": "0 erros críticos, sem regressão de cobertura, custo e tempo dentro do teto.",
+   "status": "proposto",
+   "nodes": [
+    "int-agents",
+    "tool-pipeline",
+    "qa-adversarial"
+   ],
+   "src": "en-02",
+   "result": ""
+  },
+  {
+   "id": "x-free-paid",
+   "name": "Grátis → pago",
+   "hypothesis": "Parte de quem usa a análise grátis pede o relatório.",
+   "test": "Análise grátis com CTA de relatório concierge para leads reais.",
+   "criterion": "Taxa de pedido medida (meta após baseline).",
+   "status": "proposto",
+   "nodes": [
+    "plat-discovery",
+    "plat-reports"
+   ],
+   "src": "",
+   "result": ""
+  },
+  {
+   "id": "x-editorial-voice",
+   "name": "Editorial com valor próprio",
+   "hypothesis": "As pessoas seguem e partilham o conteúdo mesmo sem querer abrir já.",
+   "test": "8 semanas, 1–2 séries; medir guardados, partilhas, respostas e pedidos de análise separados.",
+   "criterion": "Audiência que volta + ≥1 pedido qualificado por semana (a calibrar).",
+   "status": "proposto",
+   "nodes": [
+    "editorial",
+    "ed-interviews",
+    "ed-ethics"
+   ],
+   "src": "dv-322",
+   "result": ""
+  },
+  {
+   "id": "x-onsite",
+   "name": "Valor do presencial",
+   "hypothesis": "Visita com o cliente muda a decisão mais do que o relatório sozinho.",
+   "test": "3 casos Validate com e sem visita; entrevista depois.",
+   "criterion": "Cliente cita algo que só a visita revelou.",
+   "status": "proposto",
+   "nodes": [
+    "cons-modes",
+    "cons-validate"
+   ],
+   "src": "",
+   "result": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "dv",
+   "title": "Clau — Documento Vivo (3.8 / 3.22)",
+   "date": "10/12/2026"
+  },
+  {
+   "id": "dv-xiii",
+   "title": "DV XIII — Planos, packs e monetização v0.1",
+   "date": "08/12/2026"
+  },
+  {
+   "id": "dv-xiv",
+   "title": "DV XIV — Consultoria modular v0.2",
+   "date": "08/12/2026"
+  },
+  {
+   "id": "dv-321",
+   "title": "DV v3.21 — Experience (proposta incubada)",
+   "date": "10/12/2026"
+  },
+  {
+   "id": "dv-322",
+   "title": "Como a Clau funciona e frentes de engajamento (doc)",
+   "date": "10/12/2026"
+  },
+  {
+   "id": "dr",
+   "title": "Clau Deep Research Barcelona (26 p., 35 fontes)",
+   "date": "10/12/2026"
+  },
+  {
+   "id": "proto",
+   "title": "Protótipos Clau V4.1–V4.7",
+   "date": "08–10/12/2026"
+  },
+  {
+   "id": "rf",
+   "title": "Report First: o relatório padrão-ouro",
+   "date": "10/12/2026"
+  },
+  {
+   "id": "piloto-03",
+   "title": "Piloto assistido 0.3 (RELATORIO-0.3.md)",
+   "date": "13/12/2026"
+  },
+  {
+   "id": "en-01",
+   "title": "Expert Network: arquitetura multiagente 0.1",
+   "date": "13/12/2026"
+  },
+  {
+   "id": "en-02",
+   "title": "Parecer da Expert Network 0.1 e prompt 0.2",
+   "date": "13/12/2026"
+  },
+  {
+   "id": "branding",
+   "title": "Bento board de marca (Claude Design)",
+   "date": "10/12/2026"
+  },
+  {
+   "id": "anuncios",
+   "title": "Pesquisa: anúncios de traspaso de outras plataformas",
+   "date": "10/12/2026"
+  }
+ ],
+ "legacy": {
+  "source": "Opportunity Map v1.0 (10/12/2026)",
+  "url": "https://claude.ai/artifact/MmcvVRzPYz7PmiPjLyK8JF",
+  "opportunities": [
+   {
+    "id": "opp-val-triage",
+    "name": "Triagem pré-compromisso",
+    "area": "validate",
+    "horizon": "agora",
+    "maturity": "documental",
+    "implStatus": "prototipo",
+    "problem": "Quando encontro um local, quero saber o que pode impedir minha abertura, para não perder capital."
+   },
+   {
+    "id": "opp-val-checklist",
+    "name": "Checklist regulatório e técnico",
+    "area": "validate",
+    "horizon": "agora",
+    "maturity": "documental",
+    "implStatus": "prototipo",
+    "problem": "Quando não conheço as regras, quero uma orientação confiável, para avançar sem me sentir perdido."
+   },
+   {
+    "id": "opp-val-evidence",
+    "name": "Evidências e lacunas (Evidence Trail)",
+    "area": "validate",
+    "horizon": "agora",
+    "maturity": "documental",
+    "implStatus": "prototipo",
+    "problem": "Quando recebo uma análise, quero saber de onde vem cada afirmação e o que ainda não se sabe."
+   },
+   {
+    "id": "opp-val-scenarios",
+    "name": "Cenários de custo, espera e equilíbrio",
+    "area": "validate",
+    "horizon": "agora",
+    "maturity": "documental",
+    "implStatus": "prototipo",
+    "problem": "Quando invisto minhas economias, quero cenários realistas, para preservar minha segurança financeira."
+   },
+   {
+    "id": "opp-val-report",
+    "name": "Location Report assistido (concierge)",
+    "area": "validate",
+    "horizon": "agora",
+    "maturity": "documental",
+    "implStatus": "documento",
+    "problem": "Quando tenho um local concreto e capital em risco, quero uma investigação feita por alguém, para decidir com segurança."
+   },
+   {
+    "id": "opp-val-expert",
+    "name": "Expert Review com técnico parceiro",
+    "area": "validate",
+    "horizon": "agora",
+    "maturity": "documental",
+    "implStatus": "nao-iniciado",
+    "problem": "Quando a dúvida é técnica, quero um profissional habilitado, sem ter de escolher às cegas."
+   },
+   {
+    "id": "opp-val-history",
+    "name": "Histórico comercial do local",
+    "area": "validate",
+    "horizon": "proximo",
+    "maturity": "documental",
+    "implStatus": "prototipo",
+    "problem": "Quando avalio um local, quero saber o que já funcionou ali e quanto tempo ficou vazio."
+   },
+   {
+    "id": "opp-find-import",
+    "name": "Entrada por endereço ou link de anúncio",
+    "area": "find",
+    "horizon": "agora",
+    "maturity": "documental",
+    "implStatus": "prototipo",
+    "problem": "Quando vejo um anúncio, quero analisá-lo sem reescrever tudo."
+   },
+   {
+    "id": "opp-find-compare",
+    "name": "Comparação leve de locais",
+    "area": "find",
+    "horizon": "agora",
+    "maturity": "hipotese",
+    "implStatus": "prototipo",
+    "problem": "Quando comparo imóveis, quero critérios consistentes, para tomar uma decisão defensável."
+   },
+   {
+    "id": "opp-find-finder",
+    "name": "Finder: busca por bairro, endereço e conceito",
+    "area": "find",
+    "horizon": "proximo",
+    "maturity": "documental",
+    "implStatus": "prototipo",
+    "problem": "Quando ainda não tenho local, quero saber onde procurar, para não visitar às cegas."
+   },
+   {
+    "id": "opp-find-consulting",
+    "name": "Consultoria Find (critérios e shortlist)",
+    "area": "find",
+    "horizon": "proximo",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando não sei por onde começar, quero alguém que me ajude a definir critérios e filtrar locais."
+   },
+   {
+    "id": "opp-find-feeds",
+    "name": "Feeds autorizados de oportunidades",
+    "area": "find",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "nao-iniciado",
+    "problem": "Quando procuro local, quero ver candidatos já analisáveis."
+   },
+   {
+    "id": "opp-disc-neighborhood",
+    "name": "Neighborhood Passport",
+    "area": "discover",
+    "horizon": "proximo",
+    "maturity": "documental",
+    "implStatus": "prototipo",
+    "problem": "Quando não sei em que zona abrir, quero entender bairros com dados verificáveis."
+   },
+   {
+    "id": "opp-disc-market",
+    "name": "Market Discovery (¿Dónde abrir?)",
+    "area": "discover",
+    "horizon": "proximo",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando tenho um conceito, quero comparar microzonas antes de procurar imóveis."
+   },
+   {
+    "id": "opp-disc-demand",
+    "name": "Demanda avançada: footfall, isócronas, lacunas",
+    "area": "discover",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "prototipo",
+    "problem": "Quando escolho zona, quero saber quanta gente passa e quem está perto."
+   },
+   {
+    "id": "opp-acq-diligence",
+    "name": "Due diligence assistida de traspaso",
+    "area": "acquire",
+    "horizon": "agora",
+    "maturity": "documental",
+    "implStatus": "documento",
+    "problem": "Quando negocio um traspaso, quero verificar o que recebo, para pagar um valor justificável."
+   },
+   {
+    "id": "opp-acq-contract",
+    "name": "Revisão de contrato e renovação",
+    "area": "acquire",
+    "horizon": "proximo",
+    "maturity": "documental",
+    "implStatus": "nao-iniciado",
+    "problem": "Quando vou assinar, quero entender cessão, condições e saída."
+   },
+   {
+    "id": "opp-build-adapt",
+    "name": "Avaliação de adaptação e orçamento total",
+    "area": "build",
+    "horizon": "proximo",
+    "maturity": "documental",
+    "implStatus": "documento",
+    "problem": "Quando planejo a obra, quero saber o que depende de inspeção, para evitar surpresas."
+   },
+   {
+    "id": "opp-build-coord",
+    "name": "Coordenação de obra e fornecedores",
+    "area": "build",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando a obra começa, quero alguém que coordene propostas, prazos e mudanças de escopo."
+   },
+   {
+    "id": "opp-brand-strategy",
+    "name": "Estratégia e direção de marca",
+    "area": "brand",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando defino o conceito, quero posicionamento claro para o público do entorno."
+   },
+   {
+    "id": "opp-op-playbook",
+    "name": "Preparação operacional e playbook",
+    "area": "operate",
+    "horizon": "proximo",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando vou abrir, quero equipe, fornecedores e rotinas prontos."
+   },
+   {
+    "id": "opp-exp-audit",
+    "name": "Experience Audit",
+    "area": "experience",
+    "horizon": "investigacao",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando meu negócio já opera, quero entender onde a experiência de clientes e equipe falha."
+   },
+   {
+    "id": "opp-exp-sprint",
+    "name": "Team & Service Sprint",
+    "area": "experience",
+    "horizon": "investigacao",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando formo ou renovo a equipe, quero padrões e treino prático construídos com as pessoas."
+   },
+   {
+    "id": "opp-exp-coach",
+    "name": "Workspace de serviço e AI Coach",
+    "area": "experience",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "nao-iniciado",
+    "problem": "Quando treino a equipe, quero materiais e simulações adaptados ao meu negócio."
+   },
+   {
+    "id": "opp-grow-growth",
+    "name": "Growth: acompanhamento pós-abertura",
+    "area": "grow",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando o negócio já abriu, quero alguém que acompanhe indicadores e proponha melhorias."
+   },
+   {
+    "id": "opp-grow-feedback",
+    "name": "Feedback agregado e indicadores",
+    "area": "grow",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "nao-iniciado",
+    "problem": "Quando opero, quero ver satisfação e recorrência sem montar planilhas."
+   },
+   {
+    "id": "opp-expd-franchise",
+    "name": "Matching de franquias por requisitos",
+    "area": "expand",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "prototipo",
+    "problem": "Quando uma rede expande, quer locais que cumpram seus requisitos."
+   },
+   {
+    "id": "opp-expd-territory",
+    "name": "Pro Expansion: território e comparação de áreas",
+    "area": "expand",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "nao-iniciado",
+    "problem": "Quando escolho a próxima unidade, quero comparar áreas com o mesmo método."
+   },
+   {
+    "id": "opp-part-network",
+    "name": "Rede curada de parceiros",
+    "area": "validate",
+    "horizon": "agora",
+    "maturity": "hipotese",
+    "implStatus": "nao-iniciado",
+    "problem": "Quando preciso de um profissional, quero alguém confiável e um escopo claro."
+   },
+   {
+    "id": "opp-int-norms",
+    "name": "Normas versionadas",
+    "area": "validate",
+    "horizon": "proximo",
+    "maturity": "documental",
+    "implStatus": "prototipo",
+    "problem": "Quando a regra muda, quero saber se minha análise ainda vale."
+   },
+   {
+    "id": "opp-int-export",
+    "name": "Exportação AI-readable e API/MCP",
+    "area": "validate",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "prototipo",
+    "problem": "Quando uso um agente de AI, quero dados estruturados e com proveniência."
+   },
+   {
+    "id": "opp-media-content",
+    "name": "Conteúdo → análise gratuita",
+    "area": "discover",
+    "horizon": "investigacao",
+    "maturity": "hipotese",
+    "implStatus": "nao-iniciado",
+    "problem": "Quando penso em abrir, quero histórias reais da cidade que me ajudem a entender o que me espera."
+   },
+   {
+    "id": "opp-ws-project",
+    "name": "Workspace Mi proyecto",
+    "area": "find",
+    "horizon": "proximo",
+    "maturity": "hipotese",
+    "implStatus": "prototipo",
+    "problem": "Quando o projeto avança, quero locais, documentos, decisões e próximos passos num só lugar."
+   },
+   {
+    "id": "opp-b2b-technical",
+    "name": "Pro para engenheiros e arquitetos",
+    "area": "validate",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando preparo um estudo, quero normas e evidências organizadas para cada local."
+   },
+   {
+    "id": "opp-b2b-agency",
+    "name": "Pro para agências imobiliárias",
+    "area": "find",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando a agência apresenta um local, quer um passaporte compartilhável que responda às dúvidas do comprador."
+   },
+   {
+    "id": "opp-360",
+    "name": "Clau 360: coordenação de módulos",
+    "area": "build",
+    "horizon": "futuro",
+    "maturity": "hipotese",
+    "implStatus": "documento",
+    "problem": "Quando o projeto é grande, quero alguém que coordene os módulos que escolhi."
+   }
+  ],
+  "contradictions": [
+   {
+    "id": "c-price",
+    "title": "Preço do relatório",
+    "a": "DV XIII: Location Report €299; MVP falava em €249–399.",
+    "b": "Deep Research §13: testar €49, €99 e €199.",
+    "next": "Testar em ofertas reais; não fixar preço antes.",
+    "src": "dv-xiii · dr §13"
+   },
+   {
+    "id": "c-map",
+    "title": "Mapa como diferencial",
+    "a": "Protótipos V4.3/V4.4 são map-first.",
+    "b": "DR §12: o visor municipal já entrega censo, mapa e exportação; «Mapa ≠ vantagem competitiva».",
+    "next": "Teste com e sem mapa (x-map).",
+    "src": "proto · dr §12"
+   },
+   {
+    "id": "c-consulting",
+    "title": "Cinco frentes de consultoria",
+    "a": "Founders acreditam em Find, Acquire, Build, Operate e Brand (DV XIV).",
+    "b": "DR §18: Acquire e Build altas; Operate sob demanda; Brand posterior; 360 futuro.",
+    "next": "Pilotar Acquire primeiro; Find só com diferenciação frente à OAE.",
+    "src": "dv-xiv · dr §18"
+   },
+   {
+    "id": "c-plans",
+    "title": "Plus ou Project Pass",
+    "a": "Dois modelos de acesso digital propostos.",
+    "b": "Lançar ambos dispersa o teste.",
+    "next": "Escolher um quando houver uso repetido.",
+    "src": "dv-xiii"
+   },
+   {
+    "id": "c-deadline",
+    "title": "Prazo de licença",
+    "a": "Imprensa: 340 dias para licenças de obras ligadas ao comércio [9].",
+    "b": "Portal oficial: prazos processuais distintos, p. ex. 2–3 meses para certas obras [8].",
+    "next": "Não confundir prazo legal, tramitação observada e prazo total de abertura.",
+    "src": "dr §04"
+   },
+   {
+    "id": "c-experience",
+    "title": "Experience como vertical",
+    "a": "Equipe propôs a nova frente (v3.21).",
+    "b": "Nenhuma evidência externa; pesquisa pendente.",
+    "next": "Manter incubada em Operate/Grow.",
+    "src": "dv-321"
+   },
+   {
+    "id": "c-capacity",
+    "title": "Capacidade dos founders",
+    "a": "10h/semana cada (DV I), 20h combinadas (DV XIV).",
+    "b": "Premissa histórica de planejamento, não limite confirmado.",
+    "next": "Confirmar disponibilidade e divisão de trabalho de Elô e Fran.",
+    "src": "dv-i · dv-xiv"
+   }
+  ],
+  "notNow": [
+   {
+    "title": "Lançar Plus e Project Pass ao mesmo tempo",
+    "why": "Dispersa o teste; recorrência só com utilidade recorrente."
+   },
+   {
+    "title": "Previsão de vendas e probabilidade de sucesso",
+    "why": "Sem dados de resultados nem validação externa."
+   },
+   {
+    "title": "Footfall e isócronas como produto",
+    "why": "Cobertura, licença e valor não validados (P2)."
+   },
+   {
+    "title": "Matching de franquias e Pro Expansion",
+    "why": "Sem dados autorizados nem clientes reais."
+   },
+   {
+    "title": "Produto digital de Experience (AI Coach)",
+    "why": "Serviço humano ainda nem foi testado; riscos laborais e de privacidade."
+   },
+   {
+    "title": "Clau 360 amplo",
+    "why": "Capacidade não confirmada; até 60h internas por projeto."
+   },
+   {
+    "title": "Feeds ou cópia de anúncios",
+    "why": "Sem licença; risco de virar portal ou intermediário."
+   },
+   {
+    "title": "Marketplace aberto de serviços",
+    "why": "Cold start; começar com rede curada."
+   },
+   {
+    "title": "API/MCP comercial",
+    "why": "Direitos sobre os dados e demanda não confirmados."
+   },
+   {
+    "title": "Mapa como promessa central",
+    "why": "O visor municipal já cobre boa parte; o mapa é porta de entrada."
+   }
+  ],
+  "risks": [
+   {
+    "id": "rk-aicat",
+    "title": "Enquadramento como mediação imobiliária (AICAT)",
+    "detail": "Honorário fixo não resolve automaticamente (art. 55 da Lei 18/2007). Parecer pendente.",
+    "src": "dv-xiv §7"
+   },
+   {
+    "id": "rk-olx",
+    "title": "Conflito profissional com emprego atual",
+    "detail": "Pergunta aberta desde o DV I. Não usar dados internos do empregador.",
+    "src": "dv-i"
+   },
+   {
+    "id": "rk-false",
+    "title": "Falsa confiança",
+    "detail": "Compatibilidade preliminar lida como autorização; censo lido como licença.",
+    "src": "dr §11, §21"
+   },
+   {
+    "id": "rk-public",
+    "title": "Cobrar por informação já pública",
+    "detail": "OAE, Reempresa, visor e AMB são gratuitos.",
+    "src": "dr §12"
+   },
+   {
+    "id": "rk-liability",
+    "title": "Responsabilidade civil, seguros, IVA e termos",
+    "detail": "Validar antes de vender qualquer pack.",
+    "src": "dv-xiii §7"
+   },
+   {
+    "id": "rk-capacity",
+    "title": "Capacidade de entrega",
+    "detail": "Relatórios de 8h ficam com margem negativa no exemplo ilustrativo do DV XIII.",
+    "src": "dv-xiii §6"
+   },
+   {
+    "id": "rk-data",
+    "title": "Direitos e custo de dados",
+    "detail": "Anúncios, pedestres e demografia fina dependem de licença.",
+    "src": "dr §17"
+   },
+   {
+    "id": "rk-people",
+    "title": "Privacidade e uso laboral (Experience)",
+    "detail": "Sem vigilância, inferência de emoções ou decisões automatizadas de RH.",
+    "src": "dv-321"
+   }
+  ]
+ },
+ "log": []
+}
