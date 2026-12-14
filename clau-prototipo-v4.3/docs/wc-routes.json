@@ -1,0 +1,96 @@
+{
+ "v41": {
+  "#explorar-barrios": {
+   "words": 785,
+   "route": "#explorar-barrios",
+   "h": 2791
+  },
+  "#barrio-vila-de-gracia": {
+   "words": 431,
+   "route": "#barrio-vila-de-gracia",
+   "h": 2624
+  },
+  "#barrio-clot": {
+   "words": 472,
+   "route": "#barrio-clot",
+   "h": 2786
+  },
+  "#explorar-locales": {
+   "words": 139,
+   "route": "#explorar-locales",
+   "h": 1423
+  },
+  "#explorar-franquicias": {
+   "words": 124,
+   "route": "#explorar-franquicias",
+   "h": 1292
+  },
+  "#franquicia-ejemplo-a": {
+   "words": 176,
+   "route": "#franquicia-ejemplo-a",
+   "h": 1316
+  },
+  "#servicios": {
+   "words": 268,
+   "route": "#servicios",
+   "h": 1805
+  },
+  "#servicios-negocio": {
+   "words": 268,
+   "route": "#servicios-negocio",
+   "h": 1805
+  },
+  "#pasaporte": {
+   "words": 191,
+   "route": "#pasaporte",
+   "h": 1188
+  }
+ },
+ "v42": {
+  "#explorar-barrios": {
+   "words": 704,
+   "route": "#explorar-barrios",
+   "h": 2781
+  },
+  "#barrio-vila-de-gracia": {
+   "words": 315,
+   "route": "#barrio-vila-de-gracia",
+   "h": 2494
+  },
+  "#barrio-clot": {
+   "words": 358,
+   "route": "#barrio-clot",
+   "h": 2654
+  },
+  "#explorar-locales": {
+   "words": 80,
+   "route": "#explorar-locales",
+   "h": 1377
+  },
+  "#explorar-franquicias": {
+   "words": 112,
+   "route": "#explorar-franquicias",
+   "h": 1363
+  },
+  "#franquicia-ejemplo-a": {
+   "words": 156,
+   "route": "#franquicia-ejemplo-a",
+   "h": 1480
+  },
+  "#servicios": {
+   "words": 287,
+   "route": "#servicios",
+   "h": 1919
+  },
+  "#servicios-negocio": {
+   "words": 287,
+   "route": "#servicios-negocio",
+   "h": 1919
+  },
+  "#pasaporte": {
+   "words": 191,
+   "route": "#pasaporte",
+   "h": 1188
+  }
+ }
+}
