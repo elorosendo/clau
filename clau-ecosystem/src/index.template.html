@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Clau — The Ecosystem</title>
+<meta name="claude:search" content="Mapa vivo e interno da empresa Clau: três pilares (Platform, Consulting, Editorial) sobre a fundação Clau Intelligence, que se expandem até cada componente. Os founders navegam sete vistas (ecossistema, conexões, jornada, modelo de negócio, foco, conhecimento e agentes, evidências), editam fichas, ligam áreas, priorizam e exportam JSON e Markdown. Bento board claro em creme, laranja, lilás e amarelo. Também: business architecture, ecosystem map, opportunity map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style data-own>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top">
+ <div class="bar">
+  <div class="brand"><span class="word">clau<i>.</i></span><b>The Ecosystem</b><small>mapa vivo interno · hipóteses, não decisões</small></div>
+  <div class="search"><label class="sr" for="q">Buscar no ecossistema</label><span data-i="search"></span><input id="q" type="search" placeholder="Buscar áreas, agentes, ofertas  ( / )" autocomplete="off"><div class="sres" id="sres" hidden></div></div>
+  <div class="actions">
+   <button class="btn" id="undo" data-i="undo" data-s="s" disabled title="Desfazer (Ctrl+Z)"><span class="lbl">Desfazer</span></button>
+   <button class="btn pri" id="newnode" data-i="plus" data-s="s"><span class="lbl">Nova área</span></button>
+   <div class="menu"><button class="btn" id="expbtn" aria-haspopup="true" aria-expanded="false" data-i="down" data-s="s"><span class="lbl">Exportar</span></button>
+    <div class="menu-list" id="expmenu" hidden>
+     <button data-exp="json" data-i="down" data-s="s">Exportar JSON</button>
+     <button data-exp="md" data-i="down" data-s="s">Exportar Markdown</button>
+     <button data-exp="import" data-i="up" data-s="s">Importar JSON</button>
+     <button data-exp="reset" data-i="reset" data-s="s">Restaurar versão publicada…</button>
+    </div></div>
+   <button class="btn dark" id="publish" data-i="share" data-s="s" hidden><span class="lbl">Publicar para o time</span></button>
+   <input type="file" id="impfile" accept="application/json,.json" hidden>
+  </div>
+ </div>
+ <nav class="tabs" role="tablist" aria-label="Vistas">
+  <button role="tab" data-view="ecosystem">Ecossistema</button>
+  <button role="tab" data-view="connections">Conexões</button>
+  <button role="tab" data-view="journey">Jornada</button>
+  <button role="tab" data-view="business">Modelo de negócio</button>
+  <button role="tab" data-view="focus">Foco</button>
+  <button role="tab" data-view="knowledge">Conhecimento &amp; Agentes</button>
+  <button role="tab" data-view="evidence">Evidências &amp; Experimentos</button>
+ </nav>
+ <div class="legend" id="legend"></div>
+</header>
+<main id="main"><section class="view" id="view" role="tabpanel"></section></main>
+<p class="foot" id="foot"></p>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Ficha" hidden><div class="dtop"><span class="idl" id="dpath">Ficha</span><button class="ib" id="dclose" aria-label="Fechar ficha" data-i="close" data-s="s"></button></div><div id="dcontent"></div></aside>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="application/json" id="seed" data-own>/*DATA*/</script>
+<script data-own>/*JS*/</script>
+</body>
+</html>

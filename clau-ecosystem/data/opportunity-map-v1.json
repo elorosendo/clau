@@ -1,0 +1,5202 @@
+{
+ "meta": {
+  "schema": "clau.opportunity-map/1",
+  "version": "1.0.0",
+  "date": "2026-12-10",
+  "title": "Clau — Opportunity Map",
+  "thesis": "Reduzir riscos antes de assinar ou investir. Hipótese a validar com entrevistas e pilotos pagos; não há product-market fit.",
+  "positioningToTest": "Antes de firmar, descubre qué es posible.",
+  "sourcesUsed": [
+   "Clau_Prompt_Opportunity_Map.md (v1.0, 10/12/2026)",
+   "Clau_Mini_Visual_Guideline.md (v1.0)",
+   "Clau_Documento_Vivo v3.22, incluindo Deep Research Barcelona (v3.20), Partes XIII, XIV, XXXVIII e v3.21"
+  ],
+  "sourcesMissing": [
+   "Clau_Consultoria_e_Packs.md e Clau_Planos_e_Packs.md avulsos (usado o conteúdo das Partes XIII e XIV do DV)",
+   "Clau_Benchmark_Maisa.md avulso (só a Parte XX do DV)",
+   "Bento board recente (imagem) e Clau Icon Kit v1.0 (zip): ícones redesenhados no mesmo estilo"
+  ],
+  "disclaimer": "Ferramenta interna de alinhamento. Horizontes são recomendação inicial, não compromisso. Nenhuma oportunidade está validada. Preços são hipóteses e não aparecem na vista geral."
+ },
+ "vocab": {
+  "horizon": [
+   {
+    "id": "agora",
+    "label": "Agora",
+    "hint": "Recomendação inicial para validar já. Não é compromisso."
+   },
+   {
+    "id": "proximo",
+    "label": "Próximo",
+    "hint": "Depois que o núcleo mostrar sinais reais."
+   },
+   {
+    "id": "futuro",
+    "label": "Futuro",
+    "hint": "Depende de dados, parceiros ou clientes que ainda não existem."
+   },
+   {
+    "id": "investigacao",
+    "label": "Em investigação",
+    "hint": "Falta entender o problema antes de decidir o horizonte."
+   }
+  ],
+  "solutionType": [
+   {
+    "id": "digital",
+    "label": "Digital"
+   },
+   {
+    "id": "humano",
+    "label": "Humano"
+   },
+   {
+    "id": "hibrido",
+    "label": "Híbrido"
+   },
+   {
+    "id": "b2b",
+    "label": "B2B"
+   }
+  ],
+  "maturity": [
+   {
+    "id": "hipotese",
+    "label": "Hipótese dos founders",
+    "hint": "Ideia discutida; sem fonte externa."
+   },
+   {
+    "id": "documental",
+    "label": "Evidência documental",
+    "hint": "Sustentada por pesquisa secundária (fontes A/B/C). Não valida frequência nem pagamento."
+   },
+   {
+    "id": "experimento",
+    "label": "Experimento primário",
+    "hint": "Entrevistas, concierge ou oferta real em curso ou concluídos."
+   },
+   {
+    "id": "validada",
+    "label": "Oferta validada",
+    "hint": "Compra real, entrega com qualidade e esforço conhecido."
+   }
+  ],
+  "implStatus": [
+   {
+    "id": "nao-iniciado",
+    "label": "Não iniciado"
+   },
+   {
+    "id": "documento",
+    "label": "Conceito em documento"
+   },
+   {
+    "id": "prototipo",
+    "label": "Funcionalidade em protótipo"
+   },
+   {
+    "id": "piloto",
+    "label": "Serviço piloto"
+   },
+   {
+    "id": "operacao",
+    "label": "Em operação"
+   }
+  ],
+  "evidenceClass": [
+   {
+    "id": "A",
+    "label": "A · oficial",
+    "hint": "Censo, guias, procedimentos e dados públicos: contexto e requisitos, não prevalência de dores."
+   },
+   {
+    "id": "B",
+    "label": "B · relatos e imprensa",
+    "hint": "Experiências individuais e declarações setoriais: mecanismos de risco, não estimativas populacionais."
+   },
+   {
+    "id": "C",
+    "label": "C · oferta comercial",
+    "hint": "Serviços e preços anunciados: prova de oferta, não de vendas ou disposição a pagar."
+   },
+   {
+    "id": "H",
+    "label": "H · hipótese",
+    "hint": "Interpretação da Clau, estimativa ou experimento proposto; requer validação."
+   }
+  ],
+  "confidence": [
+   {
+    "id": "baixa",
+    "label": "Baixa"
+   },
+   {
+    "id": "media",
+    "label": "Média"
+   },
+   {
+    "id": "alta",
+    "label": "Alta"
+   }
+  ],
+  "audience": [
+   {
+    "id": "com-local",
+    "label": "Candidato com local"
+   },
+   {
+    "id": "traspaso",
+    "label": "Comprador de traspaso"
+   },
+   {
+    "id": "primeiro",
+    "label": "Primeiro empreendedor"
+   },
+   {
+    "id": "sem-local",
+    "label": "Explorador sem local"
+   },
+   {
+    "id": "existente",
+    "label": "Negócio existente"
+   },
+   {
+    "id": "rede",
+    "label": "Rede ou franquia em expansão"
+   },
+   {
+    "id": "profissionais",
+    "label": "Profissionais (técnicos, agências)"
+   },
+   {
+    "id": "estrangeiro",
+    "label": "Estrangeiro ou recém-chegado"
+   }
+  ],
+  "criteria": [
+   {
+    "id": "gravidade",
+    "label": "Gravidade da dor",
+    "options": [
+     "alta",
+     "média",
+     "baixa",
+     "desconhecida"
+    ]
+   },
+   {
+    "id": "frequencia",
+    "label": "Frequência",
+    "options": [
+     "medida",
+     "desconhecida"
+    ],
+    "note": "Desconhecida enquanto não for medida. A pesquisa secundária não valida frequência."
+   },
+   {
+    "id": "pagamento",
+    "label": "Disposição a pagar",
+    "options": [
+     "real (compra)",
+     "sinal de oferta",
+     "hipotética",
+     "desconhecida"
+    ],
+    "note": "Preço anunciado por terceiros é sinal de oferta, não de compra."
+   },
+   {
+    "id": "concorrencia",
+    "label": "Concorrência / alternativas",
+    "options": [
+     "forte",
+     "moderada",
+     "fraca",
+     "desconhecida"
+    ]
+   },
+   {
+    "id": "tese",
+    "label": "Aderência à tese «antes de assinar»",
+    "options": [
+     "alta",
+     "média",
+     "baixa"
+    ]
+   },
+   {
+    "id": "viabilidade",
+    "label": "Viabilidade de entrega",
+    "options": [
+     "alta",
+     "média",
+     "baixa",
+     "desconhecida"
+    ]
+   },
+   {
+    "id": "dados",
+    "label": "Dados e autorizações",
+    "options": [
+     "disponíveis",
+     "parciais",
+     "ausentes",
+     "desconhecido"
+    ]
+   },
+   {
+    "id": "capacidade",
+    "label": "Capacidade de execução",
+    "options": [
+     "alta",
+     "média",
+     "baixa",
+     "a confirmar"
+    ]
+   },
+   {
+    "id": "recorrencia",
+    "label": "Potencial recorrente",
+    "options": [
+     "alto",
+     "médio",
+     "baixo",
+     "desconhecido"
+    ]
+   }
+  ]
+ },
+ "groups": [
+  {
+   "id": "antes",
+   "label": "Antes de abrir",
+   "line": "Descobrir, encontrar e decidir antes de comprometer capital."
+  },
+  {
+   "id": "construir",
+   "label": "Construir e abrir",
+   "line": "Transformar o local, a marca e a operação; podem correr em paralelo."
+  },
+  {
+   "id": "operar",
+   "label": "Operar e crescer",
+   "line": "Melhorar a experiência, acompanhar resultados e expandir."
+  }
+ ],
+ "areas": [
+  {
+   "id": "discover",
+   "name": "Discover",
+   "pt": "Descoberta e mercado",
+   "group": "antes",
+   "icon": "discover",
+   "color": "#F2E443",
+   "line": "Que negócio abrir, e onde faz sentido procurar.",
+   "horizonLabel": "P1 descoberta básica · P2 demanda avançada",
+   "horizon": "proximo",
+   "sub": [
+    "Ideia e validação do conceito",
+    "Bairros e microzonas",
+    "Concorrência e negócios complementares",
+    "Histórico comercial da zona",
+    "Demografia e renda (contexto, não consumo)",
+    "Mobilidade, footfall e isócronas",
+    "Lacunas de oferta (sem inferir demanda)",
+    "Conteúdo de descoberta"
+   ],
+   "deliverables": [
+    "Neighborhood Passport",
+    "Mapas",
+    "Market Discovery",
+    "Finder"
+   ],
+   "relations": [
+    "find",
+    "brand",
+    "expand"
+   ],
+   "layers": [
+    "intelligence",
+    "media"
+   ]
+  },
+  {
+   "id": "find",
+   "name": "Find",
+   "pt": "Encontrar o local",
+   "group": "antes",
+   "icon": "find",
+   "color": "#DCE5D8",
+   "line": "Buscar, guardar e comparar candidatos sem intermediar.",
+   "horizonLabel": "P1 · entrada por endereço/link e comparação apoiam o P0",
+   "horizon": "proximo",
+   "sub": [
+    "Busca por bairro, endereço e conceito",
+    "Entrada por link de anúncio (manual)",
+    "Critérios e perfil ideal do local",
+    "Shortlist e comparação",
+    "Feeds autorizados de oportunidades",
+    "Apoio independente, sem intermediação"
+   ],
+   "deliverables": [
+    "Finder",
+    "Explore",
+    "Compare",
+    "Consultoria Find"
+   ],
+   "relations": [
+    "discover",
+    "validate",
+    "acquire"
+   ],
+   "layers": [
+    "intelligence",
+    "workspace",
+    "partners"
+   ]
+  },
+  {
+   "id": "validate",
+   "name": "Validate",
+   "pt": "Investigar antes de assinar",
+   "group": "antes",
+   "icon": "validate",
+   "color": "#FF5B2E",
+   "line": "O que pode impedir a abertura, antes do sinal ou do contrato.",
+   "horizonLabel": "P0 · principal hipótese a validar",
+   "horizon": "agora",
+   "thesis": true,
+   "sub": [
+    "Licença e planos de usos",
+    "Compatibilidade urbanística (preliminar)",
+    "Histórico do local (censo ≠ licença)",
+    "Requisitos técnicos: exaustão, ventilação, acessibilidade, instalações",
+    "Orçamento total e tempo sem receita",
+    "Cenários e ponto de equilíbrio",
+    "Evidências, lacunas e o que exige técnico"
+   ],
+   "deliverables": [
+    "Location Passport",
+    "License & Fit",
+    "Location Report",
+    "Expert Review"
+   ],
+   "relations": [
+    "find",
+    "acquire",
+    "build"
+   ],
+   "layers": [
+    "intelligence",
+    "consulting",
+    "partners",
+    "workspace"
+   ]
+  },
+  {
+   "id": "acquire",
+   "name": "Acquire",
+   "pt": "Comprar e regularizar",
+   "group": "antes",
+   "icon": "acquire",
+   "color": "#BDB6F2",
+   "line": "Entender o que um traspaso realmente transfere.",
+   "horizonLabel": "Piloto prioritário · sujeito ao enquadramento jurídico",
+   "horizon": "agora",
+   "sub": [
+    "Traspaso: o que é transferido",
+    "Documentos e números declarados",
+    "Contrato de aluguel, cessão e renovação",
+    "Titularidade e regularização",
+    "Coordenação de advogado, gestoría e técnico habilitados"
+   ],
+   "deliverables": [
+    "Consultoria Acquire",
+    "Due diligence assistida",
+    "Expert Review"
+   ],
+   "relations": [
+    "validate",
+    "build",
+    "operate"
+   ],
+   "layers": [
+    "consulting",
+    "partners",
+    "workspace"
+   ]
+  },
+  {
+   "id": "build",
+   "name": "Build",
+   "pt": "Reforma e transformação",
+   "group": "construir",
+   "icon": "build",
+   "color": "#8E8A1E",
+   "line": "Adaptar o espaço sem surpresas de custo ou prazo.",
+   "horizonLabel": "Sob demanda · piloto com parceiros",
+   "horizon": "proximo",
+   "sub": [
+    "Brief funcional",
+    "Avaliação de adaptação",
+    "Orçamento e comparação de propostas",
+    "Cronograma e gates antes de obras irreversíveis",
+    "Coordenação de arquitetura, engenharia, obra e fornecedores"
+   ],
+   "deliverables": [
+    "Consultoria Build",
+    "Plano de transformação"
+   ],
+   "relations": [
+    "validate",
+    "acquire",
+    "operate",
+    "brand"
+   ],
+   "layers": [
+    "partners",
+    "consulting",
+    "workspace"
+   ]
+  },
+  {
+   "id": "brand",
+   "name": "Brand",
+   "pt": "Posicionamento e identidade",
+   "group": "construir",
+   "icon": "brand",
+   "color": "#FF5B2E",
+   "line": "Um conceito claro para quem vai entrar pela porta.",
+   "horizonLabel": "Posterior / sob demanda · pode começar cedo no projeto",
+   "horizon": "futuro",
+   "sub": [
+    "Conceito e público",
+    "Naming e tom de voz",
+    "Identidade visual",
+    "Menus, sinalização e fachada",
+    "Presença digital e lançamento"
+   ],
+   "deliverables": [
+    "Consultoria Brand",
+    "Estratégia e direção criativa"
+   ],
+   "relations": [
+    "discover",
+    "build",
+    "operate",
+    "experience"
+   ],
+   "layers": [
+    "consulting",
+    "partners",
+    "media"
+   ]
+  },
+  {
+   "id": "operate",
+   "name": "Operate",
+   "pt": "Operação e abertura",
+   "group": "construir",
+   "icon": "operate",
+   "color": "#DCE5D8",
+   "line": "Equipe, fornecedores e rotinas prontos para o primeiro dia.",
+   "horizonLabel": "Piloto sob demanda",
+   "horizon": "proximo",
+   "sub": [
+    "Equipe e turnos",
+    "Fornecedores e equipamentos",
+    "Custos e menu/food cost quando pertinente",
+    "SOPs e checklists de abertura",
+    "KPIs iniciais"
+   ],
+   "deliverables": [
+    "Consultoria Operate",
+    "Playbook operacional"
+   ],
+   "relations": [
+    "build",
+    "brand",
+    "experience",
+    "grow"
+   ],
+   "layers": [
+    "consulting",
+    "partners",
+    "workspace"
+   ]
+  },
+  {
+   "id": "experience",
+   "name": "Experience",
+   "pt": "Excelência de serviço",
+   "group": "operar",
+   "icon": "experience",
+   "color": "#BDB6F2",
+   "line": "Ligar a promessa da marca ao que clientes e equipe vivem.",
+   "horizonLabel": "Incubar em Operate/Grow · vertical futura só após validação",
+   "horizon": "investigacao",
+   "incubated": true,
+   "sub": [
+    "Customer journey e service blueprint",
+    "Padrões de atendimento e recuperação de falhas",
+    "People Mapping colaborativo e competências",
+    "Onboarding, role-play e coaching",
+    "Cultura e liderança"
+   ],
+   "deliverables": [
+    "Experience Audit",
+    "Team & Service Sprint",
+    "Experience Partner",
+    "AI Coach (futuro)"
+   ],
+   "relations": [
+    "operate",
+    "grow",
+    "brand"
+   ],
+   "layers": [
+    "consulting",
+    "workspace",
+    "intelligence"
+   ]
+  },
+  {
+   "id": "grow",
+   "name": "Grow",
+   "pt": "Melhoria contínua",
+   "group": "operar",
+   "icon": "grow",
+   "color": "#F2E443",
+   "line": "Acompanhar o que funciona depois de abrir.",
+   "horizonLabel": "Pilotos pós-abertura · recorrência só com valor comprovado",
+   "horizon": "futuro",
+   "sub": [
+    "Feedback agregado e satisfação",
+    "Recorrência de clientes (quando mensurável)",
+    "Indicadores e eficiência",
+    "Qualidade e acompanhamento de gestores"
+   ],
+   "deliverables": [
+    "Growth",
+    "Experience Partner",
+    "Melhorias operacionais e de marca"
+   ],
+   "relations": [
+    "operate",
+    "experience",
+    "expand"
+   ],
+   "layers": [
+    "consulting",
+    "workspace",
+    "intelligence"
+   ]
+  },
+  {
+   "id": "expand",
+   "name": "Expand",
+   "pt": "Expansão B2B",
+   "group": "operar",
+   "icon": "expand",
+   "color": "#8E8A1E",
+   "line": "Critérios para novas unidades, redes e franquias.",
+   "horizonLabel": "Futuro · testar demanda e dados antes de construir",
+   "horizon": "futuro",
+   "sub": [
+    "Franquias e franqueados",
+    "Matching por requisitos",
+    "Critérios de expansão e território",
+    "Comparação de áreas",
+    "Previsão de vendas só com dados autorizados e validação"
+   ],
+   "deliverables": [
+    "Clau Expansion",
+    "Pro Expansion",
+    "Análises B2B de território"
+   ],
+   "relations": [
+    "discover",
+    "find",
+    "grow"
+   ],
+   "layers": [
+    "intelligence",
+    "partners"
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": "intelligence",
+   "name": "Clau Intelligence",
+   "icon": "layers",
+   "color": "#BDB6F2",
+   "line": "Dados, normas versionadas, evidências e AI com proveniência.",
+   "items": [
+    "Censo e histórico comercial",
+    "Geografia e MapLibre",
+    "Normas versionadas por fonte, área e data",
+    "Evidence Trail (source_id, observed_at, limitações)",
+    "AI para investigação + ferramentas deterministas",
+    "Exportação AI-readable",
+    "API/MCP futuros (não operacionais)"
+   ],
+   "guardrail": "Ausência de restrição nos dados nunca é prova de autorização. Dado histórico não é estabelecimento ativo."
+  },
+  {
+   "id": "consulting",
+   "name": "Clau Consulting",
+   "icon": "consulting",
+   "color": "#FF5B2E",
+   "line": "Diagnóstico → validação → execução, em módulos humanos com escopo claro.",
+   "items": [
+    "Packs de investigação",
+    "Find, Acquire, Build, Operate, Brand",
+    "360 coordena módulos escolhidos",
+    "Growth opcional pós-abertura",
+    "Experience (proposta incubada)"
+   ],
+   "guardrail": "360 não é um 11.º passo obrigatório. Não vender módulos antes de validar capacidade e responsabilidade."
+  },
+  {
+   "id": "partners",
+   "name": "Clau Partners",
+   "icon": "partners",
+   "color": "#8E8A1E",
+   "line": "Técnicos, juristas e fornecedores habilitados, com responsabilidades separadas.",
+   "items": [
+    "Engenheiros e arquitetos",
+    "Advogados e gestorías",
+    "Agências imobiliárias habilitadas",
+    "Construtoras e fornecedores",
+    "Criativos",
+    "Especialistas em operações e treinamento"
+   ],
+   "guardrail": "Nenhum parceiro confirmado até agora. Validar disponibilidade, escopo e responsabilidade; não inventar parcerias."
+  },
+  {
+   "id": "media",
+   "name": "Clau Media & Community",
+   "nameNote": "nome de trabalho",
+   "icon": "media",
+   "color": "#F2E443",
+   "line": "Conteúdo de cidade que leva a uma análise gratuita.",
+   "items": [
+    "Abrió hace poco",
+    "Este local fue…",
+    "Barrio a barrio",
+    "¿Cuánto cuesta abrir…?",
+    "La nota Clau",
+    "Lo que el anuncio no dice",
+    "Entrevistas e vídeos",
+    "Newsletter/WhatsApp com consentimento"
+   ],
+   "guardrail": "Testar canal e conversão. Não presumir comunidade ativa."
+  },
+  {
+   "id": "workspace",
+   "name": "Clau Workspace",
+   "icon": "workspace",
+   "color": "#DCE5D8",
+   "line": "Um lugar para ideias, locais, documentos, decisões e próximos passos.",
+   "items": [
+    "Salvar ideias, bairros e locais",
+    "Comparar",
+    "Documentos e evidências",
+    "Tarefas, decisões e responsáveis",
+    "Orçamento e próximos passos",
+    "Futuro: playbooks operacionais e treinamento, com permissões e privacidade"
+   ],
+   "guardrail": "Dados pessoais mínimos; permissões explícitas antes de qualquer uso com equipes."
+  }
+ ],
+ "offers": [
+  {
+   "id": "off-explore",
+   "name": "Clau Explore",
+   "line": "digital",
+   "type": "digital",
+   "areas": [
+    "discover",
+    "find",
+    "validate"
+   ],
+   "audience": "Empreendedores em qualquer fase",
+   "payer": "Ninguém (gratuito)",
+   "revenue": "gratuito",
+   "effort": "médio (produto)",
+   "channels": [
+    "Busca orgânica",
+    "Conteúdo",
+    "Indicação"
+   ],
+   "dependencies": [
+    "Cobertura de dados",
+    "Motor de regras versionado"
+   ],
+   "status": "Protótipo V4.x; não lançado",
+   "priceHypothesis": "€0",
+   "customerCopy": "Descubre el potencial de un local",
+   "source": "dv-xiii",
+   "note": "Primeiro insight útil antes de qualquer paywall."
+  },
+  {
+   "id": "off-plus",
+   "name": "Clau Plus",
+   "line": "digital",
+   "type": "digital",
+   "areas": [
+    "find",
+    "validate"
+   ],
+   "audience": "Empreendedor explorando vários locais",
+   "payer": "Empreendedor",
+   "revenue": "recorrente",
+   "effort": "médio",
+   "channels": [
+    "Produto"
+   ],
+   "dependencies": [
+    "Uso repetido comprovado"
+   ],
+   "status": "Proposta v0.1",
+   "priceHypothesis": "€29/mês (hipótese)",
+   "customerCopy": "Explora. Compara. Decide.",
+   "source": "dv-xiii",
+   "note": "Alternativa ao Project Pass; não lançar ambos automaticamente."
+  },
+  {
+   "id": "off-pass",
+   "name": "Project Pass",
+   "line": "digital",
+   "type": "digital",
+   "areas": [
+    "find",
+    "validate"
+   ],
+   "audience": "Empreendedor com projeto ativo",
+   "payer": "Empreendedor",
+   "revenue": "pontual",
+   "effort": "médio",
+   "channels": [
+    "Produto"
+   ],
+   "dependencies": [
+    "Uso repetido comprovado"
+   ],
+   "status": "Proposta v0.1",
+   "priceHypothesis": "€79/90 dias (hipótese)",
+   "customerCopy": null,
+   "source": "dv-xiii",
+   "note": "Testar contra Plus; não lançar ambos."
+  },
+  {
+   "id": "off-license-fit",
+   "name": "License & Fit",
+   "line": "packs",
+   "type": "hibrido",
+   "areas": [
+    "validate"
+   ],
+   "audience": "Candidato com local",
+   "payer": "Empreendedor",
+   "revenue": "pontual",
+   "effort": "baixo a médio",
+   "channels": [
+    "Explore → pack",
+    "Conteúdo"
+   ],
+   "dependencies": [
+    "Normas versionadas",
+    "Revisão humana"
+   ],
+   "status": "Proposta v0.1",
+   "priceHypothesis": "€99 · DR sugere testar €49/€99/€199",
+   "customerCopy": "¿Puedo abrir aquí?",
+   "source": "dv-xiii",
+   "note": "Sem parecer técnico nem confirmação municipal."
+  },
+  {
+   "id": "off-location-report",
+   "name": "Location Report",
+   "line": "packs",
+   "type": "hibrido",
+   "areas": [
+    "validate",
+    "discover"
+   ],
+   "audience": "Candidato com local; comprador de traspaso",
+   "payer": "Empreendedor",
+   "revenue": "pontual",
+   "effort": "médio (3–8h estimadas)",
+   "channels": [
+    "Explore → pack",
+    "Indicação de parceiros"
+   ],
+   "dependencies": [
+    "Capacidade dos founders",
+    "Fontes e cenários"
+   ],
+   "status": "Proposta v0.1 · piloto concierge sugerido",
+   "priceHypothesis": "€299 (v0.1) · conflito com DR",
+   "customerCopy": "¿Vale la pena?",
+   "source": "dv-xiii",
+   "note": "Sem visita, projeto ou certificação."
+  },
+  {
+   "id": "off-compare",
+   "name": "Compare",
+   "line": "packs",
+   "type": "hibrido",
+   "areas": [
+    "find",
+    "validate"
+   ],
+   "audience": "Quem decide entre dois locais",
+   "payer": "Empreendedor",
+   "revenue": "pontual",
+   "effort": "médio a alto",
+   "channels": [
+    "Explore → pack"
+   ],
+   "dependencies": [
+    "Location Report validado"
+   ],
+   "status": "Proposta v0.1",
+   "priceHypothesis": "€549 (hipótese)",
+   "customerCopy": "¿Cuál de los dos?",
+   "source": "dv-xiii",
+   "note": "Lançar só quando surgirem clientes com dois locais."
+  },
+  {
+   "id": "off-expert-review",
+   "name": "Expert Review",
+   "line": "packs",
+   "type": "humano",
+   "areas": [
+    "validate",
+    "acquire",
+    "build"
+   ],
+   "audience": "Candidato com local; traspaso",
+   "payer": "Empreendedor (contrata técnico direto ou via Clau)",
+   "revenue": "sob orçamento",
+   "effort": "variável (parceiro)",
+   "channels": [
+    "Pack → técnico",
+    "Direto"
+   ],
+   "dependencies": [
+    "Rede de 3–5 técnicos",
+    "Responsabilidade civil"
+   ],
+   "status": "Proposta; sem parceiro confirmado",
+   "priceHypothesis": "Sob orçamento · referência de mercado: MIB €400 visita + estudo (C)",
+   "customerCopy": "Valídalo con un técnico",
+   "source": "dv-xiii",
+   "note": "Não garante licença."
+  },
+  {
+   "id": "off-market-discovery",
+   "name": "Market Discovery",
+   "line": "packs",
+   "type": "hibrido",
+   "areas": [
+    "discover"
+   ],
+   "audience": "Explorador sem local",
+   "payer": "Empreendedor",
+   "revenue": "pontual",
+   "effort": "médio",
+   "channels": [
+    "Conteúdo",
+    "Explore"
+   ],
+   "dependencies": [
+    "Dados de entorno validados"
+   ],
+   "status": "Proposta fase 2",
+   "priceHypothesis": "€249 piloto (hipótese)",
+   "customerCopy": "¿Dónde abrir?",
+   "source": "dv-xiii",
+   "note": "Sem sourcing, listagem nem probabilidade de sucesso."
+  },
+  {
+   "id": "off-find",
+   "name": "Consultoria Find",
+   "line": "consulting",
+   "type": "humano",
+   "areas": [
+    "find",
+    "discover"
+   ],
+   "audience": "Explorador sem local; primeiro empreendedor",
+   "payer": "Empreendedor",
+   "revenue": "pontual",
+   "effort": "6–12h (estimativa)",
+   "channels": [
+    "Indicação",
+    "Explore"
+   ],
+   "dependencies": [
+    "Parecer AICAT",
+    "Diferenciação frente à OAE"
+   ],
+   "status": "Proposta v0.2 · piloto sugerido",
+   "priceHypothesis": "€490–990 (hipótese)",
+   "customerCopy": null,
+   "source": "dv-xiv",
+   "note": "Location brief; busca ativa e visitas ficam com agência habilitada."
+  },
+  {
+   "id": "off-acquire",
+   "name": "Consultoria Acquire",
+   "line": "consulting",
+   "type": "humano",
+   "areas": [
+    "acquire",
+    "validate"
+   ],
+   "audience": "Comprador de traspaso",
+   "payer": "Empreendedor",
+   "revenue": "pontual",
+   "effort": "8–18h (estimativa)",
+   "channels": [
+    "Indicação",
+    "Pack → consultoria"
+   ],
+   "dependencies": [
+    "Parecer jurídico",
+    "Advogado/gestoría parceiros"
+   ],
+   "status": "Proposta v0.2 · piloto sugerido",
+   "priceHypothesis": "€690–1.490 (hipótese)",
+   "customerCopy": null,
+   "source": "dv-xiv",
+   "note": "Não garante licença nem fechamento."
+  },
+  {
+   "id": "off-build",
+   "name": "Consultoria Build",
+   "line": "consulting",
+   "type": "hibrido",
+   "areas": [
+    "build"
+   ],
+   "audience": "Quem já decidiu o local",
+   "payer": "Empreendedor",
+   "revenue": "pontual",
+   "effort": "≥20h (estimativa)",
+   "channels": [
+    "Pack → consultoria",
+    "Parceiros"
+   ],
+   "dependencies": [
+    "Arquitetos/engenheiros",
+    "Gates de viabilidade"
+   ],
+   "status": "Proposta v0.2 · via parceiros sob demanda",
+   "priceHypothesis": "A partir de €1.500 (hipótese)",
+   "customerCopy": null,
+   "source": "dv-xiv",
+   "note": "Clau não atua como construtora nem responsável técnico."
+  },
+  {
+   "id": "off-operate",
+   "name": "Consultoria Operate",
+   "line": "consulting",
+   "type": "humano",
+   "areas": [
+    "operate",
+    "experience"
+   ],
+   "audience": "Quem vai abrir; negócio existente",
+   "payer": "Empreendedor",
+   "revenue": "pontual",
+   "effort": "18–35h (estimativa)",
+   "channels": [
+    "Indicação",
+    "Rede de hospitality"
+   ],
+   "dependencies": [
+    "Disponibilidade e escopo de Fran a confirmar"
+   ],
+   "status": "Proposta v0.2 · terceira oferta a testar",
+   "priceHypothesis": "€1.490–2.990 (hipótese)",
+   "customerCopy": null,
+   "source": "dv-xiv",
+   "note": null
+  },
+  {
+   "id": "off-brand",
+   "name": "Consultoria Brand",
+   "line": "consulting",
+   "type": "hibrido",
+   "areas": [
+    "brand"
+   ],
+   "audience": "Quem validou o conceito",
+   "payer": "Empreendedor",
+   "revenue": "pontual",
+   "effort": "12–25h + parceiros",
+   "channels": [
+    "Parceiros criativos"
+   ],
+   "dependencies": [
+    "Conceito validado",
+    "Criativos parceiros"
+   ],
+   "status": "Proposta v0.2 · posterior",
+   "priceHypothesis": "€990–2.490 (hipótese)",
+   "customerCopy": null,
+   "source": "dv-xiv",
+   "note": null
+  },
+  {
+   "id": "off-growth",
+   "name": "Growth",
+   "line": "consulting",
+   "type": "humano",
+   "areas": [
+    "grow",
+    "operate",
+    "experience"
+   ],
+   "audience": "Negócio aberto",
+   "payer": "Empreendedor",
+   "revenue": "recorrente",
+   "effort": "4–8h/mês (estimativa)",
+   "channels": [
+    "Clientes anteriores"
+   ],
+   "dependencies": [
+    "Valor recorrente comprovado"
+   ],
+   "status": "Proposta v0.2 · opcional pós-abertura",
+   "priceHypothesis": "€390–790/mês (hipótese)",
+   "customerCopy": null,
+   "source": "dv-xiv",
+   "note": "Não inclui gestão diária."
+  },
+  {
+   "id": "off-360",
+   "name": "Clau 360",
+   "line": "consulting",
+   "type": "hibrido",
+   "areas": [
+    "find",
+    "acquire",
+    "build",
+    "operate",
+    "brand"
+   ],
+   "audience": "Projeto completo, módulos escolhidos",
+   "payer": "Empreendedor",
+   "revenue": "pontual por fases",
+   "effort": "até 60h internas (estimativa)",
+   "channels": [
+    "Clientes de packs"
+   ],
+   "dependencies": [
+    "Capacidade confirmada",
+    "Parceiros",
+    "Parecer jurídico"
+   ],
+   "status": "Proposta v0.2 · futuro",
+   "priceHypothesis": "A partir de €4.900 (hipótese)",
+   "customerCopy": "De la idea a la apertura",
+   "source": "dv-xiv",
+   "note": "Coordena módulos selecionados; não é turnkey nem passo obrigatório."
+  },
+  {
+   "id": "off-exp-audit",
+   "name": "Experience Audit",
+   "line": "experience",
+   "type": "humano",
+   "areas": [
+    "experience"
+   ],
+   "audience": "Negócio existente",
+   "payer": "Proprietário/gestor",
+   "revenue": "pontual",
+   "effort": "desconhecido",
+   "channels": [
+    "Rede de hospitality"
+   ],
+   "dependencies": [
+    "Entrevistas de validação"
+   ],
+   "status": "Proposta futura (v3.21)",
+   "priceHypothesis": null,
+   "customerCopy": null,
+   "source": "dv-321",
+   "note": "Sem preço até validar esforço e demanda."
+  },
+  {
+   "id": "off-exp-sprint",
+   "name": "Team & Service Sprint",
+   "line": "experience",
+   "type": "humano",
+   "areas": [
+    "experience",
+    "operate"
+   ],
+   "audience": "Negócio existente ou em abertura",
+   "payer": "Proprietário/gestor",
+   "revenue": "pontual",
+   "effort": "desconhecido",
+   "channels": [
+    "Clientes de Audit"
+   ],
+   "dependencies": [
+    "Audit validado"
+   ],
+   "status": "Proposta futura (v3.21)",
+   "priceHypothesis": null,
+   "customerCopy": null,
+   "source": "dv-321",
+   "note": null
+  },
+  {
+   "id": "off-exp-partner",
+   "name": "Experience Partner",
+   "line": "experience",
+   "type": "humano",
+   "areas": [
+    "experience",
+    "grow"
+   ],
+   "audience": "Negócio aberto",
+   "payer": "Proprietário/gestor",
+   "revenue": "recorrente",
+   "effort": "desconhecido",
+   "channels": [
+    "Clientes de Sprint"
+   ],
+   "dependencies": [
+    "Sprint validado"
+   ],
+   "status": "Proposta futura (v3.21)",
+   "priceHypothesis": null,
+   "customerCopy": null,
+   "source": "dv-321",
+   "note": "Hipótese de receita recorrente pós-abertura."
+  },
+  {
+   "id": "off-pro-technical",
+   "name": "Clau Pro Technical",
+   "line": "b2b",
+   "type": "b2b",
+   "areas": [
+    "validate"
+   ],
+   "audience": "Engenheiros e arquitetos",
+   "payer": "Escritório técnico",
+   "revenue": "recorrente",
+   "effort": "médio (produto)",
+   "channels": [
+    "Venda direta",
+    "Parceiros"
+   ],
+   "dependencies": [
+    "Normas versionadas",
+    "Uso repetido"
+   ],
+   "status": "Hipótese para entrevistas",
+   "priceHypothesis": "€79/mês (hipótese)",
+   "customerCopy": "Inteligencia comercial para profesionales",
+   "source": "dv-xiii",
+   "note": null
+  },
+  {
+   "id": "off-pro-agency",
+   "name": "Clau Pro Agency",
+   "line": "b2b",
+   "type": "b2b",
+   "areas": [
+    "find",
+    "validate"
+   ],
+   "audience": "Agências imobiliárias",
+   "payer": "Agência",
+   "revenue": "recorrente",
+   "effort": "médio",
+   "channels": [
+    "Venda direta"
+   ],
+   "dependencies": [
+    "Passaportes compartilháveis",
+    "Parecer jurídico"
+   ],
+   "status": "Hipótese para entrevistas",
+   "priceHypothesis": "€149/mês (hipótese)",
+   "customerCopy": null,
+   "source": "dv-xiii",
+   "note": "A agência mantém anúncio, lead e negociação."
+  },
+  {
+   "id": "off-pro-expansion",
+   "name": "Clau Pro Expansion",
+   "line": "b2b",
+   "type": "b2b",
+   "areas": [
+    "expand"
+   ],
+   "audience": "Redes e franquias",
+   "payer": "Rede/franqueadora",
+   "revenue": "recorrente",
+   "effort": "alto",
+   "channels": [
+    "Venda direta"
+   ],
+   "dependencies": [
+    "Dados autorizados de desempenho",
+    "Clientes reais"
+   ],
+   "status": "Futuro",
+   "priceHypothesis": "A partir de €299/mês (hipótese)",
+   "customerCopy": null,
+   "source": "dv-xiii",
+   "note": "Sem location sourcing nem intermediação."
+  },
+  {
+   "id": "off-api",
+   "name": "API / licenciamento de dados",
+   "line": "b2b",
+   "type": "b2b",
+   "areas": [
+    "expand",
+    "validate"
+   ],
+   "audience": "Plataformas e integradores",
+   "payer": "Empresa",
+   "revenue": "recorrente",
+   "effort": "alto",
+   "channels": [
+    "Parcerias"
+   ],
+   "dependencies": [
+    "Direitos sobre os dados",
+    "Dados estruturados"
+   ],
+   "status": "Futuro; não operacional",
+   "priceHypothesis": "Sob orçamento",
+   "customerCopy": null,
+   "source": "dv-xiii",
+   "note": null
+  }
+ ],
+ "opportunities": [
+  {
+   "id": "opp-val-triage",
+   "name": "Triagem pré-compromisso",
+   "area": "validate",
+   "layers": [
+    "intelligence"
+   ],
+   "horizon": "agora",
+   "solutionType": "hibrido",
+   "audience": [
+    "com-local",
+    "traspaso",
+    "primeiro"
+   ],
+   "problem": "Quando encontro um local, quero saber o que pode impedir minha abertura, para não perder capital.",
+   "value": "Uma leitura independente do local + atividade, com o que se sabe, o que falta e três verificações, antes do sinal.",
+   "outcome": "Hipótese: descartar candidatos inviáveis mais cedo e chegar ao técnico com um caso estruturado.",
+   "deliverables": [
+    "Location Passport enxuto",
+    "Três verificações prioritárias",
+    "Links oficiais"
+   ],
+   "revenueModel": "Gratuito como entrada; pago no relatório assistido",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§01 Síntese",
+     "cls": "H",
+     "text": "Hipótese de entrada mais forte: avaliação independente antes de pagar sinal, assinar ou iniciar obras. Recomendação, não validação de demanda."
+    },
+    {
+     "src": "dr",
+     "loc": "§16 Produto",
+     "cls": "H",
+     "text": "Location Passport / link classificado como MVP."
+    },
+    {
+     "src": "r17",
+     "loc": "ARA 2025",
+     "cls": "B",
+     "text": "Caso Miquel Pardo: cessão temporária de licença por €100 mil identificada no contrato; decidiu não assinar."
+    },
+    {
+     "src": "r7",
+     "loc": "Trâmite oficial",
+     "cls": "A",
+     "text": "Informe de compatibilidade urbanística existe e orienta o caminho."
+    }
+   ],
+   "evidenceLevel": "B",
+   "confidence": {
+    "level": "media",
+    "why": "Mecanismo de risco documentado por casos e guias; frequência e disposição a pagar não medidas."
+   },
+   "implStatus": "prototipo",
+   "maturity": "documental",
+   "dependencies": [
+    "Cobertura de normas por atividade",
+    "Revisão humana",
+    "Enquadramento jurídico do que se afirma"
+   ],
+   "risks": [
+    "Falsa confiança: compatibilidade preliminar lida como autorização",
+    "Duplicar o que OAE e o técnico já fazem de graça ou melhor"
+   ],
+   "nextExperiment": "Entrevistas com 10 candidatos em negociação/traspaso + 10 análises acompanhadas em casos reais (DR §21).",
+   "advanceCriteria": "Avançar se ≥6 de 10 relatam risco concreto recente e ≥8 de 10 identificam corretamente próximos passos e lacunas. Parar se resolvem tudo facilmente com OAE/técnico.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-checklist",
+    "opp-val-evidence",
+    "opp-val-scenarios",
+    "opp-find-import",
+    "opp-val-expert"
+   ],
+   "offers": [
+    "off-explore",
+    "off-license-fit",
+    "off-location-report"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "hipotética",
+    "concorrencia": "moderada",
+    "tese": "alta",
+    "viabilidade": "média",
+    "dados": "parciais",
+    "capacidade": "média",
+    "recorrencia": "baixo"
+   },
+   "criteriaWhy": {
+    "gravidade": "Pagar antes de verificar expõe capital (DR §05, casos [17]).",
+    "concorrencia": "OAE, consulta prévia municipal e técnicos privados [10,7,27].",
+    "recorrencia": "Evento pontual por projeto."
+   },
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-val-checklist",
+   "name": "Checklist regulatório e técnico",
+   "area": "validate",
+   "layers": [
+    "intelligence",
+    "partners"
+   ],
+   "horizon": "agora",
+   "solutionType": "hibrido",
+   "audience": [
+    "com-local",
+    "traspaso",
+    "primeiro",
+    "estrangeiro"
+   ],
+   "problem": "Quando não conheço as regras, quero uma orientação confiável, para avançar sem me sentir perdido.",
+   "value": "Atividade × unidade × normas vigentes, com o que verificar, quem verifica e em que ordem.",
+   "outcome": "Hipótese: menos erros de procedimento e visitas técnicas mais curtas.",
+   "deliverables": [
+    "License & Fit",
+    "Sequência de verificação (identificar → consulta prévia → histórico → técnica → obras → contrato)"
+   ],
+   "revenueModel": "Pontual (pack)",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§11 Regulação",
+     "cls": "A",
+     "text": "Licença não é resposta binária; sequência de verificação proposta com responsáveis."
+    },
+    {
+     "src": "r6",
+     "loc": "Guia Barcelona Activa 2025",
+     "cls": "A",
+     "text": "Regimes de comunicação e requisitos documentais."
+    },
+    {
+     "src": "r8",
+     "loc": "Tramitação de obras",
+     "cls": "A",
+     "text": "Procedimento de obras tem regras próprias."
+    },
+    {
+     "src": "r9",
+     "loc": "Idealista/news 09/03/2026",
+     "cls": "B",
+     "text": "Prazos longos reportados para licenças ligadas ao comércio."
+    }
+   ],
+   "evidenceLevel": "A",
+   "confidence": {
+    "level": "media",
+    "why": "Requisitos bem documentados; valor pagável do checklist ainda não testado."
+   },
+   "implStatus": "prototipo",
+   "maturity": "documental",
+   "dependencies": [
+    "Normas versionadas (fonte, área, vigência)",
+    "Engenheiro parceiro revisa"
+   ],
+   "risks": [
+    "Regras mudam; checklist desatualizado vira risco",
+    "Responsabilidade por orientação errada"
+   ],
+   "nextExperiment": "Pedir a 3–5 técnicos que revisem exemplos de checklist e apontem erros e lacunas.",
+   "advanceCriteria": "Avançar se técnicos aceitam o checklist como ponto de partida útil. Parar se exige revisão integral em todo caso.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-triage",
+    "opp-int-norms",
+    "opp-val-expert"
+   ],
+   "offers": [
+    "off-license-fit"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "hipotética",
+    "concorrencia": "moderada",
+    "tese": "alta",
+    "viabilidade": "média",
+    "dados": "parciais",
+    "capacidade": "média",
+    "recorrencia": "baixo"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-val-evidence",
+   "name": "Evidências e lacunas (Evidence Trail)",
+   "area": "validate",
+   "layers": [
+    "intelligence"
+   ],
+   "horizon": "agora",
+   "solutionType": "digital",
+   "audience": [
+    "com-local",
+    "traspaso",
+    "profissionais"
+   ],
+   "problem": "Quando recebo uma análise, quero saber de onde vem cada afirmação e o que ainda não se sabe.",
+   "value": "Cada fato com fonte, data e limitação; cada hipótese ligada aos fatos usados; «não disponível» em vez de números inventados.",
+   "outcome": "Hipótese: mais confiança e menos falsa certeza.",
+   "deliverables": [
+    "Fonte e data em cada dado",
+    "Lista explícita de lacunas",
+    "Exportação AI-readable"
+   ],
+   "revenueModel": "Embutido nos packs",
+   "payer": "—",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§17 Dados",
+     "cls": "H",
+     "text": "Modelo AI-ready: source_id, observed_at, retrieved_at, unidade, definição, estado, limitações."
+    },
+    {
+     "src": "dr",
+     "loc": "§16 Produto",
+     "cls": "H",
+     "text": "AI / Evidence Trail como MVP controlado."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "media",
+    "why": "Princípio de produto coerente com os riscos; não testado com usuários."
+   },
+   "implStatus": "prototipo",
+   "maturity": "documental",
+   "dependencies": [
+    "Modelo de dados com proveniência"
+   ],
+   "risks": [
+    "Excesso de detalhe técnico para o usuário final"
+   ],
+   "nextExperiment": "Teste de compreensão: usuários explicam o que é certo e o que é incerto após ler uma análise.",
+   "advanceCriteria": "Avançar se a maioria distingue corretamente fato, hipótese e lacuna.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-triage",
+    "opp-int-export"
+   ],
+   "offers": [
+    "off-location-report"
+   ],
+   "criteria": {
+    "gravidade": "média",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "fraca",
+    "tese": "alta",
+    "viabilidade": "alta",
+    "dados": "parciais",
+    "capacidade": "alta",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-val-scenarios",
+   "name": "Cenários de custo, espera e equilíbrio",
+   "area": "validate",
+   "layers": [
+    "intelligence"
+   ],
+   "horizon": "agora",
+   "solutionType": "digital",
+   "audience": [
+    "com-local",
+    "traspaso",
+    "primeiro"
+   ],
+   "problem": "Quando invisto minhas economias, quero cenários realistas, para preservar minha segurança financeira.",
+   "value": "Orçamento total (não só o preço de entrada), custo de esperar sem receita e sensibilidade do ponto de equilíbrio com inputs do usuário.",
+   "outcome": "Hipótese: decisões com reserva de caixa adequada.",
+   "deliverables": [
+    "Simulador de espera",
+    "Cenários de investimento",
+    "Ponto de equilíbrio com premissas visíveis"
+   ],
+   "revenueModel": "Embutido nos packs",
+   "payer": "—",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§04 Custo de esperar",
+     "cls": "A",
+     "text": "Aluguel médio de restauração €1.871,90/mês em 2025 [5]; 86,9 % em imóvel alugado [4,5]."
+    },
+    {
+     "src": "r19",
+     "loc": "El Español 20/12/2025",
+     "cls": "B",
+     "text": "Caso Nit i dia: ~€100 mil e quatro meses de espera por permissões (caso individual)."
+    },
+    {
+     "src": "r18",
+     "loc": "El Nacional 2026",
+     "cls": "B",
+     "text": "«Lo más difícil ha sido encontrar el local, y sobre todo hacer números»."
+    }
+   ],
+   "evidenceLevel": "B",
+   "confidence": {
+    "level": "media",
+    "why": "Dor de números relatada; utilidade do simulador não testada."
+   },
+   "implStatus": "prototipo",
+   "maturity": "documental",
+   "dependencies": [
+    "Inputs do usuário",
+    "Fontes de custos datadas"
+   ],
+   "risks": [
+    "Usuário ler cenário como previsão"
+   ],
+   "nextExperiment": "Incluir cenários nas 10 análises acompanhadas e observar se mudam a decisão ou a negociação.",
+   "advanceCriteria": "Avançar se usuários usam os cenários para negociar, reservar caixa ou desistir.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-triage",
+    "opp-find-compare"
+   ],
+   "offers": [
+    "off-location-report"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "hipotética",
+    "concorrencia": "moderada",
+    "tese": "alta",
+    "viabilidade": "alta",
+    "dados": "parciais",
+    "capacidade": "alta",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-val-report",
+   "name": "Location Report assistido (concierge)",
+   "area": "validate",
+   "layers": [
+    "consulting"
+   ],
+   "horizon": "agora",
+   "solutionType": "hibrido",
+   "audience": [
+    "com-local",
+    "traspaso"
+   ],
+   "problem": "Quando tenho um local concreto e capital em risco, quero uma investigação feita por alguém, para decidir com segurança.",
+   "value": "Relatório com escopo fechado: regulação preliminar, histórico, cenários, riscos e próximos passos; feito à mão antes de automatizar.",
+   "outcome": "Hipótese: há pagamento real por um relatório com escopo claro.",
+   "deliverables": [
+    "Location Report",
+    "Sessão curta de devolução"
+   ],
+   "revenueModel": "Pontual",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§13 Monetização",
+     "cls": "C",
+     "text": "Oferta privada de estudos prévios existe (MIB €400 visita + estudo [27]); prova de oferta, não de compra."
+    },
+    {
+     "src": "dr",
+     "loc": "§21 Validação",
+     "cls": "H",
+     "text": "Teste de pagamento: ≥3 compras entre 15 ofertas qualificadas."
+    },
+    {
+     "src": "dv-xiii",
+     "loc": "§3 Packs",
+     "cls": "H",
+     "text": "Location Report €299 proposto; DR sugere testar €49/€99/€199."
+    }
+   ],
+   "evidenceLevel": "C",
+   "confidence": {
+    "level": "baixa",
+    "why": "Só há sinais de oferta de terceiros; nenhuma compra da Clau."
+   },
+   "implStatus": "documento",
+   "maturity": "documental",
+   "dependencies": [
+    "Capacidade dos founders (3–8h por relatório)",
+    "Termos, IVA, reembolso"
+   ],
+   "risks": [
+    "Custo de entrega acima do preço",
+    "Concorrer em preço com inspeção que tem responsabilidade profissional"
+   ],
+   "nextExperiment": "Oferecer o relatório com preço e escopo claros a 15 leads qualificados; medir compras, horas e satisfação.",
+   "advanceCriteria": "Avançar se ≥3 compras e entrega em horas sustentáveis. Parar se ninguém paga ou se o custo supera a receita.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-triage",
+    "opp-val-expert",
+    "opp-acq-diligence"
+   ],
+   "offers": [
+    "off-location-report",
+    "off-license-fit"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "sinal de oferta",
+    "concorrencia": "moderada",
+    "tese": "alta",
+    "viabilidade": "média",
+    "dados": "parciais",
+    "capacidade": "baixa",
+    "recorrencia": "baixo"
+   },
+   "criteriaWhy": {
+    "capacidade": "20h/semana combinadas é premissa histórica a confirmar (DV XIV §6)."
+   },
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-val-expert",
+   "name": "Expert Review com técnico parceiro",
+   "area": "validate",
+   "layers": [
+    "partners"
+   ],
+   "horizon": "agora",
+   "solutionType": "humano",
+   "audience": [
+    "com-local",
+    "traspaso"
+   ],
+   "problem": "Quando a dúvida é técnica, quero um profissional habilitado, sem ter de escolher às cegas.",
+   "value": "Encaminhamento qualificado com caso estruturado; escopo, responsável, preço e prazo aprovados antes.",
+   "outcome": "Hipótese: visitas técnicas mais curtas e decisões mais rápidas.",
+   "deliverables": [
+    "Encaminhamento a técnico",
+    "Visita quando necessária"
+   ],
+   "revenueModel": "Sob orçamento (parceiro)",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "r27",
+     "loc": "MIB Arquitectura",
+     "cls": "C",
+     "text": "€400 visita + estudo; €600–1.500 por certificação/projeto (anunciados)."
+    },
+    {
+     "src": "r28",
+     "loc": "Atrio",
+     "cls": "C",
+     "text": "Estudo de viabilidade técnica e urbanística anunciado."
+    },
+    {
+     "src": "dr",
+     "loc": "§21",
+     "cls": "H",
+     "text": "Teste: 3–5 parceiros revisam exemplos e acordam escopo."
+    }
+   ],
+   "evidenceLevel": "C",
+   "confidence": {
+    "level": "media",
+    "why": "Oferta profissional existe; parceria com a Clau não."
+   },
+   "implStatus": "nao-iniciado",
+   "maturity": "documental",
+   "dependencies": [
+    "Rede de 3–5 técnicos",
+    "Seguro e responsabilidade civil",
+    "Política de comissões transparente"
+   ],
+   "risks": [
+    "Conflito de interesse em indicações",
+    "Dependência de poucos parceiros"
+   ],
+   "nextExperiment": "Recrutar 3–5 técnicos e acordar escopo, responsabilidade, prazo e custo em exemplos reais.",
+   "advanceCriteria": "Avançar com ≥3 parceiros e escopo acordado.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-checklist",
+    "opp-part-network",
+    "opp-build-adapt"
+   ],
+   "offers": [
+    "off-expert-review"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "sinal de oferta",
+    "concorrencia": "forte",
+    "tese": "alta",
+    "viabilidade": "média",
+    "dados": "desconhecido",
+    "capacidade": "média",
+    "recorrencia": "baixo"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-val-history",
+   "name": "Histórico comercial do local",
+   "area": "validate",
+   "layers": [
+    "intelligence"
+   ],
+   "horizon": "proximo",
+   "solutionType": "digital",
+   "audience": [
+    "com-local",
+    "traspaso",
+    "sem-local"
+   ],
+   "problem": "Quando avalio um local, quero saber o que já funcionou ali e quanto tempo ficou vazio.",
+   "value": "Linha do tempo do censo por unidade, com aviso explícito de que censo não é licença nem estabelecimento ativo.",
+   "outcome": "Hipótese: perguntas melhores ao proprietário.",
+   "deliverables": [
+    "Timeline do censo",
+    "Atividades anteriores"
+   ],
+   "revenueModel": "Embutido",
+   "payer": "—",
+   "evidence": [
+    {
+     "src": "r1",
+     "loc": "Censo planta baixa 2024",
+     "cls": "A",
+     "text": "61.875 locais ativos e 6.149 vazios em 2024."
+    },
+    {
+     "src": "dr",
+     "loc": "§16",
+     "cls": "H",
+     "text": "Histórico + mapa comercial: MVP de apoio; visor existente."
+    }
+   ],
+   "evidenceLevel": "A",
+   "confidence": {
+    "level": "media",
+    "why": "Dados públicos disponíveis; valor diferencial limitado pelo visor municipal."
+   },
+   "implStatus": "prototipo",
+   "maturity": "documental",
+   "dependencies": [
+    "Censo atualizado"
+   ],
+   "risks": [
+    "Confundir dado histórico com atividade atual ou licença vigente"
+   ],
+   "nextExperiment": "Observar se o histórico muda perguntas ou decisões nas análises acompanhadas.",
+   "advanceCriteria": "Manter como apoio se for usado; não vender isoladamente.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-triage",
+    "opp-disc-neighborhood"
+   ],
+   "offers": [],
+   "criteria": {
+    "gravidade": "média",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "forte",
+    "tese": "média",
+    "viabilidade": "alta",
+    "dados": "disponíveis",
+    "capacidade": "alta",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {
+    "concorrencia": "Visor do Cens Comercial municipal já oferece censo, mapa e exportação [15,33]."
+   },
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-find-import",
+   "name": "Entrada por endereço ou link de anúncio",
+   "area": "find",
+   "layers": [
+    "intelligence",
+    "workspace"
+   ],
+   "horizon": "agora",
+   "solutionType": "digital",
+   "audience": [
+    "com-local",
+    "traspaso"
+   ],
+   "problem": "Quando vejo um anúncio, quero analisá-lo sem reescrever tudo.",
+   "value": "Colar endereço ou link e confirmar manualmente unidade, preço declarado e atividade; nada é copiado sem autorização.",
+   "outcome": "Hipótese: menor atrito até a primeira resposta útil.",
+   "deliverables": [
+    "Importação manual",
+    "Confirmação de unidade"
+   ],
+   "revenueModel": "Gratuito",
+   "payer": "—",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§17 Dados",
+     "cls": "H",
+     "text": "Anúncios: feed autorizado ou entrada manual; não assumir disponibilidade."
+    },
+    {
+     "src": "dr",
+     "loc": "§18 Jornada",
+     "cls": "H",
+     "text": "Passo 1 da jornada recomendada: buscar endereço ou colar anúncio."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "media",
+    "why": "Coerente com a jornada recomendada; não testado."
+   },
+   "implStatus": "prototipo",
+   "maturity": "documental",
+   "dependencies": [
+    "Regras de uso de anúncios"
+   ],
+   "risks": [
+    "Copiar conteúdo de portais sem autorização"
+   ],
+   "nextExperiment": "Tempo até o primeiro insight em teste com 5 pessoas que têm anúncio real.",
+   "advanceCriteria": "Avançar se a maioria chega a uma resposta útil sem ajuda.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-triage",
+    "opp-find-compare"
+   ],
+   "offers": [
+    "off-explore"
+   ],
+   "criteria": {
+    "gravidade": "média",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "fraca",
+    "tese": "alta",
+    "viabilidade": "alta",
+    "dados": "parciais",
+    "capacidade": "alta",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-find-compare",
+   "name": "Comparação leve de locais",
+   "area": "find",
+   "layers": [
+    "workspace"
+   ],
+   "horizon": "agora",
+   "solutionType": "digital",
+   "audience": [
+    "com-local",
+    "sem-local"
+   ],
+   "problem": "Quando comparo imóveis, quero critérios consistentes, para tomar uma decisão defensável.",
+   "value": "Mesmo conceito, mesmas premissas, lado a lado: o que pesa contra e o que falta verificar em cada um.",
+   "outcome": "Hipótese: decisão mais rápida entre dois ou três candidatos.",
+   "deliverables": [
+    "Compare (digital)",
+    "Compare (pack)"
+   ],
+   "revenueModel": "Gratuito leve; pack pontual",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§06 Dor 4",
+     "cls": "H",
+     "text": "Comparar imóveis: critérios inconsistentes, planilhas e notas. Alta a testar."
+    },
+    {
+     "src": "dr",
+     "loc": "§16",
+     "cls": "H",
+     "text": "Comparação de locais: MVP leve."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Dor plausível sem relatos diretos suficientes."
+   },
+   "implStatus": "prototipo",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Mesmo método para todos os locais"
+   ],
+   "risks": [
+    "Falsos rankings"
+   ],
+   "nextExperiment": "Teste de tarefa: comparar dois locais com e sem a vista de comparação.",
+   "advanceCriteria": "Avançar se melhora decisão ou tempo de forma observável.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-scenarios",
+    "opp-find-import"
+   ],
+   "offers": [
+    "off-compare"
+   ],
+   "criteria": {
+    "gravidade": "média",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "alta",
+    "viabilidade": "alta",
+    "dados": "desconhecido",
+    "capacidade": "alta",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-find-finder",
+   "name": "Finder: busca por bairro, endereço e conceito",
+   "area": "find",
+   "layers": [
+    "intelligence"
+   ],
+   "horizon": "proximo",
+   "solutionType": "digital",
+   "audience": [
+    "sem-local",
+    "primeiro"
+   ],
+   "problem": "Quando ainda não tenho local, quero saber onde procurar, para não visitar às cegas.",
+   "value": "Busca universal + mapa real com contexto de atividade; porta de entrada, não promessa central.",
+   "outcome": "Hipótese: aquisição orgânica para a triagem.",
+   "deliverables": [
+    "Finder",
+    "Explore"
+   ],
+   "revenueModel": "Gratuito",
+   "payer": "—",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§12",
+     "cls": "A",
+     "text": "AMB e visor municipal já oferecem buscador e mapa [14,15]."
+    },
+    {
+     "src": "dr",
+     "loc": "§16",
+     "cls": "H",
+     "text": "Neighborhood Passport / Finder: teste de descoberta."
+    }
+   ],
+   "evidenceLevel": "A",
+   "confidence": {
+    "level": "baixa",
+    "why": "Alternativas públicas fortes; diferenciação por contexto ainda não testada."
+   },
+   "implStatus": "prototipo",
+   "maturity": "documental",
+   "dependencies": [
+    "Mapa base",
+    "Cobertura de dados"
+   ],
+   "risks": [
+    "Competir com o visor municipal em vez de complementar"
+   ],
+   "nextExperiment": "Teste com e sem mapa em tarefa de comparação (DR §21).",
+   "advanceCriteria": "Manter se o mapa melhora a decisão de forma observável.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-disc-neighborhood",
+    "opp-find-import"
+   ],
+   "offers": [
+    "off-explore"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "forte",
+    "tese": "média",
+    "viabilidade": "alta",
+    "dados": "disponíveis",
+    "capacidade": "alta",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-find-consulting",
+   "name": "Consultoria Find (critérios e shortlist)",
+   "area": "find",
+   "layers": [
+    "consulting"
+   ],
+   "horizon": "proximo",
+   "solutionType": "humano",
+   "audience": [
+    "sem-local",
+    "primeiro",
+    "estrangeiro"
+   ],
+   "problem": "Quando não sei por onde começar, quero alguém que me ajude a definir critérios e filtrar locais.",
+   "value": "Location brief, até três microzonas e triagem de até cinco locais trazidos pelo cliente ou agência.",
+   "outcome": "Hipótese: menos visitas improdutivas.",
+   "deliverables": [
+    "Location brief",
+    "Shortlist"
+   ],
+   "revenueModel": "Pontual",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dv-xiv",
+     "loc": "§3 Find",
+     "cls": "H",
+     "text": "Escopo piloto proposto pelos founders."
+    },
+    {
+     "src": "dr",
+     "loc": "§18",
+     "cls": "H",
+     "text": "Find: piloto; verificar diferenciação frente à OAE."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Direção dos founders; OAE oferece orientação de localização gratuita [11]."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Parecer AICAT sobre o escopo"
+   ],
+   "risks": [
+    "Ser lido como intermediação imobiliária"
+   ],
+   "nextExperiment": "Oferecer piloto a 2–3 pessoas sem local e comparar com o que a OAE entrega.",
+   "advanceCriteria": "Avançar se o cliente percebe diferença clara frente à OAE e paga.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-find-finder",
+    "opp-disc-market"
+   ],
+   "offers": [
+    "off-find"
+   ],
+   "criteria": {
+    "gravidade": "média",
+    "frequencia": "desconhecida",
+    "pagamento": "hipotética",
+    "concorrencia": "forte",
+    "tese": "média",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "média",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-find-feeds",
+   "name": "Feeds autorizados de oportunidades",
+   "area": "find",
+   "layers": [
+    "partners"
+   ],
+   "horizon": "futuro",
+   "solutionType": "b2b",
+   "audience": [
+    "com-local",
+    "profissionais"
+   ],
+   "problem": "Quando procuro local, quero ver candidatos já analisáveis.",
+   "value": "Integração com feeds licenciados de agências ou portais, com análise da Clau por cima.",
+   "outcome": "Hipótese: mais entradas qualificadas.",
+   "deliverables": [
+    "Feed licenciado"
+   ],
+   "revenueModel": "A definir",
+   "payer": "A definir",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§17",
+     "cls": "H",
+     "text": "Feed autorizado ou entrada manual; não assumir disponibilidade."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Sem acordo nem direito de uso."
+   },
+   "implStatus": "nao-iniciado",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Acordos de licença",
+    "Parecer jurídico"
+   ],
+   "risks": [
+    "Virar portal de anúncios",
+    "Presumir direito de intermediação"
+   ],
+   "nextExperiment": "Conversa exploratória com 1–2 agências sobre interesse e condições.",
+   "advanceCriteria": "Avançar só com licença escrita.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-find-import",
+    "opp-b2b-agency"
+   ],
+   "offers": [],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "forte",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "ausentes",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-disc-neighborhood",
+   "name": "Neighborhood Passport",
+   "area": "discover",
+   "layers": [
+    "intelligence",
+    "media"
+   ],
+   "horizon": "proximo",
+   "solutionType": "digital",
+   "audience": [
+    "sem-local",
+    "primeiro",
+    "estrangeiro"
+   ],
+   "problem": "Quando não sei em que zona abrir, quero entender bairros com dados verificáveis.",
+   "value": "Perfil de bairro com mix comercial, histórico e contexto, cada número com fonte e data.",
+   "outcome": "Hipótese: entrada orgânica e conteúdo reaproveitável.",
+   "deliverables": [
+    "Neighborhood Passport",
+    "Mapa"
+   ],
+   "revenueModel": "Gratuito",
+   "payer": "—",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§06 Dor 1",
+     "cls": "B",
+     "text": "Não saber em que zona abrir: pesquisa dispersa [18]. Alta."
+    },
+    {
+     "src": "r15",
+     "loc": "Visor do Cens Comercial",
+     "cls": "A",
+     "text": "Mapa, filtros e indicadores públicos já existem."
+    }
+   ],
+   "evidenceLevel": "B",
+   "confidence": {
+    "level": "media",
+    "why": "Dor relatada; alternativa pública forte."
+   },
+   "implStatus": "prototipo",
+   "maturity": "documental",
+   "dependencies": [
+    "Dados de censo e demografia"
+   ],
+   "risks": [
+    "Mapa ≠ vantagem competitiva"
+   ],
+   "nextExperiment": "Teste de descoberta com 5 exploradores sem local.",
+   "advanceCriteria": "Manter se leva à triagem de um local.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-find-finder",
+    "opp-media-content",
+    "opp-disc-market"
+   ],
+   "offers": [
+    "off-explore"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "forte",
+    "tese": "média",
+    "viabilidade": "alta",
+    "dados": "disponíveis",
+    "capacidade": "alta",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-disc-market",
+   "name": "Market Discovery (¿Dónde abrir?)",
+   "area": "discover",
+   "layers": [
+    "intelligence",
+    "consulting"
+   ],
+   "horizon": "proximo",
+   "solutionType": "hibrido",
+   "audience": [
+    "sem-local",
+    "primeiro"
+   ],
+   "problem": "Quando tenho um conceito, quero comparar microzonas antes de procurar imóveis.",
+   "value": "Um conceito e até três microzonas: oferta concorrente e complementar, demanda observável, riscos e critérios.",
+   "outcome": "Hipótese: busca mais focada.",
+   "deliverables": [
+    "Market Discovery"
+   ],
+   "revenueModel": "Pontual",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dv-xiii",
+     "loc": "§3",
+     "cls": "H",
+     "text": "Pack fase 2, €249 piloto (hipótese)."
+    },
+    {
+     "src": "dr",
+     "loc": "§06 Dor 2",
+     "cls": "H",
+     "text": "Oferta vs. demanda: confundir poucos concorrentes com oportunidade."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Sem evidência de pagamento; risco de inferir demanda."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Dados de entorno validados"
+   ],
+   "risks": [
+    "Inferir demanda a partir de ausência de concorrentes"
+   ],
+   "nextExperiment": "Fazer 2 estudos manuais e medir se mudam a busca.",
+   "advanceCriteria": "Avançar se o cliente usa os critérios na busca real.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-disc-neighborhood",
+    "opp-disc-demand"
+   ],
+   "offers": [
+    "off-market-discovery"
+   ],
+   "criteria": {
+    "gravidade": "média",
+    "frequencia": "desconhecida",
+    "pagamento": "hipotética",
+    "concorrencia": "moderada",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "parciais",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-disc-demand",
+   "name": "Demanda avançada: footfall, isócronas, lacunas",
+   "area": "discover",
+   "layers": [
+    "intelligence"
+   ],
+   "horizon": "futuro",
+   "solutionType": "digital",
+   "audience": [
+    "sem-local",
+    "rede"
+   ],
+   "problem": "Quando escolho zona, quero saber quanta gente passa e quem está perto.",
+   "value": "Contagens de mobilidade com sensor, data e distância; isócronas só com roteamento real; lacunas sem inferir demanda.",
+   "outcome": "Hipótese: comparação de áreas equivalentes.",
+   "deliverables": [
+    "Camadas de mobilidade",
+    "Isócronas"
+   ],
+   "revenueModel": "A definir",
+   "payer": "A definir",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§17",
+     "cls": "A",
+     "text": "Aforos de veículos/bicicletas com cobertura localizada [29,30]; sem base universal de pedestres."
+    },
+    {
+     "src": "dr",
+     "loc": "§16",
+     "cls": "H",
+     "text": "Footfall/isócronas/lacunas: experimentos posteriores (P2)."
+    }
+   ],
+   "evidenceLevel": "A",
+   "confidence": {
+    "level": "baixa",
+    "why": "Dados parciais; valor não validado."
+   },
+   "implStatus": "prototipo",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Fornecedor licenciado de pedestres",
+    "Serviço de roteamento"
+   ],
+   "risks": [
+    "Granularidade insuficiente",
+    "Custo de dados acima da receita"
+   ],
+   "nextExperiment": "Checar cobertura e custo de 1–2 fornecedores licenciados.",
+   "advanceCriteria": "Investir só com cobertura, licença e evidência de valor.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-disc-market",
+    "opp-expd-territory"
+   ],
+   "offers": [],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "moderada",
+    "tese": "baixa",
+    "viabilidade": "baixa",
+    "dados": "parciais",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-acq-diligence",
+   "name": "Due diligence assistida de traspaso",
+   "area": "acquire",
+   "layers": [
+    "consulting",
+    "partners"
+   ],
+   "horizon": "agora",
+   "solutionType": "humano",
+   "audience": [
+    "traspaso"
+   ],
+   "problem": "Quando negocio um traspaso, quero verificar o que recebo, para pagar um valor justificável.",
+   "value": "Checklist documental, dossiê econômico/operacional e coordenação de advogado, gestoría e técnico habilitados.",
+   "outcome": "Hipótese: menos pagamentos por direitos ou ativos não confirmados.",
+   "deliverables": [
+    "Checklist de traspaso",
+    "Dossiê de riscos",
+    "Plano de regularização"
+   ],
+   "revenueModel": "Pontual",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§06 Dor 5",
+     "cls": "B",
+     "text": "Direito incluído no traspaso: risco de pagar por título ou cessão mal compreendida [17,20]."
+    },
+    {
+     "src": "r12",
+     "loc": "Barcelona Activa — Transmisión",
+     "cls": "A",
+     "text": "Apoio público de transmissão já existe."
+    },
+    {
+     "src": "r26",
+     "loc": "betevé 2026",
+     "cls": "B",
+     "text": "Reempresa e acompanhamento funcionam em casos de sucessão."
+    }
+   ],
+   "evidenceLevel": "B",
+   "confidence": {
+    "level": "media",
+    "why": "Risco documentado; alternativas públicas fortes."
+   },
+   "implStatus": "documento",
+   "maturity": "documental",
+   "dependencies": [
+    "Parecer jurídico (AICAT, escopo)",
+    "Advogado e gestoría parceiros"
+   ],
+   "risks": [
+    "Ser enquadrado como mediação imobiliária",
+    "Responsabilidade por omissões"
+   ],
+   "nextExperiment": "Entrevistar 4 compradores de traspaso (DR §19) e oferecer 1–2 pilotos com escopo jurídico validado.",
+   "advanceCriteria": "Avançar com parecer favorável e ≥1 compra piloto entregue com qualidade.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-triage",
+    "opp-val-report",
+    "opp-part-network"
+   ],
+   "offers": [
+    "off-acquire",
+    "off-expert-review"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "hipotética",
+    "concorrencia": "forte",
+    "tese": "alta",
+    "viabilidade": "média",
+    "dados": "desconhecido",
+    "capacidade": "média",
+    "recorrencia": "baixo"
+   },
+   "criteriaWhy": {
+    "concorrencia": "Barcelona Activa e Reempresa acompanham transmissões [12,13]."
+   },
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-acq-contract",
+   "name": "Revisão de contrato e renovação",
+   "area": "acquire",
+   "layers": [
+    "partners"
+   ],
+   "horizon": "proximo",
+   "solutionType": "humano",
+   "audience": [
+    "com-local",
+    "traspaso",
+    "existente"
+   ],
+   "problem": "Quando vou assinar, quero entender cessão, condições e saída.",
+   "value": "Checklist de pontos críticos e encaminhamento a advogado; a Clau não substitui parecer.",
+   "outcome": "Hipótese: menos cláusulas surpresa.",
+   "deliverables": [
+    "Checklist contratual",
+    "Encaminhamento jurídico"
+   ],
+   "revenueModel": "Pontual (parceiro)",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§06 Dor 7",
+     "cls": "B",
+     "text": "Contrato e renovação: aumento de aluguel ou não renovação [21,24,35]."
+    }
+   ],
+   "evidenceLevel": "B",
+   "confidence": {
+    "level": "media",
+    "why": "Relatos de imprensa; dor de quem já opera também."
+   },
+   "implStatus": "nao-iniciado",
+   "maturity": "documental",
+   "dependencies": [
+    "Advogado parceiro"
+   ],
+   "risks": [
+    "Aconselhamento jurídico não habilitado"
+   ],
+   "nextExperiment": "Validar com 1–2 advogados o que um checklist pode cobrir.",
+   "advanceCriteria": "Avançar se advogados endossam o escopo.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-acq-diligence",
+    "opp-part-network"
+   ],
+   "offers": [
+    "off-acquire"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "forte",
+    "tese": "alta",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-build-adapt",
+   "name": "Avaliação de adaptação e orçamento total",
+   "area": "build",
+   "layers": [
+    "partners",
+    "consulting"
+   ],
+   "horizon": "proximo",
+   "solutionType": "hibrido",
+   "audience": [
+    "com-local",
+    "traspaso"
+   ],
+   "problem": "Quando planejo a obra, quero saber o que depende de inspeção, para evitar surpresas.",
+   "value": "Brief funcional, riscos de adaptação (exaustão, acessibilidade, instalações), orçamento de referência e gates antes de obras irreversíveis.",
+   "outcome": "Hipótese: menos estouro de escopo.",
+   "deliverables": [
+    "Brief funcional",
+    "Plano de transformação"
+   ],
+   "revenueModel": "Pontual",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§07 Dores 11–13",
+     "cls": "B",
+     "text": "Exaustão, acessibilidade e orçamento de obras: alta [6,17,28]."
+    },
+    {
+     "src": "r17",
+     "loc": "ARA 2025",
+     "cls": "B",
+     "text": "Casos Casa Fiero e Malparit: custos de implantação e atraso de obras."
+    }
+   ],
+   "evidenceLevel": "B",
+   "confidence": {
+    "level": "media",
+    "why": "Relatos fortes, majoritariamente restauração."
+   },
+   "implStatus": "documento",
+   "maturity": "documental",
+   "dependencies": [
+    "Arquitetos/engenheiros parceiros"
+   ],
+   "risks": [
+    "Atuar como responsável técnico sem habilitação"
+   ],
+   "nextExperiment": "Piloto com 1 cliente e 1 parceiro técnico.",
+   "advanceCriteria": "Avançar se o parceiro aceita a divisão de responsabilidades.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-expert",
+    "opp-op-playbook"
+   ],
+   "offers": [
+    "off-build",
+    "off-expert-review"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "moderada",
+    "tese": "média",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "baixa",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-build-coord",
+   "name": "Coordenação de obra e fornecedores",
+   "area": "build",
+   "layers": [
+    "partners"
+   ],
+   "horizon": "futuro",
+   "solutionType": "humano",
+   "audience": [
+    "com-local"
+   ],
+   "problem": "Quando a obra começa, quero alguém que coordene propostas, prazos e mudanças de escopo.",
+   "value": "Coordenação não técnica dentro do contrato; execução e certificação com profissionais habilitados.",
+   "outcome": "Hipótese: menos atraso.",
+   "deliverables": [
+    "Cronograma",
+    "Comparação de propostas"
+   ],
+   "revenueModel": "Pontual por fase",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dv-xiv",
+     "loc": "§3 Build",
+     "cls": "H",
+     "text": "Escopo proposto pelos founders."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Sem evidência própria; intensivo em tempo."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Parceiros",
+    "Capacidade"
+   ],
+   "risks": [
+    "Capacidade de 20h/semana insuficiente"
+   ],
+   "nextExperiment": "Não testar antes de Build piloto.",
+   "advanceCriteria": "—",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-build-adapt"
+   ],
+   "offers": [
+    "off-build",
+    "off-360"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "média",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "baixa",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-brand-strategy",
+   "name": "Estratégia e direção de marca",
+   "area": "brand",
+   "layers": [
+    "partners",
+    "media"
+   ],
+   "horizon": "futuro",
+   "solutionType": "hibrido",
+   "audience": [
+    "primeiro",
+    "existente"
+   ],
+   "problem": "Quando defino o conceito, quero posicionamento claro para o público do entorno.",
+   "value": "Conceito, público, naming e tom a partir da inteligência do entorno; produção com parceiros criativos.",
+   "outcome": "Hipótese: lançamento mais coerente.",
+   "deliverables": [
+    "Estratégia de marca",
+    "Brief de identidade"
+   ],
+   "revenueModel": "Pontual",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dv-xiv",
+     "loc": "§3 Brand",
+     "cls": "H",
+     "text": "Pode começar antes da reforma e avançar em paralelo."
+    },
+    {
+     "src": "dr",
+     "loc": "§18",
+     "cls": "H",
+     "text": "Brand: posterior."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Direção dos founders; pesquisa a coloca como posterior."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Parceiros criativos",
+    "Conceito validado"
+   ],
+   "risks": [
+    "Dispersar a tese inicial"
+   ],
+   "nextExperiment": "Nenhum agora; registrar pedidos espontâneos.",
+   "advanceCriteria": "Reavaliar quando houver pedidos de clientes de packs.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-disc-neighborhood",
+    "opp-exp-audit"
+   ],
+   "offers": [
+    "off-brand"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "forte",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-op-playbook",
+   "name": "Preparação operacional e playbook",
+   "area": "operate",
+   "layers": [
+    "consulting"
+   ],
+   "horizon": "proximo",
+   "solutionType": "humano",
+   "audience": [
+    "primeiro",
+    "existente"
+   ],
+   "problem": "Quando vou abrir, quero equipe, fornecedores e rotinas prontos.",
+   "value": "Modelo operacional, turnos, fornecedores, food cost quando pertinente, SOPs e KPIs iniciais.",
+   "outcome": "Hipótese: abertura com menos improviso.",
+   "deliverables": [
+    "Playbook operacional",
+    "Checklist de abertura"
+   ],
+   "revenueModel": "Pontual",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§07 Dor 17",
+     "cls": "B",
+     "text": "Custos operacionais pressionam margem [5,34]."
+    },
+    {
+     "src": "dv-xiv",
+     "loc": "§6",
+     "cls": "H",
+     "text": "Testar Operate como terceira oferta com experiência de Fran."
+    }
+   ],
+   "evidenceLevel": "B",
+   "confidence": {
+    "level": "baixa",
+    "why": "Dor de margem documentada; demanda pela consultoria não."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Disponibilidade de Fran a confirmar"
+   ],
+   "risks": [
+    "Escopo grande para a capacidade atual"
+   ],
+   "nextExperiment": "Entrevistar 4 negócios abertos há 12–24 meses sobre a preparação.",
+   "advanceCriteria": "Avançar se aparecem lacunas pagáveis e recorrentes.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-exp-audit",
+    "opp-grow-growth",
+    "opp-build-adapt"
+   ],
+   "offers": [
+    "off-operate"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "moderada",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-exp-audit",
+   "name": "Experience Audit",
+   "area": "experience",
+   "layers": [
+    "consulting"
+   ],
+   "horizon": "investigacao",
+   "solutionType": "humano",
+   "audience": [
+    "existente"
+   ],
+   "problem": "Quando meu negócio já opera, quero entender onde a experiência de clientes e equipe falha.",
+   "value": "Observar a jornada, entrevistar gestores e equipe, revisar feedback; diagnóstico e prioridades.",
+   "outcome": "Hipótese: prioridades claras de melhoria. Não prometer aumento de faturamento.",
+   "deliverables": [
+    "Customer journey",
+    "Service blueprint",
+    "Diagnóstico"
+   ],
+   "revenueModel": "Pontual",
+   "payer": "Proprietário/gestor",
+   "evidence": [
+    {
+     "src": "dv-321",
+     "loc": "Modelo de serviço",
+     "cls": "H",
+     "text": "Proposta da equipe; a pesquisa secundária não prova a demanda."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Nenhuma evidência externa ainda; pesquisa pendente."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Entrevistas com proprietários, gestores e equipe"
+   ],
+   "risks": [
+    "Virar vigilância",
+    "Dispersar a tese de entrada"
+   ],
+   "nextExperiment": "Entrevistar proprietários e equipes sobre problemas recentes de atendimento, onboarding e rotatividade.",
+   "advanceCriteria": "Testar diagnóstico com 2–3 negócios interessados; avançar só com compras reais e percepção positiva da equipe.",
+   "owner": null,
+   "notes": "Incubada em Operate/Grow. Não entra na homepage nem no MVP de localização.",
+   "relations": [
+    "opp-exp-sprint",
+    "opp-op-playbook",
+    "opp-grow-growth"
+   ],
+   "offers": [
+    "off-exp-audit"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-exp-sprint",
+   "name": "Team & Service Sprint",
+   "area": "experience",
+   "layers": [
+    "consulting",
+    "workspace"
+   ],
+   "horizon": "investigacao",
+   "solutionType": "humano",
+   "audience": [
+    "existente",
+    "primeiro"
+   ],
+   "problem": "Quando formo ou renovo a equipe, quero padrões e treino prático construídos com as pessoas.",
+   "value": "Padrões de serviço, matriz de competências construída com a equipe, onboarding, role-play e coaching.",
+   "outcome": "Hipótese: consistência de serviço observada e melhor clareza para a equipe.",
+   "deliverables": [
+    "Playbook de serviço",
+    "Plano de desenvolvimento"
+   ],
+   "revenueModel": "Pontual",
+   "payer": "Proprietário/gestor",
+   "evidence": [
+    {
+     "src": "dv-321",
+     "loc": "Quatro pilares",
+     "cls": "H",
+     "text": "People & Talent e Training & Culture como pilares propostos."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Sem pesquisa externa."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Experience Audit validado",
+    "Consentimento e participação da equipe"
+   ],
+   "risks": [
+    "Rótulos fixos sobre pessoas",
+    "Decisões de RH automatizadas"
+   ],
+   "nextExperiment": "Só depois do Audit; medir satisfação de equipe e cliente.",
+   "advanceCriteria": "Avançar com interesse por continuidade e custo de entrega conhecido.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-exp-audit",
+    "opp-exp-coach"
+   ],
+   "offers": [
+    "off-exp-sprint"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-exp-coach",
+   "name": "Workspace de serviço e AI Coach",
+   "area": "experience",
+   "layers": [
+    "workspace",
+    "intelligence"
+   ],
+   "horizon": "futuro",
+   "solutionType": "digital",
+   "audience": [
+    "existente"
+   ],
+   "problem": "Quando treino a equipe, quero materiais e simulações adaptados ao meu negócio.",
+   "value": "Playbook digital, microtreinamentos e simulações; AI sintetiza feedback anonimizado. Nunca infere personalidade, emoções ou ranqueia pessoas.",
+   "outcome": "Hipótese.",
+   "deliverables": [
+    "Playbook digital",
+    "Biblioteca de microtreinos"
+   ],
+   "revenueModel": "Recorrente",
+   "payer": "Proprietário/gestor",
+   "evidence": [
+    {
+     "src": "dv-321",
+     "loc": "Evolução digital",
+     "cls": "H",
+     "text": "Futuro; consultar especialistas antes de uso laboral."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Nenhuma evidência."
+   },
+   "implStatus": "nao-iniciado",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Serviço humano validado",
+    "Base legal e privacidade"
+   ],
+   "risks": [
+    "Vigilância",
+    "Inferência de emoções",
+    "Decisões automatizadas de RH"
+   ],
+   "nextExperiment": "Nenhum agora.",
+   "advanceCriteria": "Só depois de Sprint validado.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-exp-sprint",
+    "opp-ws-project"
+   ],
+   "offers": [],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "médio"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-grow-growth",
+   "name": "Growth: acompanhamento pós-abertura",
+   "area": "grow",
+   "layers": [
+    "consulting"
+   ],
+   "horizon": "futuro",
+   "solutionType": "humano",
+   "audience": [
+    "existente"
+   ],
+   "problem": "Quando o negócio já abriu, quero alguém que acompanhe indicadores e proponha melhorias.",
+   "value": "Revisão periódica de indicadores, desvios e plano de melhoria; sem gestão diária.",
+   "outcome": "Hipótese: receita recorrente somente com valor comprovado.",
+   "deliverables": [
+    "Revisão mensal",
+    "Plano de melhoria"
+   ],
+   "revenueModel": "Recorrente",
+   "payer": "Proprietário",
+   "evidence": [
+    {
+     "src": "dv-xiv",
+     "loc": "Growth",
+     "cls": "H",
+     "text": "Opcional pós-abertura, 4–8h/mês (hipótese)."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Sem evidência de demanda."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Clientes de Operate"
+   ],
+   "risks": [
+    "Dependência artificial"
+   ],
+   "nextExperiment": "Oferecer a clientes de pilotos anteriores.",
+   "advanceCriteria": "Avançar com renovação espontânea.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-op-playbook",
+    "opp-exp-audit",
+    "opp-grow-feedback"
+   ],
+   "offers": [
+    "off-growth",
+    "off-exp-partner"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "alto"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-grow-feedback",
+   "name": "Feedback agregado e indicadores",
+   "area": "grow",
+   "layers": [
+    "workspace"
+   ],
+   "horizon": "futuro",
+   "solutionType": "digital",
+   "audience": [
+    "existente"
+   ],
+   "problem": "Quando opero, quero ver satisfação e recorrência sem montar planilhas.",
+   "value": "Indicadores agregados e anonimizados (CSAT, resolução de reclamações, espera) comparados com linha de base.",
+   "outcome": "Hipótese.",
+   "deliverables": [
+    "Painel de indicadores"
+   ],
+   "revenueModel": "Recorrente",
+   "payer": "Proprietário",
+   "evidence": [
+    {
+     "src": "dv-321",
+     "loc": "Indicadores para pilotos",
+     "cls": "H",
+     "text": "Comparar linha de base; evitar metas individuais punitivas."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Nenhuma."
+   },
+   "implStatus": "nao-iniciado",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Integrações com ferramentas existentes"
+   ],
+   "risks": [
+    "Confundir correlação com causalidade"
+   ],
+   "nextExperiment": "Nenhum agora.",
+   "advanceCriteria": "—",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-grow-growth",
+    "opp-exp-coach"
+   ],
+   "offers": [],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "forte",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-expd-franchise",
+   "name": "Matching de franquias por requisitos",
+   "area": "expand",
+   "layers": [
+    "intelligence",
+    "partners"
+   ],
+   "horizon": "futuro",
+   "solutionType": "b2b",
+   "audience": [
+    "rede",
+    "primeiro"
+   ],
+   "problem": "Quando uma rede expande, quer locais que cumpram seus requisitos.",
+   "value": "Critérios da rede aplicados a locais e zonas; sem location sourcing nem intermediação.",
+   "outcome": "Hipótese.",
+   "deliverables": [
+    "Clau Expansion"
+   ],
+   "revenueModel": "Recorrente B2B",
+   "payer": "Franqueadora",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§16",
+     "cls": "H",
+     "text": "Franquias / previsão de vendas: adiar."
+    },
+    {
+     "src": "dv-i",
+     "loc": "Ideias adicionais",
+     "cls": "H",
+     "text": "Validar com 2–3 franqueadoras nas entrevistas."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Sem dados autorizados nem clientes."
+   },
+   "implStatus": "prototipo",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Dados autorizados de desempenho",
+    "Clientes reais"
+   ],
+   "risks": [
+    "Virar catálogo de franquias"
+   ],
+   "nextExperiment": "Incluir 2–3 franqueadoras nas entrevistas exploratórias.",
+   "advanceCriteria": "Avançar com interesse documentado e dados cedidos.",
+   "owner": null,
+   "notes": "O protótipo V4.x usa franquias fictícias; não são parceiros.",
+   "relations": [
+    "opp-expd-territory",
+    "opp-disc-demand"
+   ],
+   "offers": [
+    "off-pro-expansion"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "ausentes",
+    "capacidade": "a confirmar",
+    "recorrencia": "alto"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-expd-territory",
+   "name": "Pro Expansion: território e comparação de áreas",
+   "area": "expand",
+   "layers": [
+    "intelligence"
+   ],
+   "horizon": "futuro",
+   "solutionType": "b2b",
+   "audience": [
+    "rede"
+   ],
+   "problem": "Quando escolho a próxima unidade, quero comparar áreas com o mesmo método.",
+   "value": "Comparação contextual de áreas; previsão de vendas apenas com dados autorizados e validação externa.",
+   "outcome": "Hipótese.",
+   "deliverables": [
+    "Pro Expansion",
+    "Análises de território"
+   ],
+   "revenueModel": "Recorrente B2B",
+   "payer": "Rede",
+   "evidence": [
+    {
+     "src": "dv-xxxviii",
+     "loc": "SiteZeus",
+     "cls": "C",
+     "text": "Referência B2B de seleção de locais; modelos e cobertura em Barcelona não confirmados."
+    }
+   ],
+   "evidenceLevel": "C",
+   "confidence": {
+    "level": "baixa",
+    "why": "Existe mercado internacional; nada em Barcelona confirmado."
+   },
+   "implStatus": "nao-iniciado",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Dados licenciados"
+   ],
+   "risks": [
+    "Inventar probabilidade de sucesso"
+   ],
+   "nextExperiment": "Nenhum agora.",
+   "advanceCriteria": "—",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-expd-franchise",
+    "opp-disc-demand"
+   ],
+   "offers": [
+    "off-pro-expansion",
+    "off-api"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "moderada",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "ausentes",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-part-network",
+   "name": "Rede curada de parceiros",
+   "area": "validate",
+   "layers": [
+    "partners"
+   ],
+   "horizon": "agora",
+   "solutionType": "humano",
+   "audience": [
+    "com-local",
+    "traspaso",
+    "profissionais"
+   ],
+   "problem": "Quando preciso de um profissional, quero alguém confiável e um escopo claro.",
+   "value": "3–5 técnicos e juristas com escopo, responsabilidade, prazo e custo acordados; comissões informadas.",
+   "outcome": "Hipótese: canal de especialistas funciona.",
+   "deliverables": [
+    "Rede de parceiros",
+    "Termos de encaminhamento"
+   ],
+   "revenueModel": "Referral ou honorário (a definir)",
+   "payer": "A definir",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§21",
+     "cls": "H",
+     "text": "Teste: 3–5 parceiros revisam exemplos e orçamento."
+    },
+    {
+     "src": "dr",
+     "loc": "§07 Dor 18",
+     "cls": "B",
+     "text": "Confiança e coordenação: falar com diversos profissionais."
+    }
+   ],
+   "evidenceLevel": "B",
+   "confidence": {
+    "level": "baixa",
+    "why": "Nenhum parceiro confirmado."
+   },
+   "implStatus": "nao-iniciado",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Tempo de recrutamento"
+   ],
+   "risks": [
+    "Conflito de interesse"
+   ],
+   "nextExperiment": "Recrutar e acordar escopo com 3–5 profissionais.",
+   "advanceCriteria": "≥3 parceiros com escopo assinado.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-expert",
+    "opp-acq-diligence",
+    "opp-acq-contract"
+   ],
+   "offers": [
+    "off-expert-review"
+   ],
+   "criteria": {
+    "gravidade": "alta",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "alta",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "média",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-int-norms",
+   "name": "Normas versionadas",
+   "area": "validate",
+   "layers": [
+    "intelligence"
+   ],
+   "horizon": "proximo",
+   "solutionType": "digital",
+   "audience": [
+    "profissionais",
+    "com-local"
+   ],
+   "problem": "Quando a regra muda, quero saber se minha análise ainda vale.",
+   "value": "Cada norma com fonte, área geográfica, vigência, data de consulta e categoria de atividade.",
+   "outcome": "Hipótese: base para checklist e Pro Technical.",
+   "deliverables": [
+    "Base de normas versionada"
+   ],
+   "revenueModel": "Embutido / B2B",
+   "payer": "—",
+   "evidence": [
+    {
+     "src": "dr",
+     "loc": "§11",
+     "cls": "H",
+     "text": "Regulatory intelligence: versionar fonte, área, vigência e evidência."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "media",
+    "why": "Necessidade técnica clara; esforço contínuo."
+   },
+   "implStatus": "prototipo",
+   "maturity": "documental",
+   "dependencies": [
+    "Revisão por técnico"
+   ],
+   "risks": [
+    "Manutenção cara"
+   ],
+   "nextExperiment": "Mapear normas de 2 atividades e medir esforço de atualização.",
+   "advanceCriteria": "Avançar se o esforço é sustentável.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-checklist",
+    "opp-b2b-technical"
+   ],
+   "offers": [],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "alta",
+    "viabilidade": "média",
+    "dados": "parciais",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-int-export",
+   "name": "Exportação AI-readable e API/MCP",
+   "area": "validate",
+   "layers": [
+    "intelligence"
+   ],
+   "horizon": "futuro",
+   "solutionType": "b2b",
+   "audience": [
+    "profissionais"
+   ],
+   "problem": "Quando uso um agente de AI, quero dados estruturados e com proveniência.",
+   "value": "Export estruturado já no protótipo; API/MCP futuros, conforme direitos sobre os dados.",
+   "outcome": "Hipótese.",
+   "deliverables": [
+    "Export JSON",
+    "API/MCP"
+   ],
+   "revenueModel": "Licenciamento (futuro)",
+   "payer": "Empresa",
+   "evidence": [
+    {
+     "src": "dv-i",
+     "loc": "Direção proposta",
+     "cls": "H",
+     "text": "Moat = dados verificados e estruturados, legíveis por agentes."
+    },
+    {
+     "src": "dr",
+     "loc": "§17",
+     "cls": "H",
+     "text": "Modelo AI-ready."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Aposta de visão, sem demanda medida."
+   },
+   "implStatus": "prototipo",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Direitos sobre os dados"
+   ],
+   "risks": [
+    "Vender dado público como exclusivo"
+   ],
+   "nextExperiment": "Nenhum agora.",
+   "advanceCriteria": "—",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-val-evidence"
+   ],
+   "offers": [
+    "off-api"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "média",
+    "viabilidade": "desconhecida",
+    "dados": "parciais",
+    "capacidade": "a confirmar",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-media-content",
+   "name": "Conteúdo → análise gratuita",
+   "area": "discover",
+   "layers": [
+    "media"
+   ],
+   "horizon": "investigacao",
+   "solutionType": "hibrido",
+   "audience": [
+    "sem-local",
+    "primeiro",
+    "estrangeiro"
+   ],
+   "problem": "Quando penso em abrir, quero histórias reais da cidade que me ajudem a entender o que me espera.",
+   "value": "Formatos como «Este local fue…», «Barrio a barrio» e «Lo que el anuncio no dice» levando a uma análise gratuita.",
+   "outcome": "Hipótese: canal de aquisição.",
+   "deliverables": [
+    "Série de conteúdo",
+    "Newsletter/WhatsApp com consentimento"
+   ],
+   "revenueModel": "—",
+   "payer": "—",
+   "evidence": [
+    {
+     "src": "dv-322",
+     "loc": "Camadas",
+     "cls": "H",
+     "text": "Testar canal e conversão; não presumir comunidade ativa."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Sem dados de canal."
+   },
+   "implStatus": "nao-iniciado",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Tempo de produção"
+   ],
+   "risks": [
+    "Consumir a capacidade do núcleo"
+   ],
+   "nextExperiment": "Piloto de 4 semanas com uma série e medir pedidos de análise.",
+   "advanceCriteria": "Continuar se gera pedidos de análise qualificados.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-disc-neighborhood",
+    "opp-val-triage"
+   ],
+   "offers": [],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "média",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "baixa",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-ws-project",
+   "name": "Workspace Mi proyecto",
+   "area": "find",
+   "layers": [
+    "workspace"
+   ],
+   "horizon": "proximo",
+   "solutionType": "digital",
+   "audience": [
+    "com-local",
+    "traspaso",
+    "primeiro"
+   ],
+   "problem": "Quando o projeto avança, quero locais, documentos, decisões e próximos passos num só lugar.",
+   "value": "Salvar, comparar, anexar evidências, tarefas, responsáveis e orçamento.",
+   "outcome": "Hipótese: motivo para voltar.",
+   "deliverables": [
+    "Mi proyecto"
+   ],
+   "revenueModel": "Plus ou Project Pass (a testar)",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dv-xiv",
+     "loc": "§5",
+     "cls": "H",
+     "text": "Workspace proposto."
+    },
+    {
+     "src": "dr",
+     "loc": "§18",
+     "cls": "H",
+     "text": "Passos 4 e 6 da jornada: guardar, comparar, acompanhar."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Sem evidência de uso repetido."
+   },
+   "implStatus": "prototipo",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Contas e privacidade"
+   ],
+   "risks": [
+    "Construir antes do núcleo validado"
+   ],
+   "nextExperiment": "Medir retorno para nova análise nos pilotos.",
+   "advanceCriteria": "Avançar se há retorno espontâneo.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-find-compare",
+    "opp-exp-coach"
+   ],
+   "offers": [
+    "off-plus",
+    "off-pass"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "média",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "médio"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-b2b-technical",
+   "name": "Pro para engenheiros e arquitetos",
+   "area": "validate",
+   "layers": [
+    "intelligence"
+   ],
+   "horizon": "futuro",
+   "solutionType": "b2b",
+   "audience": [
+    "profissionais"
+   ],
+   "problem": "Quando preparo um estudo, quero normas e evidências organizadas para cada local.",
+   "value": "Consultas digitais, normas versionadas e dossiê compartilhável.",
+   "outcome": "Hipótese.",
+   "deliverables": [
+    "Clau Pro Technical"
+   ],
+   "revenueModel": "Recorrente",
+   "payer": "Escritório técnico",
+   "evidence": [
+    {
+     "src": "dv-xiii",
+     "loc": "§4 Pro",
+     "cls": "H",
+     "text": "€79/mês hipótese para entrevistas."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Sem entrevistas."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Normas versionadas"
+   ],
+   "risks": [
+    "Canibalizar parceiros"
+   ],
+   "nextExperiment": "Incluir 2 técnicos nas entrevistas (DR §19).",
+   "advanceCriteria": "Avançar com uso repetido declarado e piloto pago.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-int-norms",
+    "opp-part-network"
+   ],
+   "offers": [
+    "off-pro-technical"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "média",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "alto"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-b2b-agency",
+   "name": "Pro para agências imobiliárias",
+   "area": "find",
+   "layers": [
+    "partners"
+   ],
+   "horizon": "futuro",
+   "solutionType": "b2b",
+   "audience": [
+    "profissionais"
+   ],
+   "problem": "Quando a agência apresenta um local, quer um passaporte compartilhável que responda às dúvidas do comprador.",
+   "value": "Passaportes compartilháveis; a agência mantém anúncio, lead e negociação.",
+   "outcome": "Hipótese.",
+   "deliverables": [
+    "Clau Pro Agency"
+   ],
+   "revenueModel": "Recorrente",
+   "payer": "Agência",
+   "evidence": [
+    {
+     "src": "dv-xiii",
+     "loc": "§4 Pro",
+     "cls": "H",
+     "text": "€149/mês hipótese para entrevistas."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Sem entrevistas; risco de independência."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Parecer jurídico"
+   ],
+   "risks": [
+    "Perder independência frente ao comprador"
+   ],
+   "nextExperiment": "Uma conversa exploratória com agência.",
+   "advanceCriteria": "Avançar só se não comprometer a independência.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-find-feeds"
+   ],
+   "offers": [
+    "off-pro-agency"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "baixa",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "a confirmar",
+    "recorrencia": "alto"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  },
+  {
+   "id": "opp-360",
+   "name": "Clau 360: coordenação de módulos",
+   "area": "build",
+   "layers": [
+    "consulting"
+   ],
+   "horizon": "futuro",
+   "solutionType": "hibrido",
+   "audience": [
+    "primeiro",
+    "com-local"
+   ],
+   "problem": "Quando o projeto é grande, quero alguém que coordene os módulos que escolhi.",
+   "value": "Gestão de projeto sobre módulos selecionados, por fases; se a viabilidade falhar, não avança automaticamente.",
+   "outcome": "Hipótese.",
+   "deliverables": [
+    "Plano por fases",
+    "Milestones"
+   ],
+   "revenueModel": "Pontual por fases",
+   "payer": "Empreendedor",
+   "evidence": [
+    {
+     "src": "dv-xiv",
+     "loc": "§4 360",
+     "cls": "H",
+     "text": "A partir de €4.900 (hipótese); até 60h internas."
+    }
+   ],
+   "evidenceLevel": "H",
+   "confidence": {
+    "level": "baixa",
+    "why": "Capacidade atual não comporta."
+   },
+   "implStatus": "documento",
+   "maturity": "hipotese",
+   "dependencies": [
+    "Capacidade",
+    "Parceiros",
+    "Parecer jurídico"
+   ],
+   "risks": [
+    "Prometer prazo sem capacidade"
+   ],
+   "nextExperiment": "Nenhum agora.",
+   "advanceCriteria": "Só depois de ≥2 módulos validados.",
+   "owner": null,
+   "notes": "",
+   "relations": [
+    "opp-acq-diligence",
+    "opp-build-adapt",
+    "opp-op-playbook"
+   ],
+   "offers": [
+    "off-360"
+   ],
+   "criteria": {
+    "gravidade": "desconhecida",
+    "frequencia": "desconhecida",
+    "pagamento": "desconhecida",
+    "concorrencia": "desconhecida",
+    "tese": "média",
+    "viabilidade": "desconhecida",
+    "dados": "desconhecido",
+    "capacidade": "baixa",
+    "recorrencia": "desconhecido"
+   },
+   "criteriaWhy": {},
+   "priority": false,
+   "custom": false
+  }
+ ],
+ "pains": [
+  {
+   "id": "dor-01",
+   "n": 1,
+   "name": "Não saber em que zona abrir",
+   "stage": "ideia",
+   "cls": "B",
+   "severity": "alta",
+   "workaround": "Pesquisa dispersa; visitas e conselhos informais.",
+   "refs": "[18]"
+  },
+  {
+   "id": "dor-02",
+   "n": 2,
+   "name": "Oferta vs. demanda",
+   "stage": "ideia",
+   "cls": "H",
+   "severity": "média",
+   "workaround": "Confundir poucos concorrentes com oportunidade; consulta ao censo.",
+   "refs": "[1,15]"
+  },
+  {
+   "id": "dor-03",
+   "n": 3,
+   "name": "Anúncio incompleto",
+   "stage": "busca",
+   "cls": "H",
+   "severity": "média",
+   "workaround": "Visitas improdutivas; confirmar unidade e dados com agente.",
+   "refs": "[6,14]"
+  },
+  {
+   "id": "dor-04",
+   "n": 4,
+   "name": "Comparar imóveis",
+   "stage": "busca",
+   "cls": "H",
+   "severity": "alta a testar",
+   "workaround": "Critérios inconsistentes; planilhas e notas.",
+   "refs": ""
+  },
+  {
+   "id": "dor-05",
+   "n": 5,
+   "name": "Direito incluído no traspaso",
+   "stage": "negociar",
+   "cls": "B",
+   "severity": "alta",
+   "workaround": "Risco de pagar por título ou cessão mal compreendida; advogado/técnico.",
+   "refs": "[17,20]"
+  },
+  {
+   "id": "dor-06",
+   "n": 6,
+   "name": "Faturamento do vendedor",
+   "stage": "negociar",
+   "cls": "H",
+   "severity": "alta a testar",
+   "workaround": "Informação assimétrica; solicitar contas e extratos autorizados.",
+   "refs": "[12]"
+  },
+  {
+   "id": "dor-07",
+   "n": 7,
+   "name": "Contrato e renovação",
+   "stage": "negociar",
+   "cls": "B",
+   "severity": "alta",
+   "workaround": "Aumento de aluguel ou não renovação; revisão contratual.",
+   "refs": "[21,24,35]"
+  },
+  {
+   "id": "dor-08",
+   "n": 8,
+   "name": "Uso urbanístico",
+   "stage": "investigar",
+   "cls": "A",
+   "severity": "alta",
+   "workaround": "Atividade incompatível; consulta municipal.",
+   "refs": "[6,7]"
+  },
+  {
+   "id": "dor-09",
+   "n": 9,
+   "name": "Regime e documentação",
+   "stage": "investigar",
+   "cls": "A",
+   "severity": "alta",
+   "workaround": "Escolher procedimento errado; OAE e profissional.",
+   "refs": "[6,8,10]"
+  },
+  {
+   "id": "dor-10",
+   "n": 10,
+   "name": "Prazo e atraso",
+   "stage": "investigar",
+   "cls": "A/B",
+   "severity": "alta",
+   "workaround": "Aluguel sem receita; cronograma e reserva de caixa.",
+   "refs": "[8,9,19]"
+  },
+  {
+   "id": "dor-11",
+   "n": 11,
+   "name": "Exaustão e ventilação",
+   "stage": "adaptar",
+   "cls": "A/C",
+   "severity": "alta",
+   "workaround": "Adequação física pode inviabilizar o projeto; visita técnica.",
+   "refs": "[6,28]"
+  },
+  {
+   "id": "dor-12",
+   "n": 12,
+   "name": "Acessibilidade e incêndio",
+   "stage": "adaptar",
+   "cls": "B",
+   "severity": "alta",
+   "workaround": "Obras e exigências inesperadas; técnico habilitado.",
+   "refs": "[17]"
+  },
+  {
+   "id": "dor-13",
+   "n": 13,
+   "name": "Orçamento de obras",
+   "stage": "adaptar",
+   "cls": "B",
+   "severity": "alta",
+   "workaround": "Escopo aumenta; obter vários orçamentos.",
+   "refs": "[17]"
+  },
+  {
+   "id": "dor-14",
+   "n": 14,
+   "name": "Financiamento",
+   "stage": "investigar",
+   "cls": "B",
+   "severity": "alta",
+   "workaround": "Capital próprio insuficiente; apoio OAE/banco.",
+   "refs": "[18]"
+  },
+  {
+   "id": "dor-15",
+   "n": 15,
+   "name": "Fundo de maneio",
+   "stage": "investigar",
+   "cls": "B/H",
+   "severity": "alta",
+   "workaround": "Capital consumido antes da abertura; cenários.",
+   "refs": "[9,19]"
+  },
+  {
+   "id": "dor-16",
+   "n": 16,
+   "name": "Receita e ponto de equilíbrio",
+   "stage": "investigar",
+   "cls": "B/H",
+   "severity": "alta",
+   "workaround": "Estimativa baseada em intuição; modelagem de sensibilidade.",
+   "refs": "[18,22]"
+  },
+  {
+   "id": "dor-17",
+   "n": 17,
+   "name": "Custos operacionais",
+   "stage": "abrir",
+   "cls": "B",
+   "severity": "alta",
+   "workaround": "Aluguel, equipe, energia e fornecedores pressionam margem.",
+   "refs": "[5,34]"
+  },
+  {
+   "id": "dor-18",
+   "n": 18,
+   "name": "Confiança e coordenação",
+   "stage": "negociar",
+   "cls": "B/H",
+   "severity": "alta",
+   "workaround": "Falar com diversos profissionais; pedir referências.",
+   "refs": "[12,17,18]"
+  },
+  {
+   "id": "dor-19",
+   "n": 19,
+   "name": "Idioma e adaptação",
+   "stage": "ideia",
+   "cls": "H",
+   "severity": "a validar",
+   "workaround": "Compreensão de termos e processos; tradução/assessoria.",
+   "refs": ""
+  },
+  {
+   "id": "dor-20",
+   "n": 20,
+   "name": "Marketing e operação",
+   "stage": "abrir",
+   "cls": "B/H",
+   "severity": "média",
+   "workaround": "Atrair e manter clientes; apoio especializado.",
+   "refs": "[23,26]"
+  }
+ ],
+ "journey": {
+  "stages": [
+   {
+    "id": "ideia",
+    "name": "Ideia e mercado",
+    "areas": [
+     "discover"
+    ],
+    "goal": "Definir conceito e zonas onde procurar.",
+    "decisions": [
+     "Que negócio abrir",
+     "Em que bairros procurar",
+     "Qual capital arriscar"
+    ],
+    "deliverables": [
+     "Neighborhood Passport",
+     "Critérios de busca"
+    ],
+    "offers": [
+     "off-explore",
+     "off-market-discovery",
+     "off-find"
+    ]
+   },
+   {
+    "id": "busca",
+    "name": "Busca do local",
+    "areas": [
+     "find"
+    ],
+    "goal": "Encontrar e descartar candidatos rápido.",
+    "decisions": [
+     "Que locais visitar",
+     "Quais descartar"
+    ],
+    "deliverables": [
+     "Finder",
+     "Shortlist",
+     "Comparação leve"
+    ],
+    "offers": [
+     "off-explore",
+     "off-find",
+     "off-compare"
+    ]
+   },
+   {
+    "id": "investigar",
+    "name": "Investigar antes de assinar",
+    "areas": [
+     "validate"
+    ],
+    "critical": true,
+    "goal": "Saber o que pode impedir a abertura e quanto custa esperar.",
+    "decisions": [
+     "Avançar, negociar ou desistir",
+     "O que precisa de técnico"
+    ],
+    "deliverables": [
+     "Location Passport",
+     "Checklist regulatório/técnico",
+     "Cenários",
+     "Evidências e lacunas"
+    ],
+    "offers": [
+     "off-license-fit",
+     "off-location-report",
+     "off-expert-review"
+    ],
+    "irreversible": "Sinal (arras), contrato ou pagamento de traspaso."
+   },
+   {
+    "id": "negociar",
+    "name": "Negociar e adquirir",
+    "areas": [
+     "acquire"
+    ],
+    "goal": "Verificar o que se compra e em que condições.",
+    "decisions": [
+     "Preço justificável",
+     "Condições do contrato",
+     "Quem revisa"
+    ],
+    "deliverables": [
+     "Checklist de traspaso",
+     "Dossiê de documentos"
+    ],
+    "offers": [
+     "off-acquire",
+     "off-expert-review"
+    ],
+    "irreversible": "Assinatura do contrato ou do traspaso."
+   },
+   {
+    "id": "adaptar",
+    "name": "Adaptar e reformar",
+    "areas": [
+     "build"
+    ],
+    "parallel": "abrir",
+    "goal": "Transformar o espaço com orçamento e prazo sob controle.",
+    "decisions": [
+     "Escopo de obra",
+     "Que proposta contratar"
+    ],
+    "deliverables": [
+     "Brief funcional",
+     "Plano de transformação"
+    ],
+    "offers": [
+     "off-build",
+     "off-expert-review"
+    ],
+    "irreversible": "Início de obras."
+   },
+   {
+    "id": "marca",
+    "name": "Marca e lançamento",
+    "areas": [
+     "brand"
+    ],
+    "parallel": "abrir",
+    "goal": "Posicionar o negócio para o público certo.",
+    "decisions": [
+     "Conceito e nome",
+     "Como lançar"
+    ],
+    "deliverables": [
+     "Estratégia de marca",
+     "Brief de identidade"
+    ],
+    "offers": [
+     "off-brand"
+    ]
+   },
+   {
+    "id": "abrir",
+    "name": "Preparar e abrir",
+    "areas": [
+     "operate"
+    ],
+    "goal": "Equipe, fornecedores e rotinas prontos.",
+    "decisions": [
+     "Modelo operacional",
+     "Equipe e turnos"
+    ],
+    "deliverables": [
+     "Playbook operacional",
+     "KPIs iniciais"
+    ],
+    "offers": [
+     "off-operate",
+     "off-exp-sprint"
+    ]
+   },
+   {
+    "id": "operar",
+    "name": "Operar e melhorar",
+    "areas": [
+     "experience",
+     "grow"
+    ],
+    "goal": "Melhorar a experiência e acompanhar resultados.",
+    "decisions": [
+     "O que corrigir primeiro",
+     "Que indicadores acompanhar"
+    ],
+    "deliverables": [
+     "Experience Audit",
+     "Rotina de melhoria"
+    ],
+    "offers": [
+     "off-growth",
+     "off-exp-audit",
+     "off-exp-partner"
+    ]
+   },
+   {
+    "id": "expandir",
+    "name": "Expandir",
+    "areas": [
+     "expand"
+    ],
+    "goal": "Replicar critérios em novas unidades.",
+    "decisions": [
+     "Onde abrir a próxima unidade"
+    ],
+    "deliverables": [
+     "Critérios de expansão",
+     "Comparação de áreas"
+    ],
+    "offers": [
+     "off-pro-expansion"
+    ]
+   }
+  ],
+  "paths": [
+   {
+    "id": "sem-local",
+    "name": "Pessoa sem local",
+    "entry": "ideia",
+    "stages": [
+     "ideia",
+     "busca",
+     "investigar",
+     "negociar",
+     "adaptar",
+     "marca",
+     "abrir",
+     "operar"
+    ],
+    "note": "Pode explorar bairros sem cadastro. Pode parar após a descoberta."
+   },
+   {
+    "id": "anuncio",
+    "name": "Com anúncio ou traspaso",
+    "entry": "investigar",
+    "stages": [
+     "investigar",
+     "negociar",
+     "adaptar",
+     "marca",
+     "abrir",
+     "operar"
+    ],
+    "note": "Entrada mais forte da tese: colar link ou endereço e descobrir o que pode impedir. Pode voltar à busca."
+   },
+   {
+    "id": "existente",
+    "name": "Negócio existente",
+    "entry": "operar",
+    "stages": [
+     "marca",
+     "abrir",
+     "operar",
+     "expandir"
+    ],
+    "note": "Pode entrar direto em Brand, Operate, Experience ou Grow sem passar pelo produto de localização."
+   },
+   {
+    "id": "rede",
+    "name": "Rede em expansão",
+    "entry": "expandir",
+    "stages": [
+     "expandir",
+     "ideia",
+     "busca",
+     "investigar"
+    ],
+    "note": "Volta ao início com critérios replicáveis. Futuro B2B."
+   }
+  ],
+  "notes": [
+   "Entrada em qualquer etapa.",
+   "Build, Brand e Operate podem avançar em paralelo.",
+   "Parar, voltar ou trocar de local é um resultado válido.",
+   "360 coordena módulos escolhidos; não é um passo extra."
+  ]
+ },
+ "experiments": [
+  {
+   "id": "x-interviews",
+   "name": "24 entrevistas de pesquisa primária",
+   "hypothesis": "Risco pré-assinatura é prioritário.",
+   "test": "Amostra intencional: 6 com local em negociação, 4 traspaso, 3 sem local, 4 abriram recentemente, 3 desistiram/fecharam, 4 profissionais. Não apresentar a Clau na primeira metade.",
+   "criterion": "≥6 de 10 candidatos relatam risco concreto recente e ação para resolvê-lo.",
+   "status": "proposto",
+   "src": "dr §19–21",
+   "opps": [
+    "opp-val-triage",
+    "opp-acq-diligence"
+   ]
+  },
+  {
+   "id": "x-report-useful",
+   "name": "10 análises acompanhadas",
+   "hypothesis": "O relatório é útil.",
+   "test": "Análise de caso real com fontes e limitações, sem oferecer aprovação regulatória.",
+   "criterion": "≥8 de 10 identificam corretamente próximos passos e lacunas.",
+   "status": "proposto",
+   "src": "dr §21",
+   "opps": [
+    "opp-val-triage",
+    "opp-val-evidence",
+    "opp-val-scenarios"
+   ]
+  },
+  {
+   "id": "x-payment",
+   "name": "Oferta paga com escopo claro",
+   "hypothesis": "Há pagamento real.",
+   "test": "Oferecer relatório a 15 leads qualificados; comparar preços experimentais.",
+   "criterion": "≥3 compras entre 15 ofertas qualificadas (amostra inicial).",
+   "status": "proposto",
+   "src": "dr §21",
+   "opps": [
+    "opp-val-report"
+   ]
+  },
+  {
+   "id": "x-experts",
+   "name": "Canal de especialistas",
+   "hypothesis": "O canal de técnicos funciona.",
+   "test": "3–5 parceiros revisam exemplos e orçamento.",
+   "criterion": "Escopo, responsabilidade, prazo e custo acordados.",
+   "status": "proposto",
+   "src": "dr §21",
+   "opps": [
+    "opp-val-expert",
+    "opp-part-network"
+   ]
+  },
+  {
+   "id": "x-map",
+   "name": "Mapa agrega valor?",
+   "hypothesis": "O mapa melhora a decisão.",
+   "test": "Tarefa de comparação com e sem mapa.",
+   "criterion": "Evidência observável de decisão melhor ou mais rápida.",
+   "status": "proposto",
+   "src": "dr §21",
+   "opps": [
+    "opp-find-finder",
+    "opp-disc-neighborhood"
+   ]
+  },
+  {
+   "id": "x-legal",
+   "name": "Parecer jurídico de escopo (AICAT)",
+   "hypothesis": "Find, Acquire e due diligence podem ser oferecidos sem registro AICAT.",
+   "test": "Parecer específico para locais comerciais, traspasos, sourcing, due diligence e coordenação.",
+   "criterion": "Escopo permitido por escrito.",
+   "status": "pendente",
+   "src": "dv-xiv §7",
+   "opps": [
+    "opp-acq-diligence",
+    "opp-find-consulting"
+   ]
+  },
+  {
+   "id": "x-experience",
+   "name": "Diagnóstico + sprint de Experience",
+   "hypothesis": "Há demanda por excelência de serviço.",
+   "test": "Entrevistas com proprietários, gestores e equipes; depois diagnóstico e sprint com 2–3 negócios.",
+   "criterion": "Compras reais, custo de entrega conhecido, satisfação de equipe e cliente.",
+   "status": "pesquisa pendente",
+   "src": "dv-321",
+   "opps": [
+    "opp-exp-audit",
+    "opp-exp-sprint"
+   ]
+  },
+  {
+   "id": "x-content",
+   "name": "Piloto de conteúdo",
+   "hypothesis": "Conteúdo de cidade gera pedidos de análise.",
+   "test": "Uma série durante 4 semanas.",
+   "criterion": "Pedidos de análise qualificados (meta a definir após baseline).",
+   "status": "proposto",
+   "src": "dv-322",
+   "opps": [
+    "opp-media-content"
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "c-price",
+   "title": "Preço do relatório",
+   "a": "DV XIII: Location Report €299; MVP falava em €249–399.",
+   "b": "Deep Research §13: testar €49, €99 e €199.",
+   "next": "Testar em ofertas reais; não fixar preço antes.",
+   "src": "dv-xiii · dr §13"
+  },
+  {
+   "id": "c-map",
+   "title": "Mapa como diferencial",
+   "a": "Protótipos V4.3/V4.4 são map-first.",
+   "b": "DR §12: o visor municipal já entrega censo, mapa e exportação; «Mapa ≠ vantagem competitiva».",
+   "next": "Teste com e sem mapa (x-map).",
+   "src": "proto · dr §12"
+  },
+  {
+   "id": "c-consulting",
+   "title": "Cinco frentes de consultoria",
+   "a": "Founders acreditam em Find, Acquire, Build, Operate e Brand (DV XIV).",
+   "b": "DR §18: Acquire e Build altas; Operate sob demanda; Brand posterior; 360 futuro.",
+   "next": "Pilotar Acquire primeiro; Find só com diferenciação frente à OAE.",
+   "src": "dv-xiv · dr §18"
+  },
+  {
+   "id": "c-plans",
+   "title": "Plus ou Project Pass",
+   "a": "Dois modelos de acesso digital propostos.",
+   "b": "Lançar ambos dispersa o teste.",
+   "next": "Escolher um quando houver uso repetido.",
+   "src": "dv-xiii"
+  },
+  {
+   "id": "c-deadline",
+   "title": "Prazo de licença",
+   "a": "Imprensa: 340 dias para licenças de obras ligadas ao comércio [9].",
+   "b": "Portal oficial: prazos processuais distintos, p. ex. 2–3 meses para certas obras [8].",
+   "next": "Não confundir prazo legal, tramitação observada e prazo total de abertura.",
+   "src": "dr §04"
+  },
+  {
+   "id": "c-experience",
+   "title": "Experience como vertical",
+   "a": "Equipe propôs a nova frente (v3.21).",
+   "b": "Nenhuma evidência externa; pesquisa pendente.",
+   "next": "Manter incubada em Operate/Grow.",
+   "src": "dv-321"
+  },
+  {
+   "id": "c-capacity",
+   "title": "Capacidade dos founders",
+   "a": "10h/semana cada (DV I), 20h combinadas (DV XIV).",
+   "b": "Premissa histórica de planejamento, não limite confirmado.",
+   "next": "Confirmar disponibilidade e divisão de trabalho de Elô e Fran.",
+   "src": "dv-i · dv-xiv"
+  }
+ ],
+ "risks": [
+  {
+   "id": "rk-aicat",
+   "title": "Enquadramento como mediação imobiliária (AICAT)",
+   "detail": "Honorário fixo não resolve automaticamente (art. 55 da Lei 18/2007). Parecer pendente.",
+   "src": "dv-xiv §7"
+  },
+  {
+   "id": "rk-olx",
+   "title": "Conflito profissional com emprego atual",
+   "detail": "Pergunta aberta desde o DV I. Não usar dados internos do empregador.",
+   "src": "dv-i"
+  },
+  {
+   "id": "rk-false",
+   "title": "Falsa confiança",
+   "detail": "Compatibilidade preliminar lida como autorização; censo lido como licença.",
+   "src": "dr §11, §21"
+  },
+  {
+   "id": "rk-public",
+   "title": "Cobrar por informação já pública",
+   "detail": "OAE, Reempresa, visor e AMB são gratuitos.",
+   "src": "dr §12"
+  },
+  {
+   "id": "rk-liability",
+   "title": "Responsabilidade civil, seguros, IVA e termos",
+   "detail": "Validar antes de vender qualquer pack.",
+   "src": "dv-xiii §7"
+  },
+  {
+   "id": "rk-capacity",
+   "title": "Capacidade de entrega",
+   "detail": "Relatórios de 8h ficam com margem negativa no exemplo ilustrativo do DV XIII.",
+   "src": "dv-xiii §6"
+  },
+  {
+   "id": "rk-data",
+   "title": "Direitos e custo de dados",
+   "detail": "Anúncios, pedestres e demografia fina dependem de licença.",
+   "src": "dr §17"
+  },
+  {
+   "id": "rk-people",
+   "title": "Privacidade e uso laboral (Experience)",
+   "detail": "Sem vigilância, inferência de emoções ou decisões automatizadas de RH.",
+   "src": "dv-321"
+  }
+ ],
+ "alternatives": [
+  {
+   "id": "alt-idealista",
+   "name": "Idealista / agências",
+   "delivers": "Inventário, visitas, negociação.",
+   "space": "Camada independente de análise do candidato.",
+   "refs": ""
+  },
+  {
+   "id": "alt-oae",
+   "name": "OAE / Barcelona Activa",
+   "delivers": "Orientação, localização, constituição e financiamento.",
+   "space": "Encaminhar, organizar o caso e dar continuidade.",
+   "refs": "[10,11]"
+  },
+  {
+   "id": "alt-reempresa",
+   "name": "Reempresa",
+   "delivers": "Busca, transmissão, negociação e apoio posterior.",
+   "space": "Integrar evidências do local e comparações; não replicar catálogo.",
+   "refs": "[12,13]"
+  },
+  {
+   "id": "alt-amb",
+   "name": "AMB",
+   "delivers": "Buscador metropolitano de imóveis.",
+   "space": "Analisar com contexto de atividade.",
+   "refs": "[14]"
+  },
+  {
+   "id": "alt-visor",
+   "name": "Visor municipal do censo",
+   "delivers": "Censo, mapa, filtros, indicadores e exportação.",
+   "space": "Cruzar com conceito, regras, custos e próximos passos.",
+   "refs": "[15,33]"
+  },
+  {
+   "id": "alt-tecnicos",
+   "name": "Arquitetos e engenheiros",
+   "delivers": "Estudo de viabilidade, visita, projeto e certificado.",
+   "space": "Triagem digital + encaminhamento qualificado.",
+   "refs": "[27,28]"
+  },
+  {
+   "id": "alt-juristas",
+   "name": "Advogados e gestorías",
+   "delivers": "Contratos, fiscalidade, constituição e documentação.",
+   "space": "Checklist e coordenação; não substituir parecer.",
+   "refs": ""
+  },
+  {
+   "id": "alt-google",
+   "name": "Google Maps / redes / AI",
+   "delivers": "Descoberta e informação geral.",
+   "space": "Proveniência, dados comparáveis, contexto persistente.",
+   "refs": ""
+  }
+ ],
+ "pending": [
+  "Frequência de cada dor e disposição a pagar (nenhuma medida até agora).",
+  "Número anual de projetos reais antes de assinar, incluindo tentativas abandonadas (métrica que falta, DR §15).",
+  "Relatos diretos para as dores 2, 4, 6, 19 (classificadas H).",
+  "Experience: entrevistas com proprietários, gestores e trabalhadores de linha de frente sobre atendimento, onboarding e rotatividade.",
+  "Perfis de estrangeiros e de quem desistiu.",
+  "Parecer jurídico AICAT e conflito profissional.",
+  "Disponibilidade e divisão de trabalho de Elô e Fran."
+ ],
+ "notNow": [
+  {
+   "title": "Lançar Plus e Project Pass ao mesmo tempo",
+   "why": "Dispersa o teste; recorrência só com utilidade recorrente."
+  },
+  {
+   "title": "Previsão de vendas e probabilidade de sucesso",
+   "why": "Sem dados de resultados nem validação externa."
+  },
+  {
+   "title": "Footfall e isócronas como produto",
+   "why": "Cobertura, licença e valor não validados (P2)."
+  },
+  {
+   "title": "Matching de franquias e Pro Expansion",
+   "why": "Sem dados autorizados nem clientes reais."
+  },
+  {
+   "title": "Produto digital de Experience (AI Coach)",
+   "why": "Serviço humano ainda nem foi testado; riscos laborais e de privacidade."
+  },
+  {
+   "title": "Clau 360 amplo",
+   "why": "Capacidade não confirmada; até 60h internas por projeto."
+  },
+  {
+   "title": "Feeds ou cópia de anúncios",
+   "why": "Sem licença; risco de virar portal ou intermediário."
+  },
+  {
+   "title": "Marketplace aberto de serviços",
+   "why": "Cold start; começar com rede curada."
+  },
+  {
+   "title": "API/MCP comercial",
+   "why": "Direitos sobre os dados e demanda não confirmados."
+  },
+  {
+   "title": "Mapa como promessa central",
+   "why": "O visor municipal já cobre boa parte; o mapa é porta de entrada."
+  }
+ ],
+ "roles": [
+  {
+   "id": "cliente",
+   "label": "Cliente",
+   "def": "Quem tem o problema e recebe o resultado."
+  },
+  {
+   "id": "usuario",
+   "label": "Usuário",
+   "def": "Quem usa o produto (pode ser o cliente, um técnico ou uma agência)."
+  },
+  {
+   "id": "pagador",
+   "label": "Pagador",
+   "def": "Quem paga (empreendedor, franqueadora, escritório técnico)."
+  },
+  {
+   "id": "parceiro",
+   "label": "Parceiro",
+   "def": "Quem entrega parte do serviço com responsabilidade própria."
+  }
+ ],
+ "team": {
+  "note": "Responsáveis a definir. Elô = experiência do usuário & AI; Fran = hospitality & F&B. Disponibilidade e divisão de trabalho a confirmar. 20h/semana combinadas é premissa histórica de planejamento, não limite vigente."
+ },
+ "sources": [
+  {
+   "id": "dv",
+   "kind": "interno",
+   "title": "Clau — Documento Vivo v3.22",
+   "date": "10/12/2026",
+   "note": "Arquivo cumulativo de pesquisa, estratégia e produto. Propostas, preços e cenários são hipóteses salvo indicação."
+  },
+  {
+   "id": "dv-i",
+   "kind": "interno",
+   "title": "DV Parte I — Pesquisa inicial (time, direção, perguntas abertas)",
+   "date": "08/12/2026",
+   "note": "Inclui decisão de não registrar AICAT por agora e atuar como consultoria paga pelo cliente."
+  },
+  {
+   "id": "dv-iii",
+   "kind": "interno",
+   "title": "DV Parte III — Inteligência urbanística",
+   "date": "08/12/2026",
+   "note": ""
+  },
+  {
+   "id": "dv-xiii",
+   "kind": "interno",
+   "title": "DV Parte XIII — Planos, packs e monetização (v0.1)",
+   "date": "08/12/2026",
+   "note": "Preços experimentais; não é tabela aprovada."
+  },
+  {
+   "id": "dv-xiv",
+   "kind": "interno",
+   "title": "DV Parte XIV — Consultoria modular Find, Acquire, Build, Operate, Brand, 360 (v0.2)",
+   "date": "08/12/2026",
+   "note": "Direção expressa pelos founders, não decisão de lançar."
+  },
+  {
+   "id": "dv-xxxviii",
+   "kind": "interno",
+   "title": "DV Parte XXXVIII — Benchmark SiteZeus Locate",
+   "date": "10/12/2026",
+   "note": "Documentação pública; software não testado."
+  },
+  {
+   "id": "dv-321",
+   "kind": "interno",
+   "title": "DV v3.21 — Clau Experience",
+   "date": "10/12/2026",
+   "note": "Proposta futura; não validada pela pesquisa secundária."
+  },
+  {
+   "id": "dv-322",
+   "kind": "interno",
+   "title": "DV v3.22 — Master prompt do Opportunity Map",
+   "date": "10/12/2026",
+   "note": "Taxonomia de trabalho das dez áreas."
+  },
+  {
+   "id": "dr",
+   "kind": "interno",
+   "title": "Clau — Deep Research Barcelona (pesquisa secundária, DV v3.20)",
+   "date": "10/12/2026",
+   "note": "26 p., 35 referências, 17 casos públicos. Sem entrevistas, observação ou testes com usuários."
+  },
+  {
+   "id": "proto",
+   "kind": "interno",
+   "title": "Protótipos Clau V3–V4.4",
+   "date": "08–10/12/2026",
+   "note": "Estado de implementação. Não é evidência de mercado."
+  },
+  {
+   "id": "r1",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Ajuntament de Barcelona — Estudi de les activitats econòmiques en planta baixa. Barcelona 2024",
+   "date": "2025",
+   "url": "https://ajuntament.barcelona.cat/comerc/sites/default/files/2025-02/Estudi%20de%20les%20activitats%20econ%C3%B2miques%20en%20planta%20baixa.%20Barcelona%202024.pdf",
+   "ref": 1
+  },
+  {
+   "id": "r2",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Datos.gob.es — Censo de locales en planta baja",
+   "date": "2024",
+   "url": "https://datos.gob.es/es/catalogo/l01080193-censo-locales-en-planta-baja-destinados-a-actividad-economica-de-la-ciudad-de-barcelona",
+   "ref": 2
+  },
+  {
+   "id": "r3",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Ajuntament — Enquesta d’Activitat del Sector de Restauració 2024",
+   "date": "2024",
+   "url": "https://ajuntament.barcelona.cat/comerc/sites/default/files/2025-09/r24053_Sector_Restauracio_Informe_v1_0.pdf",
+   "ref": 3
+  },
+  {
+   "id": "r4",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Idescat — Enquesta de restauració 2025",
+   "date": "2025",
+   "url": "https://www.idescat.cat/pec/2017-2020/?id=030603&lang=es&paae=2025",
+   "ref": 4
+  },
+  {
+   "id": "r5",
+   "kind": "externo",
+   "cls": "B",
+   "title": "El País — Los altos alquileres echan a los restauradores locales",
+   "date": "15/11/2026",
+   "url": "https://elpais.com/espana/catalunya/2026-11-15/los-altos-alquileres-echan-a-los-restauradores-locales-de-las-zonas-mas-comerciales-de-barcelona.html",
+   "ref": 5
+  },
+  {
+   "id": "r6",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Barcelona Activa — Orientaciones generales para el alquiler de oficinas y locales",
+   "date": "2025",
+   "url": "https://www.barcelonactiva.cat/documents/20124/34772/Guia-lloguer-CAST_2025-digital_DEF.pdf/7751b90e-f014-5ac1-f5fa-7ee2f6145f1f",
+   "ref": 6
+  },
+  {
+   "id": "r7",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Ajuntament — Informe de compatibilidad urbanística (trámite)",
+   "date": "consulta 10/12/2026",
+   "url": "https://seuelectronica.ajuntament.barcelona.cat/APPS/portaltramits/es/ciudadano/descripcio/T814i/PTCIU.html",
+   "ref": 7
+  },
+  {
+   "id": "r8",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Ajuntament — Tramitación de expedientes de obras",
+   "date": "consulta 10/12/2026",
+   "url": "https://seuelectronica.ajuntament.barcelona.cat/APPS/portaltramits/es/ciudadano/canal/20100000618/default.html?mostrar_descLarga=1",
+   "ref": 8
+  },
+  {
+   "id": "r9",
+   "kind": "externo",
+   "cls": "B",
+   "title": "Idealista/news — Plazos de licencias comerciales",
+   "date": "09/03/2026",
+   "url": "https://www.idealista.com/news/inmobiliario/vivienda/2026/03/09/887221-barcelona-conduce-al-retail-al-caos-tarda-casi-un-ano-en-conceder-licencias",
+   "ref": 9
+  },
+  {
+   "id": "r10",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Barcelona Activa — Selección de servicios (OAE)",
+   "date": "consulta 10/12/2026",
+   "url": "https://empreses.barcelonactiva.cat/es/seleccio-serveis",
+   "ref": 10
+  },
+  {
+   "id": "r11",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Barcelona Activa — Localización empresarial",
+   "date": "consulta 10/12/2026",
+   "url": "https://empreses.barcelonactiva.cat/es/localizacion",
+   "ref": 11
+  },
+  {
+   "id": "r12",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Barcelona Activa — Transmisión empresarial",
+   "date": "consulta 10/12/2026",
+   "url": "https://empreses.barcelonactiva.cat/es/transmisi%C3%B3n-empresarial",
+   "ref": 12
+  },
+  {
+   "id": "r13",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Reempresa — Ajuntament de Barcelona / Barcelona Activa",
+   "date": "consulta 10/12/2026",
+   "url": "https://reempresa.org/ajuntament-barcelona-barcelona-activa/",
+   "ref": 13
+  },
+  {
+   "id": "r14",
+   "kind": "externo",
+   "cls": "A",
+   "title": "AMB — Buscador de oficinas y locales",
+   "date": "consulta 10/12/2026",
+   "url": "https://oficinesilocals.amb.cat/es/",
+   "ref": 14
+  },
+  {
+   "id": "r15",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Ajuntament — Visor del Cens Comercial",
+   "date": "consulta 10/12/2026",
+   "url": "https://dades.ajuntament.barcelona.cat/estadistiques-cens-comercial/",
+   "ref": 15
+  },
+  {
+   "id": "r16",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Barcelona Activa — Impulsem el que fas, nota de imprensa",
+   "date": "07/05/2026",
+   "url": "https://www.barcelonactiva.cat/documents/20124/3719867/20260507_Jornada%2BIQF_NdP_LDP_MA_v2%2B-%2BCAST.pdf/c7babc0c-5709-f99a-e558-5a04da657481?t=1778229762720",
+   "ref": 16
+  },
+  {
+   "id": "r17",
+   "kind": "externo",
+   "cls": "B",
+   "title": "ARA — La odisea financiera y burocrática para abrir un restaurante nuevo",
+   "date": "2025",
+   "url": "https://es.ara.cat/comer/odisea-financiera-burocratica-abrir-restaurante-nuevo-comienza-400-000-euros_1_5505805.html",
+   "ref": 17
+  },
+  {
+   "id": "r18",
+   "kind": "externo",
+   "cls": "B",
+   "title": "El Nacional — Entrevista Cal Quiquet",
+   "date": "2026",
+   "url": "https://www.elnacional.cat/es/gourmeteria/chefs/cal-quiquet-lo-mas-dificil-ha-sido-hacer-numeros-porque-hemos-empezado-nuestros-ahorros_1547948_102.html",
+   "ref": 18
+  },
+  {
+   "id": "r19",
+   "kind": "externo",
+   "cls": "B",
+   "title": "El Español — Víctor, dueño del bar Nit i dia",
+   "date": "20/12/2025",
+   "url": "https://www.elespanol.com/sociedad/20251220/victor-dueno-bar-abrirlo-costado-euros-luego-meses-espera-permisos/1003744046745_0.html",
+   "ref": 19
+  },
+  {
+   "id": "r20",
+   "kind": "externo",
+   "cls": "B",
+   "title": "Reddit / ESLegal — Duda legal traspasos y licencias bar de copas",
+   "date": "19/03/2024",
+   "url": "https://www.reddit.com/r/ESLegal/comments/1big7im",
+   "ref": 20
+  },
+  {
+   "id": "r21",
+   "kind": "externo",
+   "cls": "B",
+   "title": "elDiario.es — El aumento del alquiler asfixia al comercio local",
+   "date": "20/04/2025",
+   "url": "https://www.eldiario.es/catalunya/aumento-alquiler-asfixia-comercio-local-centro-barcelona-negocios-pequenos-desapareceran_1_12169689.amp.html",
+   "ref": 21
+  },
+  {
+   "id": "r22",
+   "kind": "externo",
+   "cls": "B",
+   "title": "El País — El Merendero de la Mari cierra",
+   "date": "30/09/2026",
+   "url": "https://elpais.com/espana/catalunya/2026-09-30/el-merendero-de-la-mari-de-barcelona-cierra-por-no-poder-pagar-el-alquiler-de-53000-euros-al-mes-llevabamos-un-ano-sufriendo.html",
+   "ref": 22
+  },
+  {
+   "id": "r23",
+   "kind": "externo",
+   "cls": "B",
+   "title": "TOT Barcelona — Bethelem Treasures, Gòtic",
+   "date": "10/01/2026",
+   "url": "https://www.totbarcelona.cat/es/sociedad/el-alquiler-elevado-cierra-la-tienda-palestina-de-figuras-de-navidad-del-gotic-684193/",
+   "ref": 23
+  },
+  {
+   "id": "r24",
+   "kind": "externo",
+   "cls": "B",
+   "title": "TOT Barcelona — Ferretería Camps",
+   "date": "04/02/2026",
+   "url": "https://www.totbarcelona.cat/es/sociedad/una-ferreteria-historica-de-gracia-cierra-por-un-alquiler-desorbitado-690157/",
+   "ref": 24
+  },
+  {
+   "id": "r25",
+   "kind": "externo",
+   "cls": "B",
+   "title": "TOT Barcelona — Calzados Conesa",
+   "date": "24/02/2026",
+   "url": "https://www.totbarcelona.cat/es/sociedad/calzados-conesa-la-alpargateria-de-gracia-cierra-tras-un-siglo-y-medio-695253/",
+   "ref": 25
+  },
+  {
+   "id": "r26",
+   "kind": "externo",
+   "cls": "B",
+   "title": "betevé / ACN — Llibreria Petta i Tot Bata",
+   "date": "2026",
+   "url": "https://beteve.cat/economia/relleu-generacional-llibreria-petta-tot-bata/",
+   "ref": 26
+  },
+  {
+   "id": "r27",
+   "kind": "externo",
+   "cls": "C",
+   "title": "MIB Arquitectura — Licencia de actividades: coste y plazos",
+   "date": "consulta 10/12/2026",
+   "url": "https://mib-arquitectura.com/licencia-de-actividades-en-barcelona",
+   "ref": 27
+  },
+  {
+   "id": "r28",
+   "kind": "externo",
+   "cls": "C",
+   "title": "Atrio — Estudio de viabilidad técnica y urbanística",
+   "date": "consulta 10/12/2026",
+   "url": "https://atrioarquitectura.com/estudio-de-viabilidad-tecnica-y-urbanistica-en-barcelona/",
+   "ref": 28
+  },
+  {
+   "id": "r29",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Datos.gob.es — Aforadores de movilidad",
+   "date": "catálogo",
+   "url": "https://datos.gob.es/es/catalogo/l01080193-detalle-de-los-aforos-de-movilidad-de-la-ciudad-de-barcelona",
+   "ref": 29
+  },
+  {
+   "id": "r30",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Datos.gob.es — Equipamientos de medida de aforos",
+   "date": "catálogo",
+   "url": "https://datos.gob.es/es/catalogo/l01080193-equipamientos-de-medida-de-aforos-de-movilidadde-la-ciudad-de-barcelona",
+   "ref": 30
+  },
+  {
+   "id": "r31",
+   "kind": "externo",
+   "cls": "B",
+   "title": "Nació — Evolução dos aluguéis comerciais",
+   "date": "2026",
+   "url": "https://naciodigital.cat/societat/els-lloguers-barats-tambe-sesfumen-als-locals-comercials-de-barcelona-aixi-han-canviat-els-preus-en-set-anys.html",
+   "ref": 31
+  },
+  {
+   "id": "r32",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Idescat — Enquesta d’activitat del sector comercial 2025",
+   "date": "2025",
+   "url": "https://www.idescat.cat/pec/2017-2020/?id=030502&lang=es&paae=2025",
+   "ref": 32
+  },
+  {
+   "id": "r33",
+   "kind": "externo",
+   "cls": "A",
+   "title": "Ajuntament — Guia do visor comercial, boletim Horta-Guinardó",
+   "date": "12/09/2025",
+   "url": "https://bcnroc.ajuntament.barcelona.cat/jspui/bitstream/11703/143572/13/butlleti-districte-horta-guinardo-12-09-2025_12.pdf",
+   "ref": 33
+  },
+  {
+   "id": "r34",
+   "kind": "externo",
+   "cls": "B",
+   "title": "La Vanguardia — La subida del precio de los alquileres pone en jaque a bares y restaurantes",
+   "date": "16/02/2025",
+   "url": "https://www.lavanguardia.com/local/barcelona/20250216/10386316/subida-precio-alquileres-pone-jaque-bares-restaurantes.html",
+   "ref": 34
+  },
+  {
+   "id": "r35",
+   "kind": "externo",
+   "cls": "B",
+   "title": "Time Out Barcelona — Restaurantes que no pueden pagar el alquiler",
+   "date": "02/11/2026",
+   "url": "https://www.timeout.es/barcelona/es/noticias/restaurantes-de-barcelona-que-no-pueden-pagar-el-alquiler-en-1999-yo-era-un-camarero-novato-y-con-un-sueldo-de-150-000-pesetas-pagaba-tres-veces-mi-piso-de-50-000-al-mes-110226",
+   "ref": 35
+  }
+ ]
+}
